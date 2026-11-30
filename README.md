@@ -1,10 +1,10 @@
 # EvidenWeft
 
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Stage 8](https://img.shields.io/badge/research-stage%208-5865F2)](https://github.com/duahciM/EvidenWeft/releases/tag/modules-stage8)
-[![Archive](https://img.shields.io/badge/data-EvidenWeft%20Archive-2b7a4b)](https://github.com/duahciM/EvidenWeft-Archive)
+[![Stage 8](https://img.shields.io/badge/research-stage%208-5865F2)](https://github.com/AporiFell/EvidenWeft/releases/tag/modules-stage8)
+[![Archive](https://img.shields.io/badge/data-EvidenWeft%20Archive-2b7a4b)](https://github.com/AporiFell/EvidenWeft-Archive)
 
-EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/duahciM/dsh-visureach)，实验数据和失败记录见 [EvidenWeft Archive](https://github.com/duahciM/EvidenWeft-Archive)。
+EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/dsh-visureach)，实验数据和失败记录见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
 
 ## 核心能力
 
@@ -18,7 +18,7 @@ EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧
 使用 Python 3.12、NumPy、OpenCV 和 Pillow。处理源视频的实验另需 FFmpeg 和 FFprobe。可选 CLIP 路线另需 ONNX Runtime 和本地模型资产。
 
 ~~~powershell
-git clone https://github.com/duahciM/EvidenWeft.git
+git clone https://github.com/AporiFell/EvidenWeft.git
 cd EvidenWeft
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -31,7 +31,7 @@ python -m venv .venv
 python -m p224_research.mcp_server --packet prepared.json --log calls.jsonl --wave
 ~~~
 
-客户端可发送以下单行 JSON-RPC，请求该证据包在前五秒内的候选元数据。需要原图时，用返回的帧 ID 或整数 PTS 调用 `delivery_request`。从本地视频开始的完整流程见 [VisuReach 快速开始](https://github.com/duahciM/dsh-visureach#快速开始)。
+客户端可发送以下单行 JSON-RPC，请求该证据包在前五秒内的候选元数据。需要原图时，用返回的帧 ID 或整数 PTS 调用 `delivery_request`。从本地视频开始的完整流程见 [VisuReach 快速开始](https://github.com/AporiFell/dsh-visureach#快速开始)。
 
 ~~~json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"catalog_search","arguments":{"start":0,"end":5,"page_size":6}}}
@@ -61,10 +61,12 @@ flowchart LR
 | [p223_research/](p223_research/) · [p224_research/](p224_research/) | 时序证据、选择与轻量 MCP |
 | [dacf_research/](dacf_research/) · [dacf_round2/](dacf_round2/) · [dacf_round3/](dacf_round3/) | 双锚点、过渡调查及变化空间细化 |
 | [partial_modules_stage8/](partial_modules_stage8/) | M4、R1、R2 当前独立实验入口 |
-| [RESEARCH_SOURCE_MANIFEST.json](RESEARCH_SOURCE_MANIFEST.json) | 本快照导入源码的 SHA-256 |
+| [RESEARCH_SOURCE_MANIFEST.json](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) | 本快照导入源码的 SHA-256 |
 
 ## 测试、引用与参考
 
-验证命令、发布前回归及全量复跑所需材料见 [Archive 测试与复现](https://github.com/duahciM/EvidenWeft-Archive#测试与复现)。引用时注明所用的[源码 tag](https://github.com/duahciM/EvidenWeft/releases)及对应实验报告。源码采用 [Apache 2.0](LICENSE)。
+验证命令、发布前回归及全量复跑所需材料见 [Archive 测试与复现](https://github.com/AporiFell/EvidenWeft-Archive#测试与复现)。引用时注明所用的[源码 tag](https://github.com/AporiFell/EvidenWeft/releases)及对应实验报告。源码采用 [Apache 2.0](LICENSE)。
 
-[阶段八架构与依赖](https://github.com/duahciM/EvidenWeft-Archive/blob/main/post-0.6.0/partial_modules_stage8/ARCHITECTURE_CURRENT.md) · [阶段八实测报告](https://github.com/duahciM/EvidenWeft-Archive/blob/main/post-0.6.0/partial_modules_stage8/STAGE8_REPORT.md) · [归档引用](https://github.com/duahciM/EvidenWeft-Archive/blob/main/CITATION.cff)
+[阶段八架构与依赖](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [阶段八实测报告](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [归档引用](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)
+
+实验数据、来源签名、评测和研究报告可从 [EvidenWeft Archive 分类发布](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) 下载。
