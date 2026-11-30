@@ -13,8 +13,8 @@ B0 的实际执行为原片 → 发布包 Python 索引及随包算法 → 六�
 
 阶段十一实际依赖为 B0 粗池和源像素 → 局部配对、补偿及区域组件 → 独立 D2 或 D3 理由 → M7 合并目录和源地址。M5 可消费同帧原始测量。AMR 调用宿主计算并保存真实适用域，观察工具按 Agent 请求单独交付。配对算法、AMR 和观察交付均可独立关闭。
 
-[阶段十一研究报告](research/stage11/REPORT.md)
+[阶段十一研究报告](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30)
 
 阶段十二将内部计算域、对象视图、导航提示和定位标注分别审计。配对研究完善 M4/D2、D3 的像素、边缘及点组表达。M7 仍按原图 PTS 和同根组织证据，较弱局部命题无需先获得完整物体框。M5 已验收局部投影表示，跨时关系及因果仍未知。M8 的导航试验在 VisuReach 独立研究入口运行。B0、正式 0.6.0、P 及历史 XB/XD 继续保留。
 
-[阶段十二职责审计](research/stage12/ROI_ROLE_AUDIT.md) · [消融](research/stage12/ROI_ABLATION_REPORT.md) · [完整原图观察](research/stage12/FRAME_EVIDENCE_REPORT.md) · [关系互补](research/stage12/RELATION_COMPLEMENT_REPORT.md) · [空间域对照](research/stage12/AMR_DOMAIN_REPORT.md)
+[阶段十二职责审计](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [消融](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [完整原图观察](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [关系互补](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [空间域对照](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30)

@@ -11,4 +11,4 @@
 
 阶段十实拍新增 3 条 D1 理由，没有增加已登记的独立观察端点或有序组合。两阶段的完整科学材料原样留在本地源哈希索引。此前同名文件冲突仍有原试跑收据和独立记录，可在本地历史核验。研究片段不改变正式发布绑定。
 
-[成熟度](../../ARCHITECTURE_STATUS.md) · [B0 报告](../../BENCHMARK_REPORT.md) · [源码签名](SOURCE_SHA256.json)
+[成熟度](../../ARCHITECTURE_STATUS.md) · [B0 报告](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [源码签名](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30)

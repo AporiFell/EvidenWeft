@@ -61,10 +61,12 @@ flowchart LR
 | [p223_research/](p223_research/) · [p224_research/](p224_research/) | 时序证据、选择与轻量 MCP |
 | [dacf_research/](dacf_research/) · [dacf_round2/](dacf_round2/) · [dacf_round3/](dacf_round3/) | 双锚点、过渡调查及变化空间细化 |
 | [partial_modules_stage8/](partial_modules_stage8/) | M4、R1、R2 当前独立实验入口 |
-| [RESEARCH_SOURCE_MANIFEST.json](RESEARCH_SOURCE_MANIFEST.json) | 本快照导入源码的 SHA-256 |
+| [RESEARCH_SOURCE_MANIFEST.json](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) | 本快照导入源码的 SHA-256 |
 
 ## 测试、引用与参考
 
 验证命令、发布前回归及全量复跑所需材料见 [Archive 测试与复现](https://github.com/AporiFell/EvidenWeft-Archive#测试与复现)。引用时注明所用的[源码 tag](https://github.com/AporiFell/EvidenWeft/releases)及对应实验报告。源码采用 [Apache 2.0](LICENSE)。
 
-[阶段八架构与依赖](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/post-0.6.0/partial_modules_stage8/ARCHITECTURE_CURRENT.md) · [阶段八实测报告](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/post-0.6.0/partial_modules_stage8/STAGE8_REPORT.md) · [归档引用](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/CITATION.cff)
+[阶段八架构与依赖](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [阶段八实测报告](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [归档引用](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)
+
+实验数据、来源签名、评测和研究报告可从 [EvidenWeft Archive 分类发布](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) 下载。
