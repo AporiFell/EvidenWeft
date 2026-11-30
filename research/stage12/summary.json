@@ -1,0 +1,1326 @@
+{
+  "B0_evidence_equivalent": true,
+  "fixed_sources": 17,
+  "unexposed_holdout_sources": 0,
+  "actual_source_image_review_count": {
+    "reel": 1,
+    "robot": 38,
+    "pour": 34,
+    "led": 110
+  },
+  "runs": {
+    "static": {
+      "source_sha256": "a0873481c5f8c3d002a03bcfe1b5c3dc8f826d258e405a75c998d847e704faf7",
+      "addresses": {
+        "B0": 8,
+        "A": 8,
+        "B": 8,
+        "C": 8,
+        "E": 8
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 110
+      },
+      "cost": {
+        "cached_verified_originals": 30,
+        "source_decodes": 0,
+        "elapsed_seconds": 0.7801696000024094,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 1651
+      }
+    },
+    "detour": {
+      "source_sha256": "74647c54f606ff499fd8dfe5e2237f5125c49483604ffa8b7299f8def8ebfc6a",
+      "addresses": {
+        "B0": 8,
+        "A": 14,
+        "B": 14,
+        "C": 14,
+        "E": 8
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 186,
+        "component_label": 12,
+        "paired_edge_pass": 12
+      },
+      "cost": {
+        "cached_verified_originals": 49,
+        "source_decodes": 0,
+        "elapsed_seconds": 1.501250399996934,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 61792
+      }
+    },
+    "cut": {
+      "source_sha256": "c0938e7b1d8ac4e3a4bbb9546a79f31812292242280c7c50bd0d36773494c214",
+      "addresses": {
+        "B0": 9,
+        "A": 9,
+        "B": 9,
+        "C": 9,
+        "E": 9
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 100
+      },
+      "cost": {
+        "cached_verified_originals": 30,
+        "source_decodes": 0,
+        "elapsed_seconds": 0.7898429999986547,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 1945
+      }
+    },
+    "camera": {
+      "source_sha256": "60fa9b212147f873cafea0eaaadddc93bb9526c5e1fa6510f02fc3f92edebfbf",
+      "addresses": {
+        "B0": 18,
+        "A": 19,
+        "B": 19,
+        "C": 19,
+        "E": 18
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 70,
+        "component_label": 37,
+        "paired_edge_pass": 37
+      },
+      "cost": {
+        "cached_verified_originals": 21,
+        "source_decodes": 0,
+        "elapsed_seconds": 0.7608861999979126,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 43758
+      }
+    },
+    "real_return": {
+      "source_sha256": "79a257ba12825f96622287a403eec67c7c306cc6587e84619a4cff2a70b8cb13",
+      "addresses": {
+        "B0": 70,
+        "A": 70,
+        "B": 70,
+        "C": 70,
+        "E": 71
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 106,
+        "component_label": 80,
+        "paired_edge_pass": 80
+      },
+      "cost": {
+        "cached_verified_originals": 93,
+        "source_decodes": 0,
+        "elapsed_seconds": 3.809924700006377,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 629929
+      }
+    },
+    "reel": {
+      "source_sha256": "4d590ceb864e5780b29166feebd99beb0621ff30515e9d1ededcf1dac0dfb2ed",
+      "addresses": {
+        "B0": 38,
+        "A": 49,
+        "B": 49,
+        "C": 49,
+        "E": 38
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 10,
+          "L3_IoU_0_20": 7,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 10,
+          "L3_IoU_0_20": 10,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 10,
+          "L3_IoU_0_20": 10,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 10,
+          "L3_IoU_0_20": 7,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 10,
+          "L3_IoU_0_20": 7,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 1,
+      "operations": {
+        "paired_direction": 304,
+        "component_label": 94,
+        "paired_edge_pass": 94
+      },
+      "cost": {
+        "cached_verified_originals": 81,
+        "source_decodes": 0,
+        "elapsed_seconds": 2.611746399998083,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 113074
+      },
+      "pair_complement": {
+        "A": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 44
+        },
+        "B": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 44
+        },
+        "C": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 44
+        },
+        "E": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 0
+        }
+      }
+    },
+    "real_pan": {
+      "source_sha256": "e355f553f2400210a4fa603462e62db926cfcb477527ad6e53276991acea682d",
+      "addresses": {
+        "B0": 71,
+        "A": 71,
+        "B": 71,
+        "C": 71,
+        "E": 71
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 30,
+        "component_label": 30,
+        "paired_edge_pass": 30
+      },
+      "cost": {
+        "cached_verified_originals": 72,
+        "source_decodes": 0,
+        "elapsed_seconds": 1.6333929999964312,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 77064
+      }
+    },
+    "long_street": {
+      "source_sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+      "addresses": {
+        "B0": 398,
+        "A": 398,
+        "B": 398,
+        "C": 398,
+        "E": 398
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 1582,
+        "component_label": 1582,
+        "paired_edge_pass": 1582
+      },
+      "cost": {
+        "cached_verified_originals": 398,
+        "source_decodes": 0,
+        "elapsed_seconds": 43.377823299997544,
+        "peak_python_working_set_bytes": 889745408,
+        "candidate_archive_bytes": 8349140
+      }
+    },
+    "reverse_transfer": {
+      "source_sha256": "0ec6d764f40fb02f632c98f2adce73a0807fb89c6d2c32e9d2177afc01c77a7c",
+      "addresses": {
+        "B0": 99,
+        "A": 100,
+        "B": 100,
+        "C": 100,
+        "E": 99
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 182,
+        "component_label": 130,
+        "paired_edge_pass": 130
+      },
+      "cost": {
+        "cached_verified_originals": 134,
+        "source_decodes": 0,
+        "elapsed_seconds": 5.390914499999781,
+        "peak_python_working_set_bytes": 889745408,
+        "candidate_archive_bytes": 895629
+      }
+    },
+    "shared_structure": {
+      "source_sha256": "0fbe23214ad7a9eb8ea3f11affd0078ac8d0ffc33e9519a0f28d0f7070aca3aa",
+      "addresses": {
+        "B0": 20,
+        "A": 48,
+        "B": 61,
+        "C": 61,
+        "E": 20
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 6,
+          "L3_IoU_0_20": 2,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 6,
+          "L3_IoU_0_20": 3,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 6,
+          "L3_IoU_0_20": 6,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 6,
+          "L3_IoU_0_20": 2,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 6,
+          "L3_IoU_0_20": 2,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 326,
+        "component_label": 104,
+        "paired_edge_pass": 104
+      },
+      "cost": {
+        "cached_verified_originals": 84,
+        "source_decodes": 0,
+        "elapsed_seconds": 3.0129011000026367,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 207752
+      },
+      "pair_complement": {
+        "A": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 42
+        },
+        "B": {
+          "D2_only_pts": 13,
+          "D3_only_pts": 0,
+          "shared_pts": 44
+        },
+        "C": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 57
+        },
+        "E": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 0
+        }
+      }
+    },
+    "scoped_roles": {
+      "source_sha256": "f5d6a1e6c9a2d5695168b41ccd13095d3d6b2c27393a7bb5de2bc45196ab4629",
+      "addresses": {
+        "B0": 21,
+        "A": 21,
+        "B": 21,
+        "C": 21,
+        "E": 21
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 74,
+        "component_label": 64,
+        "paired_edge_pass": 64
+      },
+      "cost": {
+        "cached_verified_originals": 21,
+        "source_decodes": 0,
+        "elapsed_seconds": 1.0809041999964393,
+        "peak_python_working_set_bytes": 889745408,
+        "candidate_archive_bytes": 193153
+      }
+    },
+    "identity_control": {
+      "source_sha256": "d3fca664c8162b13aae7d3f4c131437c8e03018c6ce9292f2eb36a2bac3e77e0",
+      "addresses": {
+        "B0": 33,
+        "A": 33,
+        "B": 36,
+        "C": 36,
+        "E": 33
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 154,
+        "component_label": 93,
+        "paired_edge_pass": 93
+      },
+      "cost": {
+        "cached_verified_originals": 41,
+        "source_decodes": 0,
+        "elapsed_seconds": 1.7614776000045822,
+        "peak_python_working_set_bytes": 889745408,
+        "candidate_archive_bytes": 192046
+      }
+    },
+    "rolling": {
+      "source_sha256": "6a8c74a670df7331a42ed79d4cf2fec6c543ae2976345fb3612350f7e0b85a27",
+      "addresses": {
+        "B0": 23,
+        "A": 27,
+        "B": 28,
+        "C": 29,
+        "E": 23
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 104,
+        "component_label": 77,
+        "paired_edge_pass": 77
+      },
+      "cost": {
+        "cached_verified_originals": 29,
+        "source_decodes": 0,
+        "elapsed_seconds": 1.5104075999988709,
+        "peak_python_working_set_bytes": 889745408,
+        "candidate_archive_bytes": 100061
+      }
+    },
+    "laptop": {
+      "source_sha256": "8af9201caf74ec0ee58218c16a42518ba5150d09a430bc085b69e95a14154a6c",
+      "addresses": {
+        "B0": 46,
+        "A": 49,
+        "B": 54,
+        "C": 54,
+        "E": 51
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "A": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "B": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "C": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        },
+        "E": {
+          "L2_exact": 0,
+          "L2_semantic": 0,
+          "IoU_assessable": 0,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 0
+        }
+      },
+      "reviewed_frame_roles": 0,
+      "operations": {
+        "paired_direction": 266,
+        "component_label": 115,
+        "paired_edge_pass": 115
+      },
+      "cost": {
+        "cached_verified_originals": 69,
+        "source_decodes": 0,
+        "elapsed_seconds": 10.146355699995183,
+        "peak_python_working_set_bytes": 889745408,
+        "candidate_archive_bytes": 856074
+      }
+    },
+    "robot": {
+      "source_sha256": "181325c6f838bd6dbf02b49f9ba18d8b1f5cd56683f9b2d6156da54e095360b9",
+      "addresses": {
+        "B0": 36,
+        "A": 43,
+        "B": 44,
+        "C": 44,
+        "E": 36
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 1,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "A": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 1,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "B": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 2,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "C": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 1,
+          "new_mask_evidence_roles": 3,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "E": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 1,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        }
+      },
+      "reviewed_frame_roles": 4,
+      "operations": {
+        "paired_direction": 198,
+        "component_label": 118,
+        "paired_edge_pass": 118
+      },
+      "cost": {
+        "cached_verified_originals": 52,
+        "source_decodes": 0,
+        "elapsed_seconds": 3.492607299995143,
+        "peak_python_working_set_bytes": 145543168,
+        "candidate_archive_bytes": 664393
+      },
+      "pair_complement": {
+        "A": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 41
+        },
+        "B": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 42
+        },
+        "C": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 42
+        },
+        "E": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 0
+        }
+      }
+    },
+    "pour": {
+      "source_sha256": "5c66a2b029396ac166b20e5122b63164d0efeb5b9095d0a2a1e057b158f03e8a",
+      "addresses": {
+        "B0": 45,
+        "A": 49,
+        "B": 49,
+        "C": 49,
+        "E": 45
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 1,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "A": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 1,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "B": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 3,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "C": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 1,
+          "new_mask_evidence_roles": 4,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "E": {
+          "L2_exact": 4,
+          "L2_semantic": 4,
+          "IoU_assessable": 4,
+          "L3_IoU_0_20": 1,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        }
+      },
+      "reviewed_frame_roles": 4,
+      "operations": {
+        "paired_direction": 186,
+        "component_label": 162,
+        "paired_edge_pass": 162
+      },
+      "cost": {
+        "cached_verified_originals": 49,
+        "source_decodes": 0,
+        "elapsed_seconds": 4.710579599995981,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 1207502
+      },
+      "pair_complement": {
+        "A": {
+          "D2_only_pts": 1,
+          "D3_only_pts": 0,
+          "shared_pts": 48
+        },
+        "B": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 49
+        },
+        "C": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 49
+        },
+        "E": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 0
+        }
+      }
+    },
+    "led": {
+      "source_sha256": "27d4aeb02b3fa8c35e7bfcf6fab4b74b3487fa362bf08de8a1ff2a4f891f2896",
+      "addresses": {
+        "B0": 17,
+        "A": 67,
+        "B": 72,
+        "C": 77,
+        "E": 17
+      },
+      "A_addresses_absent_in_C": [],
+      "scores": {
+        "B0": {
+          "L2_exact": 2,
+          "L2_semantic": 3,
+          "IoU_assessable": 3,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 1
+        },
+        "A": {
+          "L2_exact": 3,
+          "L2_semantic": 3,
+          "IoU_assessable": 3,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "B": {
+          "L2_exact": 3,
+          "L2_semantic": 3,
+          "IoU_assessable": 3,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "C": {
+          "L2_exact": 3,
+          "L2_semantic": 3,
+          "IoU_assessable": 3,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 3,
+          "ordered_exact": 1,
+          "ordered_semantic": 1
+        },
+        "E": {
+          "L2_exact": 2,
+          "L2_semantic": 3,
+          "IoU_assessable": 3,
+          "L3_IoU_0_20": 0,
+          "new_mask_evidence_roles": 0,
+          "ordered_exact": 0,
+          "ordered_semantic": 1
+        }
+      },
+      "reviewed_frame_roles": 3,
+      "operations": {
+        "paired_direction": 466,
+        "component_label": 132,
+        "paired_edge_pass": 132
+      },
+      "cost": {
+        "cached_verified_originals": 120,
+        "source_decodes": 0,
+        "elapsed_seconds": 6.243975400000636,
+        "peak_python_working_set_bytes": 178462720,
+        "candidate_archive_bytes": 51396
+      },
+      "pair_complement": {
+        "A": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 61
+        },
+        "B": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 67
+        },
+        "C": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 5,
+          "shared_pts": 67
+        },
+        "E": {
+          "D2_only_pts": 0,
+          "D3_only_pts": 0,
+          "shared_pts": 0
+        }
+      }
+    }
+  }
+}

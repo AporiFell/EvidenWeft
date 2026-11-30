@@ -206,7 +206,7 @@ def pair_observations(out,fs,keys,old,motion,cfg):
                               m["raw_mad"], alternative_explanations=["camera or parallax","photometry","edit or local change"]))
 
 
-def paired_endpoints(fs, source, enabled=("D2", "D3"), *, audit_regions=False):
+def paired_endpoints(fs, source, enabled=("D2", "D3"), *, audit_regions=False, measure=None):
     """Research comparison over the existing candidate pool, independent of scene or identity decisions."""
     cfg = RULES["local"]
     h, w = fs[0]["gray"].shape
@@ -239,6 +239,8 @@ def paired_endpoints(fs, source, enabled=("D2", "D3"), *, audit_regions=False):
                 raw = np.max(np.abs(signed), axis=2)
                 local = np.max(np.abs(signed - offsets), axis=2)
                 local[~overlap] = 0
+                if measure is not None:
+                    measure(i, j, right, root, parents, aligned, local, overlap)
                 component_audit = {} if audit_regions else None
                 candidates, state = regions(local, cfg, component_audit)
                 trace.append(row | {"state": state, "target_pts": fs[right]["pts"], "comparison_root": root,
