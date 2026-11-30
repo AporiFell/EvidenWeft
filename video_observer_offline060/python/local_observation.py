@@ -108,3 +108,42 @@ def inspect(args):
         probes = [pair(ref, image, box, frame["native_xywh"]) for ref, box in prototypes]
         rows.append({"comparisons": probes})
     return {"status": "completed", "rows": rows}
+
+
+def heldout_support_mask(comparison, shape):
+    """Return only the visible native-comparison raster supported by the saved held-out fit."""
+    context = comparison["outside_context"]
+    if context["state"] != "heldout_supported":
+        return None
+    height, width = shape
+    transform = np.array(context["affine"])
+    points = np.array(context["fit_points"] + context["held_points"])
+    residual = np.linalg.norm(points[:, :2] @ transform[:, :2].T + transform[:, 2] - points[:, 2:], axis=1)
+    accepted = np.int32(np.rint(points[residual <= context["p90_px"] + 1e-5, 2:]))
+    if len(accepted) < 3:
+        return None
+    hull = np.zeros(shape, dtype=np.uint8)
+    cv2.fillConvexPoly(hull, cv2.convexHull(accepted), 1)
+    visible = cv2.warpAffine(np.ones(shape, np.float32), transform, (width, height)) > .999
+    return (hull > 0) & visible
+
+
+def irregular_local_residual(target, source, comparison, box):
+    """Project the source and preserve the exact irregular pixel support for downstream comparison."""
+    valid = heldout_support_mask(comparison, target.shape)
+    if valid is None:
+        return None
+    height, width = target.shape
+    transform = np.array(comparison["outside_context"]["affine"])
+    aligned = cv2.warpAffine(source.astype(np.float32), transform, (width, height))
+    x, y, w, h = box
+    patch = np.s_[y:y+h, x:x+w]
+    context = valid.copy()
+    context[patch] = False
+    if not context.any():
+        return None
+    difference = target.astype(np.float32) - aligned
+    offset = float(np.median(difference[context]))
+    pixels = np.abs(difference - offset)
+    return {"valid_mask": valid[patch], "difference": pixels[patch],
+            "background_mad": float(pixels[context].mean()), "offset": offset}
