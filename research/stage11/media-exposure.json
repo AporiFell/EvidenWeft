@@ -1,0 +1,107 @@
+{
+  "set": "media-v1-complete",
+  "previous_frozen_case_denominator_unchanged": true,
+  "independent_holdout_count": 0,
+  "parts": {
+    "static": {
+      "sha256": "a0873481c5f8c3d002a03bcfe1b5c3dc8f826d258e405a75c998d847e704faf7",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "detour": {
+      "sha256": "74647c54f606ff499fd8dfe5e2237f5125c49483604ffa8b7299f8def8ebfc6a",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "cut": {
+      "sha256": "c0938e7b1d8ac4e3a4bbb9546a79f31812292242280c7c50bd0d36773494c214",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "camera": {
+      "sha256": "60fa9b212147f873cafea0eaaadddc93bb9526c5e1fa6510f02fc3f92edebfbf",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "real_return": {
+      "sha256": "79a257ba12825f96622287a403eec67c7c306cc6587e84619a4cff2a70b8cb13",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "reel": {
+      "sha256": "4d590ceb864e5780b29166feebd99beb0621ff30515e9d1ededcf1dac0dfb2ed",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "real_pan": {
+      "sha256": "e355f553f2400210a4fa603462e62db926cfcb477527ad6e53276991acea682d",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "long_street": {
+      "sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "reverse_transfer": {
+      "sha256": "0ec6d764f40fb02f632c98f2adce73a0807fb89c6d2c32e9d2177afc01c77a7c",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "shared_structure": {
+      "sha256": "0fbe23214ad7a9eb8ea3f11affd0078ac8d0ffc33e9519a0f28d0f7070aca3aa",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "scoped_roles": {
+      "sha256": "f5d6a1e6c9a2d5695168b41ccd13095d3d6b2c27393a7bb5de2bc45196ab4629",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "identity_control": {
+      "sha256": "d3fca664c8162b13aae7d3f4c131437c8e03018c6ce9292f2eb36a2bac3e77e0",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "rolling": {
+      "sha256": "6a8c74a670df7331a42ed79d4cf2fec6c543ae2976345fb3612350f7e0b85a27",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "laptop": {
+      "sha256": "8af9201caf74ec0ee58218c16a42518ba5150d09a430bc085b69e95a14154a6c",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "robot": {
+      "sha256": "181325c6f838bd6dbf02b49f9ba18d8b1f5cd56683f9b2d6156da54e095360b9",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "pour": {
+      "sha256": "5c66a2b029396ac166b20e5122b63164d0efeb5b9095d0a2a1e057b158f03e8a",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "led": {
+      "sha256": "27d4aeb02b3fa8c35e7bfcf6fab4b74b3487fa362bf08de8a1ff2a4f891f2896",
+      "partition": "fixed_B0_development",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "sorting": {
+      "sha256": "b5b0822a291cb4758396446fa1d7d7b3dace42eeff71ac81aa494b083bc4242f",
+      "partition": "additional_development_unscored",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "breakfast_arm": {
+      "sha256": "9041fea3bf43a2e22daeedced4035ac7377a339e09243522329c98814b95d76b",
+      "partition": "additional_development_unscored",
+      "exposure": "stage11_prediction_and_diagnosis"
+    },
+    "pin_gripper": {
+      "sha256": "81cf36cf944b1c4efeaed706b2e8bc858b8f7b6f8153b242c8b340d412b7b243",
+      "partition": "additional_development_unscored",
+      "exposure": "stage11_prediction_and_diagnosis"
+    }
+  }
+}

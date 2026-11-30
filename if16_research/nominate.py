@@ -37,21 +37,46 @@ def register(reference, target, taper, max_shift, config):
     return np.float32([[1,0,offset[0]],[0,1,offset[1]]])
 
 
-def regions(delta, cfg):
+def regions(delta, cfg, audit=None):
     found,state=subjects.candidates(delta,np.zeros_like(delta),COMPONENTS)
     h,w=delta.shape
     bounds=cfg["border_px"]
+    if audit is not None:
+        thresholded = np.uint8(delta >= COMPONENTS["delta"])
+        _, _, stats, _ = cv2.connectedComponentsWithStats(thresholded, 8)
+        audit.update(threshold=COMPONENTS["delta"], threshold_pixel_count=int(thresholded.sum()),
+                     raw_components=[], local_candidates=[])
+        for x, y, rw, rh, area in stats[1:].tolist():
+            if state == "too_much_foreground_for_static_reference_proposal":
+                fate = "frame_fraction"
+            elif area < COMPONENTS["min_component_pixels"]:
+                fate = "minimum_component_pixels"
+            elif min(rw, rh) < 2:
+                fate = "component_width_or_height"
+            else:
+                fate = "passed_component_formation"
+            audit["raw_components"].append({"bbox":[x,y,rw,rh],"pixels":area,"fate":fate})
     compact=[]
     for q in found:
         x,y,rw,rh=q["bbox"]
         occupancy=q["area"]/(rw*rh)
-        if (x<bounds or y<bounds or x+rw>w-bounds or y+rh>h-bounds
-            or occupancy<cfg["minimum_compactness"] or q["area"]>h*w*cfg["max_region_fraction"]):
+        blocks = []
+        if x<bounds or y<bounds or x+rw>w-bounds or y+rh>h-bounds:
+            blocks.append("analysis_border")
+        if occupancy<cfg["minimum_compactness"]:
+            blocks.append("compactness")
+        if q["area"]>h*w*cfg["max_region_fraction"]:
+            blocks.append("localized_area_fraction")
+        if audit is not None:
+            audit["local_candidates"].append({"bbox":q["bbox"],"pixels":q["area"],"blocks":blocks})
+        if blocks:
             continue
         values=delta[y:y+rh,x:x+rw]
         score=float(values[values>=COMPONENTS["delta"]].mean())*occupancy*sqrt(q["area"])
         compact.append(subjects.public_candidate(q)|{"compactness":occupancy,"local_strength":score})
     chosen=sorted(compact,key=lambda x:(-x["local_strength"],x["bbox"]))[:cfg["maximum_regions_per_frame"]]
+    if audit is not None:
+        audit["retained_boxes"] = [r["bbox"] for r in chosen]
     return chosen, state if chosen or not found else "components_rejected_by_shape_gate"
 
 
@@ -179,6 +204,83 @@ def pair_observations(out,fs,keys,old,motion,cfg):
         if m["raw_mad"]>=.065 and not m["registration_valid"]:
             out["D5"].append(proposal("D5","wide_change_unregistered",i,[root],"registered_pair",related,
                               m["raw_mad"], alternative_explanations=["camera or parallax","photometry","edit or local change"]))
+
+
+def paired_endpoints(fs, source, enabled=("D2", "D3"), *, audit_regions=False):
+    """Research comparison over the existing candidate pool, independent of scene or identity decisions."""
+    cfg = RULES["local"]
+    h, w = fs[0]["gray"].shape
+    taper = cv2.createHanningWindow((w, h), cv2.CV_32F)
+    photos = [cv2.cvtColor(f["rgb"], cv2.COLOR_BGR2YCrCb).astype(np.float32) / 255 for f in fs]
+    keys = [frame_key(source, f) for f in fs]
+    result = {"D2": [], "D3": []}
+    trace = []
+    ones = np.ones((h, w), np.float32)
+    for lag in (1, cfg["neighbor_offset"]):
+        for i in range(len(fs) - lag):
+            j = i + lag
+            if fs[j]["t"] - fs[i]["t"] > cfg["nearby_seconds"] + 1e-7:
+                continue
+            parents = [keys[i], keys[j]]
+            root = f'{keys[i]}|{keys[j]}:stage11_direct_comparison'
+            row = {"pts": [fs[i]["pts"], fs[j]["pts"]], "roots": parents}
+            if min(fs[i]["sharpness"], fs[j]["sharpness"]) < 8:
+                trace.append(row | {"state": "quality_abstention"})
+                continue
+            forward = register(fs[i]["gray"], fs[j]["gray"], taper, cfg["max_registration_px"], cfg)
+            if forward is None:
+                trace.append(row | {"state": "registration_abstention"})
+                continue
+            for left, right, warp in ((i, j, forward), (j, i, cv2.invertAffineTransform(forward))):
+                aligned = cv2.warpAffine(photos[left], warp, (w, h))
+                overlap = cv2.warpAffine(ones, warp, (w, h)) > .999
+                signed = photos[right] - aligned
+                offsets = np.median(signed[overlap], axis=0)
+                raw = np.max(np.abs(signed), axis=2)
+                local = np.max(np.abs(signed - offsets), axis=2)
+                local[~overlap] = 0
+                component_audit = {} if audit_regions else None
+                candidates, state = regions(local, cfg, component_audit)
+                trace.append(row | {"state": state, "target_pts": fs[right]["pts"], "comparison_root": root,
+                                    "overlap_pixels": int(overlap.sum()), "reference_offset": offsets.tolist(),
+                                    "uncompensated_mad": float(raw[overlap].mean()),
+                                    "compensated_mad": float(local[overlap].mean()),
+                                    "above_threshold_pixels": int((local >= COMPONENTS["delta"]).sum()),
+                                    "candidate_boxes": [c["bbox"] for c in candidates]}
+                             | ({"component_audit": component_audit} if audit_regions else {}))
+                if not candidates:
+                    continue
+                edge = cv2.Canny(fs[right]["gray"], 48, 124) > 0
+                peer_edge = cv2.Canny(np.uint8(np.clip(aligned[:, :, 0] * 255, 0, 255)), 48, 124) > 0
+                repeat = edge & (cv2.dilate(np.uint8(peer_edge), np.ones((3, 3), np.uint8)) > 0)
+                yy, xx = np.nonzero(repeat & overlap)
+                for candidate in candidates:
+                    box = candidate["bbox"]
+                    if "D2" in enabled:
+                        result["D2"].append(proposal(
+                            "D2", "direct_local_state_endpoint", right, [root], "stage11_registered_pair", parents,
+                            candidate["local_strength"], box, bbox_side="destination",
+                            warning="Observed pairwise image contrast. Cause and intermediate state remain open."))
+                    if "D3" not in enabled:
+                        continue
+                    x, y, bw, bh = box
+                    cx, cy = candidate["center"]
+                    # Use only unchanged projected edge pixels outside the measured difference rectangle.
+                    use = ((xx < x-3)|(xx >= x+bw+3)|(yy < y-3)|(yy >= y+bh+3)) & (
+                        np.hypot(xx-cx, yy-cy) <= cfg["context_edge_distance_px"]) & (local[yy, xx] < COMPONENTS["delta"])
+                    xs, ys = xx[use], yy[use]
+                    if not len(xs):
+                        continue
+                    k = int(np.argmin(np.hypot(xs-cx, ys-cy)))
+                    result["D3"].append(proposal(
+                        "D3", "state_footprint_to_common_projected_edge", right, [root], "stage11_registered_pair", parents,
+                        candidate["local_strength"], box, context_edge_xy=[int(xs[k]), int(ys[k])],
+                        distance_px=float(np.hypot(xs[k]-cx, ys[k]-cy)),
+                        physical_relation=None, warning="Image-plane reference only. No identity, contact or causal claim."))
+    for rows in result.values():
+        for row in rows:
+            row["frame_id"] = keys[row["sample"]]
+    return result, trace
 
 
 def nominate(fs,src,old=None,disabled=()):
