@@ -69,6 +69,19 @@ assert.ok(scoped.summary.scoped_calculations.every(r=>JSON.stringify(r.domain.na
 assert.equal(attachments,0)
 const ref=direct.ref ?? spatial.summary?.scoped_calculations[0]?.result_ref
 const detail=ref ? await active.call('evidence_detail',{result_ref:ref,path:['rows']}) : null
+const subproof = async ref => {
+  if (!ref) return null
+  const path=['rows','0','comparisons','0']
+  const residual=await active.call('evidence_detail',{result_ref:ref,path:[...path,'residual']})
+  const geometry=await active.call('evidence_detail',{result_ref:ref,path:[...path,'excluded_context','state']})
+  const fields=Object.fromEntries((residual.entries??[]).filter(x=>Object.hasOwn(x,'value')).map(x=>[x.key,x.value]))
+  return {context_state:geometry.value,residual:fields}
+}
+fixed.geometry=await subproof(fixed.ref)
+direct.geometry=await subproof(direct.ref)
+const scopedProofs=await Promise.all(scoped.summary.scoped_calculations.map(async proof=>({
+  ...proof, geometry:await subproof(proof.result_ref)
+})))
 const baseline=bind('A0')
 assert.ok(!baseline.tools.has('amr_refine'))
 await baseline.call('video_open',{path:video})
@@ -84,6 +97,6 @@ assert.equal(cells.reduce((n,{native_roi:r})=>n+r[2]*r[3],0),w*h)
 await writeFile(join(out,'report.json'),JSON.stringify({case:input.case,sha,time_base,root,pts,
   fixed_grid:fixed,direct_scope:direct,spatial_child_count:cells.length,child_cells:cells,
   temporal:{pts:time.summary.pts,refs:time.summary.scoped_calculations},
-  scoped_time:{roi:child.native_roi,refs:scoped.summary.scoped_calculations,faults:scoped.summary.faults},
+  scoped_time:{roi:child.native_roi,refs:scopedProofs,faults:scoped.summary.faults},
   ref_reopened:!!detail,explicit_original_attachment:shown.images[0].attachmentId,
   automatic_attachments:0,amr_disabled_same_source:true,model_calls:0}))

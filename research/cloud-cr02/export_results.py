@@ -233,6 +233,13 @@ def output(root,out):
         report=root/name
         if report.is_file():
             legacy.save(out/name,read(report))
+    aliases=defaultdict(set)
+    for record in compact.values():
+        aliases[record['asset_id']].add(record['case'])
+    metadata['source_identity']={
+        'cases':len({case for _,case in compact}), 'distinct_source_hashes':len(aliases),
+        'shared_source_aliases':{asset:sorted(cases) for asset,cases in aliases.items() if len(cases)>1},
+    }
     legacy.save(out/'summary.json',metadata)
     dump_gzip(out/'comparisons.json.gz',[{'profile':k[0]}|r for k,r in sorted(compact.items())])
     dump_gzip(out/'nomination-usage.json.gz',nom)
