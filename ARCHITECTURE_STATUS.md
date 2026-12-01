@@ -28,3 +28,9 @@ B0 的实际执行为原片 → 发布包 Python 索引及随包算法 → 六�
 历史分配器只部分消费新增 D2/D3 的目录优先级，完整空间和比较支持通过独立 VisuReach 研究入口按需读取。八图、其他实验图量及自然库存与 Agent 最终收图分别记录。暂未证明配对优先可以替换现有展示。本轮不执行付费观察，不升级正式算法和插件。两段阶段十三留出已进入诊断曝光。
 
 [阶段十四复现与范围](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) · [阶段十四研究数据归档](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-12-01-stage14)
+
+## Stage 15 / CR-01
+
+合成研究使用独立 Linux 复现链重跑冻结发布提名。源采样、底层测量、提名资格、可见原图、研究选图和观察交付逐层记录。M4/D2 的局部掩膜与 D3 的投影共同边缘可作为独立查询证据。M5 的局部点组距离候选在独立留出没有通过关系特异性条件，保留为负面研究。M7 的等图量选择保持实验对照。节点计算、作用域和原图访问的 AMR 工程检查已完成，M9 真实 Agent 理解未评价。
+
+[阶段 15 报告](research/cloud-cr01/STAGE15_REPORT.md) · [复现](research/cloud-cr01/README.md)

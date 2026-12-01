@@ -15,29 +15,33 @@ from relation import decode
 
 def dimensions(root):
     runtime = root / 'runtime/plugin/python/index_video.py'
-    video = root / 'media/approach-00/source.mp4'
     result = root / 'dimension-check'
     result.mkdir(exist_ok=True)
-    standard = catalog(root, 'approach-00', 'A')
 
     def reasons(rows):
         return sorted((row['pts'], json.dumps(r, sort_keys=True))
                       for row in rows for r in row['nominations'])
 
-    raw = reasons(standard)
     outcomes = {}
-    for dim in ('all', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6'):
-        control = result / dim
-        control.mkdir(exist_ok=True)
-        args = [sys.executable, '-B', runtime, '--video', video, '--out', control]
-        if dim != 'all':
-            args += ['--disable-dimensions', dim]
-        subprocess.run(args, check=True, stdout=subprocess.DEVNULL)
-        tested = reasons(read(control / 'catalog.json')['frames'])
-        predicted = [r for r in raw if json.loads(r[1])['dimension_id'] != dim]
-        if tested != predicted:
-            raise AssertionError(f'Changes outside channel for {dim}')
-        outcomes[dim] = {'remaining': len(tested), 'removed': len(raw)-len(tested)}
+    for case, options in {'approach-00': ('all','D1','D2','D3','D4','D5','D6'),
+                          'camera-00': ('all','D4')}.items():
+        raw = reasons(catalog(root, case, 'A'))
+        video = root / f'media/{case}/source.mp4'
+        outcomes[case] = {}
+        for dim in options:
+            control = result / case / dim
+            control.mkdir(parents=True, exist_ok=True)
+            args = [sys.executable, '-B', runtime, '--video', video, '--out', control]
+            if dim != 'all':
+                args += ['--disable-dimensions', dim]
+            subprocess.run(args, check=True, stdout=subprocess.DEVNULL)
+            tested = reasons(read(control / 'catalog.json')['frames'])
+            predicted = [r for r in raw if json.loads(r[1])['dimension_id'] != dim]
+            if tested != predicted:
+                raise AssertionError(f'Changes outside channel for {case} {dim}')
+            outcomes[case][dim] = {'remaining': len(tested), 'removed': len(raw)-len(tested)}
+        if case == 'camera-00' and outcomes[case]['D4']['removed'] == 0:
+            raise AssertionError('Expected non-empty D4 control')
     save(result / 'report.json', outcomes)
 
 

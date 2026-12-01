@@ -7,7 +7,7 @@ suite=${3:-pilot}
 python=${CR01_PYTHON:-python3.12}
 [ "${out#/}" != "$out" ] || { echo 'Output directory must be absolute' >&2; exit 2; }
 case "$suite" in
-  pilot|core|frozen|independent|controls|all) ;;
+  pilot|core|frozen|independent|controls|screen|all) ;;
   *) echo "Unknown suite: $suite" >&2; exit 2;;
 esac
 export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -16,6 +16,11 @@ bash "$here/prepare.sh" "$out" "$plugin"
 if [ "$suite" = all ]; then
   "$python" -B "$here/fixture.py" "$out" --suite all
   modes=(A B C T D M R)
+elif [ "$suite" = screen ]; then
+  "$python" -B "$here/fixture.py" "$out" --suite pilot
+  "$python" -B "$here/fixture.py" "$out" --suite all
+  "$python" -B "$here/suites.py" "$out"
+  modes=(A)
 elif [ "$suite" = controls ]; then
   "$python" -B "$here/fixture.py" "$out" --suite pilot
   "$python" -B "$here/controls.py" "$out"
