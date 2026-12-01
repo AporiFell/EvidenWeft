@@ -16,3 +16,7 @@ EvidenWeft 负责离线算法、评测及证据契约。VisuReach 按明确提�
 - 检查本轮产生的数据、报告、评测、失败记录和来源收据。可公开产物按报告、评测、失败、观察记录及来源分类，打包上传到 EvidenWeft Archive 的 GitHub Release。保留原片、认证资料、私有标注、个人信息、原始模型日志和许可不明数据于本地。
 - 逐项审查隐私与转载许可。遵循 Archive 的 AGENTS.md 和 WORKFLOW.md，逐文件记录公开许可、来源提交与 SHA-256。先上传 draft，回下载校验 ZIP 和清单，再发布并更新 Archive 索引。
 - 算法仓库保留运行及复现所需的代码、配置和轻量使用文档。重复数据只在 Archive 发布校验后迁出。任务交付记录 Release 地址、扣留项或失败。纯代码任务记录无新增归档数据。
+
+## 历史实验源码
+
+- 已完成的独立实验、旧算法和专用复跑脚本与其依赖打包迁到 [Archive 源码归档](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01)。先核验公开许可、脱敏和下载校验，再从算法分支迁出。运行入口的真实依赖与通用 B0 工具留在算法仓库。继续历史实验时解压独立快照，保留原版本及来源绑定。

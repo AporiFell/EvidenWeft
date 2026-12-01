@@ -21,10 +21,10 @@ B0 的实际执行为原片 → 发布包 Python 索引及随包算法 → 六�
 
 阶段十三以同一原片真实 PTS 和独立源签名评价 U 均匀、V 基础 HSV、B0 及 C。等图量与自然库存分别比较，完整帧、跨帧顺序与时间证据单独记录。17 段 B0 等价通过，两段新增实拍仅用于冻结留出。对照未显示 C 的等图量增益。AMR 保持隔离的时间调查、已有范围细化和实际回源。现有触发与有限回查在相同粗端点的短事件上有明确失败。M9 的两个历史误读已经通过实际来源与手动修订机制检查。
 
-[阶段十三复现命令](benchmark/STAGE13.md) · [已核验研究归档](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-12-01-stage13)
+[阶段十三复现命令](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) · [已核验研究归档](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-12-01-stage13)
 
 阶段十四分离真实源帧扫描、D1–D6 计算、M7 目录、实验图量选择、M8 查询和原图交付。5 FPS 冻结目录等价验证 19 份，包括 17 段固定库。10 FPS、直接全源与约 0.2 秒参照全源均实际执行完整视觉提名。全部真实输入为 7,791 帧。全源基础差异的独立分支可产生按需测量池及 AMR 可查时间范围。原有 DACF 累计计算根据实测边重放，AMR 继续以真实 PTS 细化并保存计算，不自动派发图片。短事件入口由实际扫描恢复。
 
 历史分配器只部分消费新增 D2/D3 的目录优先级，完整空间和比较支持通过独立 VisuReach 研究入口按需读取。八图、其他实验图量及自然库存与 Agent 最终收图分别记录。暂未证明配对优先可以替换现有展示。本轮不执行付费观察，不升级正式算法和插件。两段阶段十三留出已进入诊断曝光。
 
-[阶段十四复现与范围](benchmark/STAGE14.md) · [阶段十四研究数据归档](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-12-01-stage14)
+[阶段十四复现与范围](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) · [阶段十四研究数据归档](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-12-01-stage14)

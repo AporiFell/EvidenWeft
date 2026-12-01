@@ -57,10 +57,9 @@ flowchart LR
 
 | 路径 | 内容 |
 |---|---|
-| [p1/](p1/) · [if16_research/](if16_research/) | 源帧和比较基础、独立提名 |
-| [p223_research/](p223_research/) · [p224_research/](p224_research/) | 时序证据、选择与轻量 MCP |
-| [dacf_research/](dacf_research/) · [dacf_round2/](dacf_round2/) · [dacf_round3/](dacf_round3/) | 双锚点、过渡调查及变化空间细化 |
-| [partial_modules_stage8/](partial_modules_stage8/) | M4、R1、R2 当前独立实验入口 |
+| [p1/](p1/) · [vendor/](vendor/) | 源帧读取、基础比较与运行工具 |
+| [p224_research/](p224_research/) | 轻量 MCP、选择和它所需的运行配置 |
+| [历史研究源码](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) | IF16、IF17、P2-23、DACF/AMR、旧版算法和各阶段复跑入口 |
 | [RESEARCH_SOURCE_MANIFEST.json](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) | 本快照导入源码的 SHA-256 |
 
 ## 测试、引用与参考
