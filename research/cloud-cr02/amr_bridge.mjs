@@ -58,7 +58,11 @@ const time = await active.call('amr_refine',{node_id:'relation',mode:'time',reas
 assert.equal(time.images.length,0)
 const spatial = await active.call('amr_refine',{node_id:'relation',mode:'space',pts,native_xywh:bounded,reason})
 assert.equal(spatial.images.length,0)
-const child = spatial.summary.children[0]
+const cells = await Promise.all(spatial.summary.children.map(async ({id})=>{
+  const data=await active.call('amr_query',{node_id:id,detail:'proof'})
+  return {id,native_roi:data.native_roi}
+}))
+const child = cells[0]
 const scoped = await active.call('amr_refine',{node_id:child.id,mode:'time',reason})
 assert.equal(scoped.images.length,0)
 assert.ok(scoped.summary.scoped_calculations.every(r=>JSON.stringify(r.domain.native_xywh) === JSON.stringify(child.native_roi)))
@@ -76,7 +80,6 @@ const off=await baseline.call('delivery_request',args)
 assert.equal(shown.images.length,1)
 assert.equal(off.images.length,1)
 assert.equal(shown.images[0].attachmentId,off.images[0].attachmentId)
-const cells=spatial.summary.children.map(({id,native_roi})=>({id,native_roi}))
 assert.equal(cells.reduce((n,{native_roi:r})=>n+r[2]*r[3],0),w*h)
 await writeFile(join(out,'report.json'),JSON.stringify({case:input.case,sha,time_base,root,pts,
   fixed_grid:fixed,direct_scope:direct,spatial_child_count:cells.length,child_cells:cells,

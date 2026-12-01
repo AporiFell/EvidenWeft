@@ -17,7 +17,9 @@ PROTOCOL={
 
 
 def identity():
-    return {'version':1,'files':{name:sha256((HERE/name).read_bytes()).hexdigest() for name in SOURCES},
+    return {'version':2,
+            'pre_review_amendment':'Convert NumPy boolean to JSON-native bool; no decision or prediction change.',
+            'prior_lock_sha256':'292d9c2c33e51b3a2c86277b58564799446cf0fadb6a28506e1d9181ecfd3592','files':{name:sha256((HERE/name).read_bytes()).hexdigest() for name in SOURCES},
             'new_specifications':list(specs()),'protocol':PROTOCOL}
 
 

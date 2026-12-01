@@ -149,7 +149,7 @@ class NativeTruth:
             if any(f['visible_areas'][i]<300 for f in (r,s) for i in (1,2)):
                 return False
             centers=[np.asarray(x['affines'][1])[:,2]-np.asarray(x['affines'][2])[:,2] for x in (r,s)]
-            return abs(np.linalg.norm(centers[1])-np.linalg.norm(centers[0]))>=4
+            return bool(abs(np.linalg.norm(centers[1])-np.linalg.norm(centers[0]))>=4)
         return expected_point(self.frames,t,u) in ('approach','separation')
 
     def strict_old(self,pts,g,h):
