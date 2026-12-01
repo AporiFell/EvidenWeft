@@ -18,3 +18,7 @@ B0 的实际执行为原片 → 发布包 Python 索引及随包算法 → 六�
 阶段十二将内部计算域、对象视图、导航提示和定位标注分别审计。配对研究完善 M4/D2、D3 的像素、边缘及点组表达。M7 仍按原图 PTS 和同根组织证据，较弱局部命题无需先获得完整物体框。M5 已验收局部投影表示，跨时关系及因果仍未知。M8 的导航试验在 VisuReach 独立研究入口运行。B0、正式 0.6.0、P 及历史 XB/XD 继续保留。
 
 [阶段十二职责审计](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [消融](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [完整原图观察](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [关系互补](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [空间域对照](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30)
+
+阶段十三以同一原片真实 PTS 和独立源签名评价 U 均匀、V 基础 HSV、B0 及 C。等图量与自然库存分别比较，完整帧、跨帧顺序与时间证据单独记录。17 段 B0 等价通过，两段新增实拍仅用于冻结留出。对照未显示 C 的等图量增益。AMR 保持隔离的时间调查、已有范围细化和实际回源。现有触发与有限回查在相同粗端点的短事件上有明确失败。M9 的两个历史误读已经通过实际来源与手动修订机制检查。
+
+[阶段十三复现命令](benchmark/STAGE13.md)
