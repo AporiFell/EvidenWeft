@@ -13,3 +13,5 @@ The comparison plan contains coarse routes at 5 and 10 FPS, adjacent actual sour
 `candidate.py relations` can reuse the same signed catalogue manifest in a separate output directory. Use `--disable R0`, `R3`, `R4`, `E` or `spatial`. R4 uses the shared coherent grouping primitive even with R3 output off. E uses available R3/R4 routes individually and verifies local support on actual intermediate rasters. Base image-plane pairs do not need R0, R3, R4, E, scene detection or object identities. No U or J procedure is run. No result asserts a continuous physical trajectory, identity, contact or cause.
 
 Each bundle signs the files consumed by the VisuReach study profile. The full comparison bank and tracked support remain local in compressed receipts. The signed route index is queryable independently of original images. Verification uses actual source SHA, native PTS and equivalent frozen catalogue outputs. The relation sidecar does not change the nomination inventory.
+
+[Validation and limits](VALIDATION.md)

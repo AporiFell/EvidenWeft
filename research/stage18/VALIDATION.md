@@ -1,0 +1,11 @@
+# Stage 18 validation
+
+The fixed BWI-01 set completed 17/17 source-bound replays with the historical Windows runtime and the original package bytes. Both agree with the saved nominations, catalogue, index and wave after output path normalization. The package and LF tag export have SHA-256 8aa810d0c8e8063cfa592dc631b7365fe09fcddad7b6d8dd76a6509dab003890 under the historical tree algorithm. Windows tag export gives 57a43c1385b87ff06a864ae25d5ecf05afc7dc36017b5bf77480329f6d332996. The 109 differing files match after newline normalization. The 173 paths are identical.
+
+The candidate processed 7,791 original addresses on 19 videos, including two previously exposed recordings outside the fixed 17. The natural catalogue changed from 1,386 to 5,074. The six videos with sealed detailed assessment improved from 27/31 to 30/31 visible roles and from 9/13 to 12/13 ordered combinations. These are full-source inventory effects. Relation routes do not add catalogue images. The observation window narrowed in two outcomes and widened for a mechanical lift. Recorded LED low-state proof remains incomplete.
+
+The scoped relation report records 25,330 unique comparison roots, 6,381 evolution routes, and 4,211 routes with all endpoints already in the full-source catalogue. The only fully time-aligned evolution sequence among 13 independent registered combinations was a robot release. Two correlated route records showed the actual combination in the original images. Their tracked supports belonged to the gripper and context, so the sequence remains useful navigation without a verified workpiece trajectory. Double non-environment evolution remains unvalidated on this sample.
+
+R0, R3, R4 and E were disabled independently on the same verified video and 993 source pairs. A full-source D1 ablation also preserved every one of 628 non-D1 reasons. VisuReach b049a43312c9ee799ba8263cfb1cd8ba1767e9db ran all four navigation profiles on two real sources, including Figure 1/2 support records, temporal and spatial AMR, and native reads identical to the published package. Metadata and AMR delivered zero automatic images. No paid model was run.
+
+Full private receipts remain local under the study directory. The research branch preserves the frozen CR-01–03 commit history. No Release asset or formal branch changed.
