@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import platform
-import resource
 import subprocess
 import sys
 from time import perf_counter
@@ -100,6 +99,7 @@ def setup_history(data):
 
 
 def worker(root, case, profile):
+    import resource
     began=perf_counter()
     cv2.setNumThreads(1)
     cv2.setRNGSeed(1602)

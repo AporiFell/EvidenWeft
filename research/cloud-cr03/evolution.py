@@ -4,8 +4,6 @@ from collections import defaultdict
 import cv2
 import numpy as np
 
-from evidence import transitions
-
 CHANGE={'approaching','separating','direction_changed'}
 GROUPS={'R1':'spatial','R3':'coherent','R4':'coherent','U':'point','J':'joined'}
 
@@ -185,4 +183,5 @@ def build(rows):
 
 
 def legacy_transitions(items):
+    from evidence import transitions
     return transitions(items)
