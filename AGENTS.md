@@ -20,3 +20,4 @@ EvidenWeft 负责离线算法、评测及证据契约。VisuReach 按明确提�
 ## 历史实验源码
 
 - 已完成的独立实验、旧算法和专用复跑脚本与其依赖打包迁到 [Archive 源码归档](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01)。先核验公开许可、脱敏和下载校验，再从算法分支迁出。运行入口的真实依赖与通用 B0 工具留在算法仓库。继续历史实验时解压独立快照，保留原版本及来源绑定。
+- 目录名含 research 不能作为迁出判断。改动归档范围时，从候选提交的纯 Git 检出验证提名、建库、时序和空间计算、MCP 目录查询及 B0 工具，并执行 README 中的算法入口测试。MCP 查询已有证据包的成功不能证明生成链完整。

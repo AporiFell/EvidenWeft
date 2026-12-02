@@ -1,0 +1,35 @@
+{
+  "id": "B0",
+  "runtime_repository": "duahciM/dsh-visureach",
+  "runtime_tag": "v0.6.0",
+  "runtime_commit": "2f17ed1264834245d5c634ecf30baaf47f4996d4",
+  "vendor_git_tree": "6cf2bd78d3041df8eb15153549004419f46a9c88",
+  "runtime_tree_sha256": "57a43c1385b87ff06a864ae25d5ecf05afc7dc36017b5bf77480329f6d332996",
+  "algorithm_main_at_setup": "a18bfedb6cca5aceb15f4adc278f9565e593d32e",
+  "release_tgz_sha256": "a78ac889b5bccc2a795a63b420884587ca6e8651c3aaccaccfc215678c48602e",
+  "implementation": "independently released P2-24 vendor path under the original offline indexer",
+  "fps": 5,
+  "window_seconds": 30,
+  "disabled_dimensions": [],
+  "sample_limit": null,
+  "random_seed": 0,
+  "hash_seed": 0,
+  "research_modules_default": {
+    "P": "historical comparison only",
+    "XD_XB_AMR": "historical evaluation only",
+    "stage9_D1_area": false,
+    "realtime": false
+  },
+  "media_version": "bwi01-media-v1",
+  "assessment_iou": 0.2,
+  "environment": {
+    "platform": "Windows",
+    "python": "3.12.14",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "versions": {
+      "numpy": "2.5.5",
+      "pillow": "13.0.0"
+    }
+  }
+}

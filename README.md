@@ -59,12 +59,16 @@ flowchart LR
 |---|---|
 | [p1/](p1/) · [vendor/](vendor/) | 源帧读取、基础比较与运行工具 |
 | [p224_research/](p224_research/) | 轻量 MCP、选择和它所需的运行配置 |
-| [历史研究源码](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) | IF16、IF17、P2-23、DACF/AMR、旧版算法和各阶段复跑入口 |
+| [if16_research/](if16_research/) · [if17_research/](if17_research/) | 六维提名、候选合并与证据目录 |
+| [p223_research/](p223_research/) · [video_observer_offline060/](video_observer_offline060/) | 时序和空间证据、局部比较函数。完整安装包由 VisuReach 发布 |
+| [dacf_research/](dacf_research/) · [dacf_round2/](dacf_round2/) · [dacf_round3/](dacf_round3/) | 双锚点测量、调查区间和精确源帧读取 |
+| [benchmark/](benchmark/) | 通用 B0 验证、固定配置和素材清单工具 |
+| [历史研究源码](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) | 阶段专项运行器、完整 AMR 研究实验和历史快照 |
 | [RESEARCH_SOURCE_MANIFEST.json](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) | 本快照导入源码的 SHA-256 |
 
 ## 测试、引用与参考
 
-验证命令、发布前回归及全量复跑所需材料见 [Archive 测试与复现](https://github.com/AporiFell/EvidenWeft-Archive#测试与复现)。引用时注明所用的[源码 tag](https://github.com/AporiFell/EvidenWeft/releases)及对应实验报告。源码采用 [Apache 2.0](LICENSE)。
+运行 `python -m unittest discover -s tests` 验证提名、建库和相关算法模块。原视频回归命令见 [WORKFLOW.md](WORKFLOW.md)。阶段专项复跑需要解压 Archive 的对应源码快照。引用时注明所用的[源码 tag](https://github.com/AporiFell/EvidenWeft/releases)及对应实验报告。源码采用 [Apache 2.0](LICENSE)。
 
 [阶段八架构与依赖](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [阶段八实测报告](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [归档引用](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)
 
