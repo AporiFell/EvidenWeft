@@ -98,9 +98,15 @@ def audit(folder, rubric):
     calls={row['callId']:row for row in result['calls'] if row.get('callId')}
     chronology=[]
     for record in result['tool_results']:
-        call=calls.get(record['call'],{})
         at=record['event_index']
-        chronology.append({'at_seconds':timing[at],'event':at,'tool':call.get('name'),'arguments':call.get('arguments'),
+        message=events[at].get('data',{}).get('message',{})
+        call_id=record['call'] or message.get('toolCallId')
+        call=calls.get(call_id,{})
+        arguments=call.get('arguments')
+        if isinstance(arguments,str):
+            arguments=decode_tool(arguments)
+        chronology.append({'at_seconds':timing[at],'event':at,'tool':call.get('name'),'arguments':arguments,
+                           'call_id':call_id,
                            'output':record['text'],'actual_attachments':record['images'],'error':record['error']})
     use_routes=[]
     for row in chronology:
