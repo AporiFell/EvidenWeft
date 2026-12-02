@@ -1,28 +1,30 @@
 import unittest
-from unittest.mock import patch
-
 import numpy as np
 
-from media import render,specs,prior
-from audit import equivalent,counterpart_supported
+from media import render,specs
+from audit import equivalent
 from domains import joined_domains
-from evolution import shared_paths
+from evolution import shared_paths,track_bank
 from structure import describe_groups
 
 
 class Tests(unittest.TestCase):
     def test_counterfactual_pixels(self):
-        for split in ('development','holdout'):
-            # Do not render holdout until the frozen protocol is in place.
-            if split=='holdout':
-                continue
-            items=list(specs(split))
-            for x,y in zip(items[::2],items[1::2]):
-                a,*_=render(x)
-                b,*_=render(y)
-                np.testing.assert_array_equal(a[0],b[0])
-                np.testing.assert_array_equal(a[-1],b[-1])
-                self.assertFalse(np.array_equal(a[len(a)//2],b[len(b)//2]))
+        items=list(specs('development'))
+        for x,y in zip(items[::2],items[1::2]):
+            a,*_=render(x)
+            b,*_=render(y)
+            np.testing.assert_array_equal(a[0],b[0])
+            np.testing.assert_array_equal(a[-1],b[-1])
+            self.assertFalse(np.array_equal(a[len(a)//2],b[len(b)//2]))
+
+    def test_opaque_middle_frame_breaks_apparent_endpoint_recovery(self):
+        raster=np.random.default_rng(300).integers(0,255,(90,110),dtype=np.uint8)
+        middle=raster.copy()
+        middle[17:73,19:92]=120
+        tracks,alive=track_bank([raster,middle,raster],0,2,[[43,43],[57,48],[65,38]])
+        self.assertEqual(tracks.shape,(3,3,2))
+        self.assertFalse(any(alive))
 
     def test_point_links_require_common_native_pts(self):
         a={'pts':[0,1],'indices':[0,1],'paths':[[[[1,1],[2,2]],[[6,1],[7,2]]],
