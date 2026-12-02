@@ -70,14 +70,19 @@ def audit(folder, rubric):
     indexed=defaultdict(list)
     for name,row in (originals|derived).items():
         indexed['sha256:'+row['attachment_sha256']].append((name,row))
+    tool_results={r['event_index']:r for r in result['tool_results']}
     attachments=[]
     for a in result['images']:
         ref=a['attachment']
         matches=indexed[ref['attachmentId']]
-        paired=next(((k,z) for k,z in matches if k==a.get('evidence_id')),None)
+        event_index=a['event_index']
+        # Crop receipts expose a derived ID in JSON. Identical crops may share a
+        # payload hash, but each delivery still has its own parent association.
+        details=decode_tool(tool_results.get(event_index,{}).get('text'))
+        expected=a.get('evidence_id') or details.get('derived_id')
+        paired=next(((k,z) for k,z in matches if k==expected),None)
         if paired is None and len(matches)==1:
             paired=matches[0]
-        event_index=a['event_index']
         item={'at_seconds':timing[event_index],'event':event_index,'attachment_id':ref['attachmentId'],
               'size':[ref['width'],ref['height']],'bytes':ref.get('bytes',0),
               'later_assistant_message':a['followed_by_model_reply'],'kind':'unmatched'}
@@ -86,6 +91,8 @@ def audit(folder, rubric):
             orig=originals.get(k) if row['kind']=='original' else originals.get(row['parent_evidence_id'])
             item.update(kind=row['kind'],reference=k,parent=row.get('parent_evidence_id'),origin=row['origin'],
                         exact_pts=orig['pts'] if orig else None,native_xywh=row.get('native_xywh'),
+                        source_frame=orig.get('source_frame') if orig else None,
+                        in_catalogue=orig.get('in_catalog') if orig else None,
                         source_sha256=source,time_base=plan['time_base'],witness_candidates=roles(orig['pts'],rubric) if orig else [])
         attachments.append(item)
     calls={row['callId']:row for row in result['calls'] if row.get('callId')}
@@ -125,6 +132,7 @@ def audit(folder, rubric):
         'calls':dict(Counter(x['name'] for x in result['calls'])),'tool_results':chronology,'originals':len(all_originals),
         'crops':sum(a['kind']=='crop' for a in attachments),'unknown_attachments':sum(a['kind']=='unmatched' for a in attachments),
         'distinct_original_pts':sorted({a['exact_pts'] for a in all_originals}),
+        'distinct_off_catalogue_original_pts':sorted({a['exact_pts'] for a in all_originals if a['in_catalogue'] is False}),
         'original_delivery_repeats':len(all_originals)-len({a['exact_pts'] for a in all_originals}),
         'attachments':attachments,'public_assistant_text':assistant,'claims':claims,
         'unresolved_final':(result.get('answer') or {}).get('unknown',[]),
