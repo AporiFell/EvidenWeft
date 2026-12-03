@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.append(str(HERE.parent / 'cloud-cr02'))
+sys.path.insert(0, str(HERE.parent / 'cloud-cr02'))
 from fixtures import legacy, make_texture, hom, translation
 
 # Event windows are normalized phases on the source frame ordinal. The encoder
