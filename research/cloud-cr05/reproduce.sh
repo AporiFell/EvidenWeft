@@ -47,4 +47,5 @@ done
 "$python" -B "$research/run_cases.py" "$new" holdout "$workspace/holdout-queries" --jobs "$jobs"
 "$python" -B "$research/evaluate.py" "$new" "$workspace/holdout-queries" holdout "$workspace/results"
 "$python" -B "$research/export_results.py" "$prior" "$workspace/exposed-queries" "$new" "$workspace/holdout-queries" "$workspace/historical.json.gz" "$workspace/results"
+"$python" -B "$research/plot_curves.py" "$workspace/results"
 "$python" -B "$research/check_results.py" "$workspace/results"

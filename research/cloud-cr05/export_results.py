@@ -158,6 +158,7 @@ def export(args):
     sources=[(args.history,args.live,'development'),(args.history,args.live,'holdout'),
              (args.fresh,args.fresh_query,'holdout')]
     tasks, roots, locked_rubrics = {}, [args.live.parent,args.history,args.fresh], {}
+    query_costs = {}
     for root,query,split in sources:
         for task in read(root/f'{split}-tasks.json'):
             case=task['case']
@@ -166,8 +167,17 @@ def export(args):
             files={'queries':query/case/'result.json.gz','scopes':query/case/'scopes.json.gz',
                    'binding':root/'bundle'/case/'binding.json',
                    'relation_receipt':root/'bundle'/case/'relations-receipt.json'}
+            query_data=read(files['queries'])
+            query_costs[case]={m:{'rank_calls':sum(x['attachments']==0 and x['tool'] not in ('video_open','observation_goal')
+                                                       for x in arm['calls']),
+                                   'rank_output_bytes':sum(x['rendered_bytes'] for x in arm['calls']
+                                                           if x['attachments']==0 and x['tool'] not in ('video_open','observation_goal')),
+                                   'explicit_images_scored':len(arm['native']),
+                                   'explicit_images_access_check':len(arm['accessCheck'])}
+                               for m,arm in query_data['matched'].items()}
             dump(args.out/'receipts'/f'{case}.json.gz',{'original_hashes':{k:digest(f) for k,f in files.items()},
                    'receipts':scrub({k:read(f) for k,f in files.items()},roots)})
+    dump(args.out/'runtime-query-costs.json',query_costs)
     dump(args.out/'historical-replay.json.gz',past)
     dump(args.out/'scores.json.gz',rows)
     dump(args.out/'witnesses'/'index.json',[x for r in rows for x in r['witnesses']])
@@ -178,6 +188,19 @@ def export(args):
     dump(args.out/'holdout-counterfactual.json',read(args.fresh/'counterfactual-cr05.json'))
     protocols(args.out,rows,tasks)
     curve_file(args.out,past,rows)
+    checks = {'runtime_environment':read(args.fresh/'environment.json'),
+              'cr05_pins':read(Path(__file__).with_name('method.json'))['versions'],
+              'holdout_dense_run':read(args.fresh/'run-holdout-C.json'),
+              'holdout_query_run':read(args.fresh_query/'run-holdout.json'),
+              'exposed_development_query_run':read(args.live/'run-development.json'),
+              'exposed_historical_holdout_query_run':read(args.live/'run-holdout.json'),
+              'historical_private_regression':'unavailable',
+              'models_run':0}
+    for name,path in [('capability_runtime',args.live.parent/'capability-check'/'result.json'),
+                      ('cold_and_warm_native_parity',args.live.parent/'cold-warm-parity.json')]:
+        if path.exists():
+            checks[name]=read(path)
+    dump(args.out/'regression.json',checks)
     print(len(rows),'scored sources, actual query and scope receipts exported',flush=True)
 
 
