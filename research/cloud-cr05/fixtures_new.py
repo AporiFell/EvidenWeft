@@ -1,16 +1,17 @@
 """Small CR-05 held-out compositions rendered on the existing CR-04 layers."""
 import argparse
 from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
-import sys
 from unittest.mock import patch
 
 import cv2
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'cloud-cr04'))
-import fixtures as parent
+source = spec_from_file_location('cr04_fixture_recipe', HERE.parent / 'cloud-cr04' / 'fixtures.py')
+parent = module_from_spec(source)
+source.loader.exec_module(parent)
 
 RECIPES = {
     'handover-a': ('中间阶段，哪些纹理先改变相对位置，之后又回到原来布局？',
