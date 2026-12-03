@@ -1,0 +1,501 @@
+{
+  "public_sha256": "47a53bb230403f06c20b7c5c00d3f2785b62954b5f373bbebbae3af4f62713b1",
+  "rubrics": {
+    "CR05-T01": {
+      "case": "cr04-d-absorbed",
+      "source_sha256": "a6828f0de805b50eee2dd115af92d6ae1bb322f98481da2ccee1317b4b59efdb",
+      "rubric_sha256": "ca71a9bcca9207b2d921675f2bd23abbe0ca571395642bad538cc7247fbda2bb",
+      "positions_to_review": {
+        "held-state": [
+          6100,
+          6200,
+          6300,
+          6400,
+          6500,
+          6600,
+          6700,
+          6800
+        ],
+        "original-state": [
+          700,
+          800,
+          900,
+          1000,
+          1100,
+          1200
+        ],
+        "shift": [
+          2800,
+          2900,
+          3000,
+          3100,
+          3200,
+          3300,
+          3400
+        ]
+      },
+      "strictly_ordered": [
+        [
+          "original-state",
+          "shift",
+          "held-state"
+        ]
+      ],
+      "facts": "Verify the original image at each marked observation phase and compare the ordered phases.",
+      "competing_or_unknown": "Matching or missing observations do not establish identity or a continuous event.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    },
+    "CR05-T02": {
+      "case": "cr04-d-matched-joint",
+      "source_sha256": "1f77b9583de9187b5977f814c8118a39ad3dd4137630c63bdd438e9b4c1312b7",
+      "rubric_sha256": "6bd546a4fd9630172ef5ae96c94c879031a256eccdbce9f32826b640b0bd77cb",
+      "positions_to_review": {
+        "initial": [
+          300,
+          400,
+          500,
+          600,
+          700,
+          800
+        ],
+        "joint": [
+          3700,
+          3800,
+          3900,
+          4000,
+          4100,
+          4200,
+          4300,
+          4400,
+          4500,
+          4600,
+          4700
+        ],
+        "return": [
+          8000,
+          8100,
+          8200,
+          8300,
+          8400,
+          8500
+        ]
+      },
+      "strictly_ordered": [
+        [
+          "initial",
+          "joint",
+          "return"
+        ]
+      ],
+      "facts": "Verify the original image at each marked observation phase and compare the ordered phases.",
+      "competing_or_unknown": "Matching or missing observations do not establish identity or a continuous event.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    },
+    "CR05-T03": {
+      "case": "cr04-d-negative",
+      "source_sha256": "6a3d2d576dc28c7bb9a19fe403db172588f9cd2e200a7df6587c89ccf5fd7d59",
+      "rubric_sha256": "b7b0993436464de4aeb486cebd303c1b15e11b3f1a7662111a9719ea01b5b2dc",
+      "positions_to_review": {
+        "separate-first": [
+          1500,
+          1600,
+          1700,
+          1800,
+          1900,
+          2000,
+          2100,
+          2200,
+          2300,
+          2400
+        ],
+        "separate-later": [
+          5700,
+          5800,
+          5900,
+          6000,
+          6100,
+          6200,
+          6300,
+          6400,
+          6500,
+          6600,
+          6700
+        ]
+      },
+      "strictly_ordered": [],
+      "facts": "Verify the original image at each marked observation phase and compare the ordered phases.",
+      "competing_or_unknown": "Matching or missing observations do not establish identity or a continuous event.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    },
+    "CR05-T04": {
+      "case": "cr05-h-crossed-pulses",
+      "source_sha256": "5d607c25108e1dbdc8b17315dd29475a5dcc7ebb3a568565a94edb28c7275172",
+      "rubric_sha256": "32f06cd46593d8ecee01dbb20ab5871998afa7bd2a22699a01988b7c01f41254",
+      "positions_to_review": {
+        "baseline": [
+          507,
+          564,
+          600,
+          657,
+          714,
+          750,
+          807,
+          864,
+          900,
+          957,
+          1014,
+          1050
+        ],
+        "brief": [
+          2514,
+          2550,
+          2607
+        ],
+        "persistent": [
+          4350,
+          4407,
+          4464,
+          4500,
+          4557,
+          4614,
+          4650,
+          4707,
+          4764,
+          4800,
+          4857,
+          4914,
+          4950,
+          5007,
+          5064,
+          5100,
+          5157,
+          5214,
+          5250,
+          5307,
+          5364,
+          5400,
+          5457,
+          5514,
+          5550,
+          5607
+        ]
+      },
+      "strictly_ordered": [
+        [
+          "baseline",
+          "brief",
+          "persistent"
+        ]
+      ],
+      "facts": "A brief small-region excursion and a persistent larger response occur at different times.",
+      "competing_or_unknown": "The endpoint of one response does not establish the other.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    },
+    "CR05-T05": {
+      "case": "cr04-d-micro",
+      "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+      "rubric_sha256": "9a17e3573f323bab3d8f17d49f8d8b6d73b329e10a838d914985ed38bbd1ad48",
+      "positions_to_review": {
+        "earlier": [
+          2750,
+          2800,
+          2850,
+          2900,
+          2950,
+          3000,
+          3050,
+          3100,
+          3150,
+          3200,
+          3250
+        ],
+        "later": [
+          4600,
+          4650,
+          4700,
+          4750,
+          4800,
+          4850,
+          4900,
+          4950,
+          5000,
+          5050,
+          5100,
+          5150,
+          5200
+        ],
+        "small-change": [
+          3700,
+          3750,
+          3800,
+          3850,
+          3900
+        ]
+      },
+      "strictly_ordered": [
+        [
+          "earlier",
+          "small-change",
+          "later"
+        ]
+      ],
+      "facts": "The small yellow region shifts briefly while larger unrelated changes occur.",
+      "competing_or_unknown": "A valid automated bracket may correspond to the distractor.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    },
+    "CR05-T06": {
+      "case": "cr04-d-simple-static",
+      "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+      "rubric_sha256": "c74fce0c87bad179c0236e6b0d9e18f08a9a1ecddddf2da9222f360284af4d2f",
+      "positions_to_review": {
+        "end": [
+          7400,
+          7500,
+          7600,
+          7700,
+          7800,
+          7900,
+          8000,
+          8100,
+          8200,
+          8300,
+          8400,
+          8500,
+          8600,
+          8700
+        ],
+        "start": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700,
+          800,
+          900,
+          1000,
+          1100,
+          1200,
+          1300
+        ]
+      },
+      "strictly_ordered": [],
+      "facts": "The synthetic layout is unchanged in the recorded interval.",
+      "competing_or_unknown": "Multiple timestamped PNGs can have identical pixels.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    },
+    "CR05-T07": {
+      "case": "cr05-h-handover-a",
+      "source_sha256": "9b3193091216c27d6d4f677d9b3fb7eebce5742500f62a46b151357c96e15117",
+      "rubric_sha256": "0a373ca9f49ce885f148758a30be00168aac6cb0792df05b540f9b971a1a0b62",
+      "positions_to_review": {
+        "baseline": [
+          214,
+          300,
+          407,
+          514,
+          600,
+          707,
+          814,
+          900
+        ],
+        "first-excursion": [
+          2400,
+          2507,
+          2614,
+          2700,
+          2807,
+          2914,
+          3000,
+          3107,
+          3214,
+          3300,
+          3407,
+          3514
+        ],
+        "return": [
+          7200,
+          7307,
+          7414,
+          7500,
+          7607,
+          7714,
+          7800,
+          7907
+        ],
+        "second-excursion": [
+          4907,
+          5014,
+          5100,
+          5207,
+          5314,
+          5400,
+          5507,
+          5614,
+          5700,
+          5807,
+          5914,
+          6000
+        ]
+      },
+      "strictly_ordered": [
+        [
+          "baseline",
+          "first-excursion",
+          "second-excursion",
+          "return"
+        ]
+      ],
+      "facts": "Middle images contain two different relative layouts, with independent orange motion first.",
+      "competing_or_unknown": "The paired clip has the same first and last pixels, but different first-excursion relative motion.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    },
+    "CR05-T08": {
+      "case": "cr05-h-handover-b",
+      "source_sha256": "f88e63c1c82568d35083cd9e64b0d8b834210d57a1992735ed7bec0a083552c7",
+      "rubric_sha256": "35b639b54366315c2780b0377fe057c4bd616c390e941820eb976adf855c003d",
+      "positions_to_review": {
+        "baseline": [
+          214,
+          300,
+          407,
+          514,
+          600,
+          707,
+          814,
+          900
+        ],
+        "first-excursion": [
+          2400,
+          2507,
+          2614,
+          2700,
+          2807,
+          2914,
+          3000,
+          3107,
+          3214,
+          3300,
+          3407,
+          3514
+        ],
+        "return": [
+          7200,
+          7307,
+          7414,
+          7500,
+          7607,
+          7714,
+          7800,
+          7907
+        ],
+        "second-excursion": [
+          4907,
+          5014,
+          5100,
+          5207,
+          5314,
+          5400,
+          5507,
+          5614,
+          5700,
+          5807,
+          5914,
+          6000
+        ]
+      },
+      "strictly_ordered": [
+        [
+          "baseline",
+          "first-excursion",
+          "second-excursion",
+          "return"
+        ]
+      ],
+      "facts": "The earlier excursion also moves cyan, producing a different visible relative layout.",
+      "competing_or_unknown": "The paired clip has the same first and last pixels.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    },
+    "CR05-T09": {
+      "case": "cr05-h-emergence",
+      "source_sha256": "3b4d76518aefaad76c7ba0f2174faef6e25c011de517d9a74c388996095529db",
+      "rubric_sha256": "018d5197754169ebf3205e0ba13ac19d054e4cffdeaa7e236a92ebf73e980021",
+      "positions_to_review": {
+        "hidden": [
+          4007,
+          4114,
+          4200
+        ],
+        "visible-after": [
+          6107,
+          6214,
+          6300,
+          6407,
+          6514,
+          6600,
+          6707,
+          6814,
+          6900
+        ],
+        "visible-before": [
+          814,
+          900,
+          1007,
+          1114,
+          1200,
+          1307,
+          1414,
+          1500
+        ]
+      },
+      "strictly_ordered": [
+        [
+          "visible-before",
+          "hidden",
+          "visible-after"
+        ]
+      ],
+      "facts": "Covered pixels disappear from the image for part of the source.",
+      "competing_or_unknown": "The path and identity behind the opaque reference remain unknown.",
+      "claims_requiring_review": [
+        "spatial referent matches the claim",
+        "separate visible states and unknown intervals",
+        "verify alternate explanations against native originals"
+      ]
+    }
+  }
+}

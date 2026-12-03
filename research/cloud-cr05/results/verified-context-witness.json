@@ -1,0 +1,44 @@
+{
+  "native_witness": {
+    "case": "cr04-d-repeated",
+    "pts": 6400,
+    "time_base": "1/1000",
+    "source_sha256": "73f75d881e1cbf2ba1d3fd494e63a9820aca25198729b4c9fdfca5feb447c3d4",
+    "native_rgb_sha256": "b49586c1501afe9049171912b3abfae0d1398cebf38abc4f9fa2974b9f4a021c",
+    "png_sha256": "caeab2a877c4e38f3c050f765e0a10211d9d7c0d1c360f51f9f189f3cae70a5e",
+    "file": "witnesses/cr04-d-repeated/6400.png",
+    "selection": "verified_relative_path_on_other_layers",
+    "roles": [
+      "separation"
+    ]
+  },
+  "runtime_receipt": "sha256:39e79b440f19edca142aa429959643f5fde9e3e53b4ce8a541ffdd8b5787ceff",
+  "sequence_id": "b52673c36260ac8c9d7739ba0f81de46a1528f2e4bfeb1b5d5477da74ec225e5",
+  "review": {
+    "verification": "verified_transition",
+    "owners": [
+      0,
+      3
+    ],
+    "stride_count": 2,
+    "pts": [
+      6400,
+      6900,
+      7400
+    ],
+    "states": [
+      "approaching",
+      "separating"
+    ],
+    "roots": [
+      "73f75d881e1cbf2ba1d3fd494e63a9820aca25198729b4c9fdfca5feb447c3d4:64:6400:1/1000|73f75d881e1cbf2ba1d3fd494e63a9820aca25198729b4c9fdfca5feb447c3d4:69:6900:1/1000:cr02_correspondence",
+      "73f75d881e1cbf2ba1d3fd494e63a9820aca25198729b4c9fdfca5feb447c3d4:69:6900:1/1000|73f75d881e1cbf2ba1d3fd494e63a9820aca25198729b4c9fdfca5feb447c3d4:74:7400:1/1000:cr02_correspondence"
+    ],
+    "channel": "R3",
+    "slot_pts": [
+      6400
+    ],
+    "target_anchor": false,
+    "target_pair": false
+  }
+}

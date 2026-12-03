@@ -1,0 +1,222 @@
+{
+  "runtime_environment": {
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "hash_seed": 0,
+    "numpy": "2.5.5",
+    "opencv": "5.0.0",
+    "opencv_worker_threads": 1,
+    "pillow": "13.0.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "cr05_pins": {
+    "cr04": "a7b9790665da960c95ed8b9db00febd9364137d5",
+    "stage18_algorithm": "6966b1980f04a566a1e9aa407c7de8a61a8b273a",
+    "stage18_plugin": "b049a43312c9ee799ba8263cfb1cd8ba1767e9db",
+    "capability_plugin": "4b600cc0aa31244098024da4d2c570424f2acfec"
+  },
+  "holdout_dense_run": {
+    "cr05-h-crossed-pulses": {
+      "C": "passed"
+    },
+    "cr05-h-emergence": {
+      "C": "passed"
+    },
+    "cr05-h-handover-a": {
+      "C": "passed"
+    },
+    "cr05-h-handover-b": {
+      "C": "passed"
+    },
+    "cr05-h-limit-then-shift": {
+      "C": "passed"
+    },
+    "cr05-h-switchback": {
+      "C": "passed"
+    }
+  },
+  "holdout_query_run": {
+    "cr05-h-handover-a": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr05-h-handover-b": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr05-h-crossed-pulses": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr05-h-emergence": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr05-h-limit-then-shift": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr05-h-switchback": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    }
+  },
+  "exposed_development_query_run": {
+    "cr04-d-repeated": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-matched-joint": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-matched-split": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-micro": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-parallax": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-relay": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-absorbed": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-screen": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-flash": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-boundary": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-negative": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-independent": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-simple-static": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-d-simple-approach": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    }
+  },
+  "exposed_historical_holdout_query_run": {
+    "cr04-h-repeated": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-matched-joint": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-matched-split": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-micro": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-parallax": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-relay": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-absorbed": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-screen": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-flash": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-boundary": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    },
+    "cr04-h-negative": {
+      "warm": 0,
+      "search": 0,
+      "scope": 0
+    }
+  },
+  "historical_private_regression": "unavailable",
+  "models_run": 0,
+  "capability_runtime": {
+    "passed": true,
+    "video_sha256": "e840546559bed5a29969e16433beca22bddcb770a03ff2c79234b5f722d8af9c",
+    "formal_tools": 32,
+    "stage18_d_amr_tools": 34,
+    "directory_static_d_tools": 34,
+    "directory_dynamic_initial_tools": 8,
+    "capabilities_in_manifest": 45,
+    "tools_in_manifest": 39,
+    "metadata_image_attachments": 0,
+    "explicit_image_attachments": 5,
+    "real_dsh_tools_verified": true
+  },
+  "cold_and_warm_native_parity": {
+    "case": "cr04-d-micro",
+    "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+    "selected_original_bytes_same_cold_and_warm": 67,
+    "same_catalogue_organization": true,
+    "same_cold_and_warm_originals_within_each_of_four_modes": true
+  }
+}

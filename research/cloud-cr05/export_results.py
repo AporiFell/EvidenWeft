@@ -2,10 +2,12 @@
 import argparse
 from collections import Counter
 import csv
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from pathlib import Path
 
-from replay import read, dump, DIMS
+from PIL import Image
+
+from replay import HERE, read, dump, DIMS
 
 
 def digest(path):
@@ -119,15 +121,34 @@ def curve_file(out, past, rows):
                 line(r['case'],r['cohort'],'evolution',key,v['matched'])
 
 
+FACTS = {
+    'simple-static': ('The synthetic layout is unchanged in the recorded interval.',
+                      'Multiple timestamped PNGs can have identical pixels.'),
+    'repeated': ('The orange and cyan textures exhibit different relations across episodes.',
+                 'A background or third-layer route can point to a useful original without measuring that pair.'),
+    'micro': ('The small yellow region shifts briefly while larger unrelated changes occur.',
+              'A valid automated bracket may correspond to the distractor.'),
+    'handover-a': ('Middle images contain two different relative layouts, with independent orange motion first.',
+                   'The paired clip has the same first and last pixels, but different first-excursion relative motion.'),
+    'handover-b': ('The earlier excursion also moves cyan, producing a different visible relative layout.',
+                   'The paired clip has the same first and last pixels.'),
+    'emergence': ('Covered pixels disappear from the image for part of the source.',
+                  'The path and identity behind the opaque reference remain unknown.'),
+    'crossed-pulses': ('A brief small-region excursion and a persistent larger response occur at different times.',
+                       'The endpoint of one response does not establish the other.'),
+}
+
+
 def protocols(out, rows, tasks):
     def count(x):
         return len(x['roles'])
     visible = [r for r in rows if count(r['matched']['B']) > count(r['matched']['A'])]
-    ranking = [r for r in rows if r['organization']['combined'].get('8') and
-               count(r['organization']['combined']['8'])>count(r['organization']['time']['8'])]
+    ranking = [r for r in rows if r['organization']['temporal_ranges'].get('8') and
+               count(r['organization']['temporal_ranges']['8'])>count(r['organization']['time']['8'])]
     links = [r for r in rows if len(r['follow']['combined']['new_roles'])>len(r['follow']['time']['new_roles'])]
-    evolution = [r for r in rows if count(r['evolution']['support_domain']['matched'])>
-                 count(r['evolution']['host_first']['matched'])]
+    evolution = sorted((r for r in rows if count(r['evolution']['query_ranges']['matched'])>
+                        count(r['evolution']['host_first']['matched'])),
+                       key=lambda r:r['cohort']!='holdout')
     by_name={r['case']:r for r in rows}
     options={'addresses_vs_reasons':visible, 'optional_ordering':ranking, 'anchor_relationships':links,
              'evolution_views':evolution, 'disclosure':['cr04-d-micro'], 'low_burden_control':['cr04-d-simple-static'],
@@ -141,14 +162,57 @@ def protocols(out, rows, tasks):
             key = f'CR05-T{len(public)+1:02d}'
             public[key]={'question':tasks[case]['question'],'source_sha256':r['sha256'],'frozen_factor':factor,
                          'source_authority':'same assigned source, all legal native PTS, same native image quality'}
+            facts,alternative=FACTS.get(case[7:],(
+                'Verify the original image at each marked observation phase and compare the ordered phases.',
+                'Matching or missing observations do not establish identity or a continuous event.'))
             rubrics[key]={'case':case,'source_sha256':r['sha256'],'rubric_sha256':r['rubric_sha256'],
                           'positions_to_review':r['roles'],'strictly_ordered':r['combinations'],
-                          'facts':'Compare the visible support at the named rubric phases using actual source pixels.',
+                          'facts':facts,'competing_or_unknown':alternative,
                           'claims_requiring_review':['spatial referent matches the claim','separate visible states and unknown intervals',
                                                      'verify alternate explanations against native originals']}
     dump(out/'future-agent-tasks.json',{'models_run':0,'tasks':public,
-        'procedure':'Use one paired change at a time. Present only the natural question and opaque authorized source alias.'})
+        'procedure':'Use one paired change at a time. Present only the natural question and opaque authorized source alias.',
+        'conditions': {'addresses_vs_reasons':'Same catalogue A/B, common exact source, expose only nomination reasons',
+                       'optional_ordering':'Same catalogue and tools, original ordering versus optional time-partition view',
+                       'anchor_relationships':'Same existing native anchor, ordinary temporal follow-up versus optional measured links',
+                       'evolution_views':'Same measured E inventory and native access, host first page versus independent time-range view',
+                       'disclosure':'Same D tools after disclosure, static versus dynamic with static fallback',
+                       'low_burden_control':'Allow independent native time/address navigation',
+                       'identical_boundary_pair':'Evaluate paired sources in separate randomized sessions',
+                       'unknown_occlusion':'Grade observability from exact images and explicitly retained unknowns'}})
     dump(out/'future-agent-rubrics.json',{'public_sha256':digest(out/'future-agent-tasks.json'),'rubrics':rubrics})
+
+
+def contextual_witness(out, live, rows):
+    reviews = HERE.parent/'cloud-cr04'/'results'/'matrix'
+    for r in rows:
+        case=r['case']
+        review=reviews/f'{case}-chain-review.json.gz'
+        if not review.exists():
+            continue
+        verdicts=read(review)
+        query=read(live/case/'result.json.gz')
+        order=query['evolution']['distributed']
+        for route in order['ids']:
+            verdict=verdicts[route]
+            possible=set(order['images']).intersection(verdict['slot_pts'])
+            if not possible or verdict['verification']!='verified_transition' or verdict['target_anchor']:
+                continue
+            pts=min(possible)
+            index=r['source_clock'].index(pts)
+            frame=live/case/'source-native'/r['sha256']/f'frame_{index}.png'
+            output=out/'witnesses'/case/f'{pts}.png'
+            output.parent.mkdir(parents=True,exist_ok=True)
+            with Image.open(frame) as media:
+                digest_rgb=sha256(media.tobytes()).hexdigest()
+                media.save(output,optimize=True)
+            doc={'case':case,'pts':pts,'time_base':query['time_base'],'source_sha256':r['sha256'],
+                 'native_rgb_sha256':digest_rgb,'png_sha256':digest(output),'file':str(output.relative_to(out)),
+                 'selection':'verified_relative_path_on_other_layers','roles':[k for k,v in r['roles'].items() if pts in v]}
+            dump(out/'verified-context-witness.json',{'native_witness':doc,'runtime_receipt':query['native'][str(pts)],
+                                                    'sequence_id':route,'review':verdict})
+            return doc
+    return None
 
 
 def export(args):
@@ -180,7 +244,11 @@ def export(args):
     dump(args.out/'runtime-query-costs.json',query_costs)
     dump(args.out/'historical-replay.json.gz',past)
     dump(args.out/'scores.json.gz',rows)
-    dump(args.out/'witnesses'/'index.json',[x for r in rows for x in r['witnesses']])
+    frame_index = {x['file']:x for r in rows for x in r['witnesses']}
+    context = contextual_witness(args.out,args.live,[r for r in rows if r['cohort']=='exposed'])
+    if context:
+        frame_index[context['file']]=context
+    dump(args.out/'witnesses'/'index.json',list(frame_index.values()))
     dump(args.out/'summary.json',{'historical':historical(past),'current':{cohort:summaries(
         [r for r in rows if r['cohort']==cohort]) for cohort in ('exposed','holdout')}})
     dump(args.out/'holdout-source-and-rubric.json.gz',{case:{'task':scrub(tasks[case],roots),'rubric':rubric}

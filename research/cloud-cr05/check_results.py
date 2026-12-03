@@ -52,6 +52,11 @@ def check(root):
         assert all(x['attachments']==0 for x in q['calls'] if x['tool']!='delivery_request')
     assert disclosure>=2 and metadata_attachment_count==0
     witnesses=read(root/'witnesses/index.json')
+    context=read(root/'verified-context-witness.json')
+    assert context['native_witness'] in witnesses and context['review']['verification']=='verified_transition'
+    assert not context['review']['target_anchor']
+    with Image.open(root/'coverage-curves.png') as plot:
+        assert plot.width>1000 and plot.height>1000
     for witness in witnesses:
         original=root/witness['file']
         assert digest(original)==witness['png_sha256']

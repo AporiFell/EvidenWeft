@@ -1,0 +1,808 @@
+{
+  "cr04-d-repeated": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9216,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16398,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24479,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 21683,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-matched-joint": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8782,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15709,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24672,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20556,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-matched-split": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8778,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16107,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24415,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20514,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-micro": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9323,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 17401,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23797,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 19954,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-parallax": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9121,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15904,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 25240,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 21966,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-relay": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9224,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16237,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 25056,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16033,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-absorbed": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 7187,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15011,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 18716,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15702,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-screen": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8334,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16283,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 22421,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9086,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-flash": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9321,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16973,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24015,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20333,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-boundary": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9494,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15644,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23968,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16872,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-negative": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9218,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 17079,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23676,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20559,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-independent": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9228,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15492,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23949,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 21032,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-simple-static": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 2232,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 6262,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 2933,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 2933,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-d-simple-approach": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 7649,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15983,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23583,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15913,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-repeated": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9326,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16435,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24305,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 21163,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-matched-joint": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8763,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15730,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24674,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 21528,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-matched-split": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8882,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16438,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24222,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15957,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-micro": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9421,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 17447,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23341,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15504,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-parallax": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9334,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15763,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 25111,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20919,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-relay": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9344,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16256,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24208,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20654,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-absorbed": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 7513,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 14975,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 18924,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8960,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-screen": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8424,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16403,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23190,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16012,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-flash": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9425,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 17353,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24058,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20484,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-boundary": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9625,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15698,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 25128,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16093,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr04-h-negative": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9334,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 17209,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24386,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 21770,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr05-h-handover-a": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8886,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15725,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24028,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20599,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr05-h-handover-b": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8880,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16128,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23703,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 22334,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr05-h-crossed-pulses": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 7649,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 13932,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23867,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 22153,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr05-h-emergence": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 8888,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16695,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 23986,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 16072,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr05-h-limit-then-shift": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9393,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15369,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24429,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 14574,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  },
+  "cr05-h-switchback": {
+    "A": {
+      "rank_calls": 4,
+      "rank_output_bytes": 9344,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "B": {
+      "rank_calls": 4,
+      "rank_output_bytes": 15822,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "C": {
+      "rank_calls": 4,
+      "rank_output_bytes": 24201,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    },
+    "D": {
+      "rank_calls": 4,
+      "rank_output_bytes": 20713,
+      "explicit_images_scored": 6,
+      "explicit_images_access_check": 1
+    }
+  }
+}
