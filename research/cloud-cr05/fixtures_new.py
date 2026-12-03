@@ -83,6 +83,9 @@ def generate(root):
                 witnesses[scene] = [sha256(data[i].tobytes()).hexdigest() for i in (0, len(data) // 2, -1)]
         rubric = root / 'rubric' / f'{case}.json'
         model = parent.json.loads(rubric.read_text())
+        if len(windows) == 4:
+            model['combinations'] = [[r for r, _, _ in windows]]
+            parent.legacy.save(rubric, model)
         tasks.append({'case': case, 'question': text, 'source_sha256': model['sha256'],
                       'source': str(root / 'media' / case / 'source.mp4')})
     left, right = (witnesses[x] for x in PAIRS)
