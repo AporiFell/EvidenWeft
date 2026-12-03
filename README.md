@@ -1,5 +1,4 @@
 # EvidenWeft
-To weave fragments into understanding.
 
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Stage 8](https://img.shields.io/badge/research-stage%208-5865F2)](https://github.com/AporiFell/EvidenWeft/releases/tag/modules-stage8)
