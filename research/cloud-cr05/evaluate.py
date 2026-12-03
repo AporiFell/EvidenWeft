@@ -26,6 +26,20 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 
+def attachment_digest(native_png):
+    data = native_png.read_bytes()
+    assert data.startswith(b'\x89PNG\r\n\x1a\n')
+    # VisuReach's attachPng passes structural and image chunks to the attachment store.
+    offset, payload = 8, [data[:8]]
+    while offset < len(data):
+        end = offset + 12 + int.from_bytes(data[offset:offset + 4], 'big')
+        assert end <= len(data)
+        if data[offset + 4:offset + 8] in (b'IHDR',b'PLTE',b'tRNS',b'IDAT',b'IEND'):
+            payload.append(data[offset:end])
+        offset = end
+    return 'sha256:' + digest(b''.join(payload))
+
+
 def address_sets(points, rubric, pixels):
     row = score(points, rubric)
     row['pixel_repeat'] = row['n'] - len({pixels[p] for p in points})
@@ -141,7 +155,7 @@ def score_case(root, query, case, output, old):
                for m in raw['matched'].values() for r in m['calls'] if r['tool']=='delivery_request')
     native_dir=folder/'source-native'/rubric['sha256']
     verified = {}
-    receipt_sets = [raw['native']]
+    receipt_sets = [raw['native']] + ([scope['amr']['originals']] if scope.get('amr') else [])
     for m in raw['matched'].values():
         receipt_sets.extend([m['native'],m['accessCheck']])
     for receipt_set in receipt_sets:
@@ -151,7 +165,7 @@ def score_case(root, query, case, output, old):
                 img = native_dir/f'frame_{truth.pts[p]}.png'
                 with Image.open(img) as decoded:
                     assert digest(decoded.tobytes()) == pixels[p]
-                verified[p] = 'sha256:' + digest(img.read_bytes())
+                verified[p] = attachment_digest(img)
             assert verified[p] == receipt
     historical = CR04/'results'/'matrix'/f'{case}-chain-review.json.gz'
     if old:
