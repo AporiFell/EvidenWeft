@@ -97,7 +97,7 @@ def main(root, split, phase, jobs):
             subprocess.run([*cmd, 'C'], check=True)
         else:
             subset = [case for case in cases if any(case.endswith('-' + scene) for scene in DENSITY_CASES)]
-            subprocess.run([*cmd, 'A', 'D', '--select', *subset], check=True)
+            subprocess.run([*cmd, 'A', 'B', 'D', '--select', *subset], check=True)
         return
     with ThreadPoolExecutor(max_workers=jobs) as executor:
         list(executor.map(lambda case: bundle(root, case), cases))
