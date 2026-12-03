@@ -6,6 +6,14 @@
 
 EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/dsh-visureach)，实验数据和失败记录见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
 
+## 从哪里开始
+
+| 想做什么 | 去哪里 |
+|---|---|
+| 安装 DSH 插件 | [VisuReach v0.6.0](https://github.com/AporiFell/dsh-visureach/releases/tag/v0.6.0) |
+| 运行算法、验证 B0 | [快速开始](#快速开始) · [工作流程](WORKFLOW.md) |
+| 查研究报告、下载已公开数据或历史复跑源码 | [阶段与附件索引](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md) |
+
 ## 核心能力
 
 - **D1–D6 独立提名。** 每个维度分别保存提名理由和比较根，同一个源帧可有多个独立理由。
@@ -64,7 +72,8 @@ flowchart LR
 | [dacf_research/](dacf_research/) · [dacf_round2/](dacf_round2/) · [dacf_round3/](dacf_round3/) | 双锚点测量、调查区间和精确源帧读取 |
 | [benchmark/](benchmark/) | 通用 B0 验证、固定配置和素材清单工具 |
 | [历史研究源码](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) | 阶段专项运行器、完整 AMR 研究实验和历史快照 |
-| [RESEARCH_SOURCE_MANIFEST.json](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) | 本快照导入源码的 SHA-256 |
+| [源码附件校验清单](https://github.com/AporiFell/EvidenWeft-Archive/releases/download/research-source-2026-12-01/archive-index.json) | 两个历史源码 ZIP 的 SHA-256；逐文件记录见各包内的 `ARCHIVE-MANIFEST.json` |
+| [旧版运行时源码清单](https://github.com/AporiFell/EvidenWeft-Archive/releases/download/records-2026-11-30/provenance.zip) | `provenance.zip` 内的 `algorithm/RESEARCH_SOURCE_MANIFEST.json`；与历史源码 ZIP 的校验清单是两份不同资料 |
 
 ## 测试、引用与参考
 
