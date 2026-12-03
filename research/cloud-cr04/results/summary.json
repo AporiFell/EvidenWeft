@@ -1,0 +1,1629 @@
+{
+  "development": {
+    "cases": 14,
+    "native_addresses": 1619,
+    "registered_roles": 40,
+    "registered_ordered": 12,
+    "navigation": {
+      "A": {
+        "roles": 25,
+        "ordered": 3,
+        "addresses": 164,
+        "outside": 131,
+        "repeated_slot_addresses": 8,
+        "metadata_calls": 42,
+        "rendered_metadata_bytes": 29736,
+        "direct_endpoints": {
+          "roles": 2,
+          "ordered": 0,
+          "addresses": 28,
+          "outside": 26,
+          "repeated_slot_addresses": 0
+        },
+        "routes": {
+          "time": {
+            "roles": 25,
+            "ordered": 3,
+            "addresses": 164,
+            "outside": 131,
+            "repeated_slot_addresses": 8
+          }
+        }
+      },
+      "B": {
+        "roles": 29,
+        "ordered": 5,
+        "addresses": 297,
+        "outside": 231,
+        "repeated_slot_addresses": 37,
+        "metadata_calls": 216,
+        "rendered_metadata_bytes": 344798,
+        "direct_endpoints": {
+          "roles": 2,
+          "ordered": 0,
+          "addresses": 28,
+          "outside": 26,
+          "repeated_slot_addresses": 0
+        },
+        "routes": {
+          "time": {
+            "roles": 25,
+            "ordered": 3,
+            "addresses": 164,
+            "outside": 131,
+            "repeated_slot_addresses": 8
+          },
+          "reasons": {
+            "roles": 24,
+            "ordered": 2,
+            "addresses": 162,
+            "outside": 122,
+            "repeated_slot_addresses": 16
+          }
+        }
+      },
+      "C": {
+        "roles": 29,
+        "ordered": 5,
+        "addresses": 320,
+        "outside": 252,
+        "repeated_slot_addresses": 39,
+        "metadata_calls": 384,
+        "rendered_metadata_bytes": 777841,
+        "direct_endpoints": {
+          "roles": 2,
+          "ordered": 0,
+          "addresses": 28,
+          "outside": 26,
+          "repeated_slot_addresses": 0
+        },
+        "routes": {
+          "time": {
+            "roles": 25,
+            "ordered": 3,
+            "addresses": 164,
+            "outside": 131,
+            "repeated_slot_addresses": 8
+          },
+          "reasons": {
+            "roles": 24,
+            "ordered": 2,
+            "addresses": 162,
+            "outside": 122,
+            "repeated_slot_addresses": 16
+          },
+          "change": {
+            "roles": 2,
+            "ordered": 0,
+            "addresses": 25,
+            "outside": 21,
+            "repeated_slot_addresses": 2
+          },
+          "local": {
+            "roles": 7,
+            "ordered": 0,
+            "addresses": 54,
+            "outside": 44,
+            "repeated_slot_addresses": 3
+          }
+        }
+      },
+      "D": {
+        "roles": 29,
+        "ordered": 5,
+        "addresses": 362,
+        "outside": 289,
+        "repeated_slot_addresses": 44,
+        "metadata_calls": 398,
+        "rendered_metadata_bytes": 843265,
+        "direct_endpoints": {
+          "roles": 2,
+          "ordered": 0,
+          "addresses": 28,
+          "outside": 26,
+          "repeated_slot_addresses": 0
+        },
+        "routes": {
+          "time": {
+            "roles": 25,
+            "ordered": 3,
+            "addresses": 164,
+            "outside": 131,
+            "repeated_slot_addresses": 8
+          },
+          "reasons": {
+            "roles": 24,
+            "ordered": 2,
+            "addresses": 162,
+            "outside": 122,
+            "repeated_slot_addresses": 16
+          },
+          "change": {
+            "roles": 2,
+            "ordered": 0,
+            "addresses": 25,
+            "outside": 21,
+            "repeated_slot_addresses": 2
+          },
+          "local": {
+            "roles": 7,
+            "ordered": 0,
+            "addresses": 54,
+            "outside": 44,
+            "repeated_slot_addresses": 3
+          },
+          "evolution": {
+            "roles": 5,
+            "ordered": 0,
+            "addresses": 64,
+            "outside": 57,
+            "repeated_slot_addresses": 2
+          }
+        }
+      }
+    },
+    "subsets": {
+      "D1": {
+        "roles": 26,
+        "ordered": 4,
+        "addresses": 790,
+        "outside": 622,
+        "repeated_slot_addresses": 142,
+        "pixel_count": 634,
+        "distinct_measurement_loci": 1686
+      },
+      "D2": {
+        "roles": 28,
+        "ordered": 5,
+        "addresses": 878,
+        "outside": 700,
+        "repeated_slot_addresses": 150,
+        "pixel_count": 747,
+        "distinct_measurement_loci": 1322
+      },
+      "D3": {
+        "roles": 26,
+        "ordered": 4,
+        "addresses": 790,
+        "outside": 622,
+        "repeated_slot_addresses": 142,
+        "pixel_count": 634,
+        "distinct_measurement_loci": 1686
+      },
+      "D4": {
+        "roles": 0,
+        "ordered": 0,
+        "addresses": 5,
+        "outside": 5,
+        "repeated_slot_addresses": 0,
+        "pixel_count": 5,
+        "distinct_measurement_loci": 5
+      },
+      "D5": {
+        "roles": 6,
+        "ordered": 0,
+        "addresses": 114,
+        "outside": 102,
+        "repeated_slot_addresses": 6,
+        "pixel_count": 98,
+        "distinct_measurement_loci": 120
+      },
+      "D6": {
+        "roles": 21,
+        "ordered": 1,
+        "addresses": 120,
+        "outside": 94,
+        "repeated_slot_addresses": 5,
+        "pixel_count": 95,
+        "distinct_measurement_loci": 120
+      },
+      "D1+D2": {
+        "roles": 28,
+        "ordered": 5,
+        "addresses": 959,
+        "outside": 762,
+        "repeated_slot_addresses": 169,
+        "pixel_count": 768,
+        "distinct_measurement_loci": 3008
+      },
+      "D1+D3": {
+        "roles": 26,
+        "ordered": 4,
+        "addresses": 790,
+        "outside": 622,
+        "repeated_slot_addresses": 142,
+        "pixel_count": 634,
+        "distinct_measurement_loci": 3372
+      },
+      "D1+D4": {
+        "roles": 26,
+        "ordered": 4,
+        "addresses": 791,
+        "outside": 623,
+        "repeated_slot_addresses": 142,
+        "pixel_count": 635,
+        "distinct_measurement_loci": 1691
+      },
+      "D1+D5": {
+        "roles": 28,
+        "ordered": 6,
+        "addresses": 830,
+        "outside": 657,
+        "repeated_slot_addresses": 145,
+        "pixel_count": 664,
+        "distinct_measurement_loci": 1806
+      },
+      "D1+D6": {
+        "roles": 32,
+        "ordered": 6,
+        "addresses": 854,
+        "outside": 672,
+        "repeated_slot_addresses": 150,
+        "pixel_count": 665,
+        "distinct_measurement_loci": 1806
+      },
+      "D2+D3": {
+        "roles": 28,
+        "ordered": 5,
+        "addresses": 959,
+        "outside": 762,
+        "repeated_slot_addresses": 169,
+        "pixel_count": 768,
+        "distinct_measurement_loci": 3008
+      },
+      "D2+D4": {
+        "roles": 28,
+        "ordered": 5,
+        "addresses": 879,
+        "outside": 701,
+        "repeated_slot_addresses": 150,
+        "pixel_count": 748,
+        "distinct_measurement_loci": 1327
+      },
+      "D2+D5": {
+        "roles": 29,
+        "ordered": 6,
+        "addresses": 896,
+        "outside": 715,
+        "repeated_slot_addresses": 152,
+        "pixel_count": 756,
+        "distinct_measurement_loci": 1442
+      },
+      "D2+D6": {
+        "roles": 33,
+        "ordered": 7,
+        "addresses": 935,
+        "outside": 748,
+        "repeated_slot_addresses": 154,
+        "pixel_count": 758,
+        "distinct_measurement_loci": 1442
+      },
+      "D3+D4": {
+        "roles": 26,
+        "ordered": 4,
+        "addresses": 791,
+        "outside": 623,
+        "repeated_slot_addresses": 142,
+        "pixel_count": 635,
+        "distinct_measurement_loci": 1691
+      },
+      "D3+D5": {
+        "roles": 28,
+        "ordered": 6,
+        "addresses": 830,
+        "outside": 657,
+        "repeated_slot_addresses": 145,
+        "pixel_count": 664,
+        "distinct_measurement_loci": 1806
+      },
+      "D3+D6": {
+        "roles": 32,
+        "ordered": 6,
+        "addresses": 854,
+        "outside": 672,
+        "repeated_slot_addresses": 150,
+        "pixel_count": 665,
+        "distinct_measurement_loci": 1806
+      },
+      "D4+D5": {
+        "roles": 6,
+        "ordered": 0,
+        "addresses": 119,
+        "outside": 107,
+        "repeated_slot_addresses": 6,
+        "pixel_count": 103,
+        "distinct_measurement_loci": 125
+      },
+      "D4+D6": {
+        "roles": 21,
+        "ordered": 1,
+        "addresses": 125,
+        "outside": 99,
+        "repeated_slot_addresses": 5,
+        "pixel_count": 100,
+        "distinct_measurement_loci": 125
+      },
+      "D5+D6": {
+        "roles": 24,
+        "ordered": 1,
+        "addresses": 230,
+        "outside": 192,
+        "repeated_slot_addresses": 14,
+        "pixel_count": 183,
+        "distinct_measurement_loci": 240
+      },
+      "D1+D2+D3": {
+        "roles": 28,
+        "ordered": 5,
+        "addresses": 959,
+        "outside": 762,
+        "repeated_slot_addresses": 169,
+        "pixel_count": 768,
+        "distinct_measurement_loci": 4694
+      },
+      "D1+D2+D4": {
+        "roles": 28,
+        "ordered": 5,
+        "addresses": 959,
+        "outside": 762,
+        "repeated_slot_addresses": 169,
+        "pixel_count": 768,
+        "distinct_measurement_loci": 3013
+      },
+      "D1+D2+D5": {
+        "roles": 29,
+        "ordered": 6,
+        "addresses": 970,
+        "outside": 771,
+        "repeated_slot_addresses": 170,
+        "pixel_count": 772,
+        "distinct_measurement_loci": 3128
+      },
+      "D1+D2+D6": {
+        "roles": 33,
+        "ordered": 7,
+        "addresses": 1013,
+        "outside": 807,
+        "repeated_slot_addresses": 173,
+        "pixel_count": 779,
+        "distinct_measurement_loci": 3128
+      },
+      "D1+D3+D4": {
+        "roles": 26,
+        "ordered": 4,
+        "addresses": 791,
+        "outside": 623,
+        "repeated_slot_addresses": 142,
+        "pixel_count": 635,
+        "distinct_measurement_loci": 3377
+      },
+      "D1+D3+D5": {
+        "roles": 28,
+        "ordered": 6,
+        "addresses": 830,
+        "outside": 657,
+        "repeated_slot_addresses": 145,
+        "pixel_count": 664,
+        "distinct_measurement_loci": 3492
+      },
+      "D1+D3+D6": {
+        "roles": 32,
+        "ordered": 6,
+        "addresses": 854,
+        "outside": 672,
+        "repeated_slot_addresses": 150,
+        "pixel_count": 665,
+        "distinct_measurement_loci": 3492
+      },
+      "D1+D4+D5": {
+        "roles": 28,
+        "ordered": 6,
+        "addresses": 831,
+        "outside": 658,
+        "repeated_slot_addresses": 145,
+        "pixel_count": 665,
+        "distinct_measurement_loci": 1811
+      },
+      "D1+D4+D6": {
+        "roles": 32,
+        "ordered": 6,
+        "addresses": 855,
+        "outside": 673,
+        "repeated_slot_addresses": 150,
+        "pixel_count": 666,
+        "distinct_measurement_loci": 1811
+      },
+      "D1+D5+D6": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 893,
+        "outside": 706,
+        "repeated_slot_addresses": 153,
+        "pixel_count": 694,
+        "distinct_measurement_loci": 1926
+      },
+      "D2+D3+D4": {
+        "roles": 28,
+        "ordered": 5,
+        "addresses": 959,
+        "outside": 762,
+        "repeated_slot_addresses": 169,
+        "pixel_count": 768,
+        "distinct_measurement_loci": 3013
+      },
+      "D2+D3+D5": {
+        "roles": 29,
+        "ordered": 6,
+        "addresses": 970,
+        "outside": 771,
+        "repeated_slot_addresses": 170,
+        "pixel_count": 772,
+        "distinct_measurement_loci": 3128
+      },
+      "D2+D3+D6": {
+        "roles": 33,
+        "ordered": 7,
+        "addresses": 1013,
+        "outside": 807,
+        "repeated_slot_addresses": 173,
+        "pixel_count": 779,
+        "distinct_measurement_loci": 3128
+      },
+      "D2+D4+D5": {
+        "roles": 29,
+        "ordered": 6,
+        "addresses": 897,
+        "outside": 716,
+        "repeated_slot_addresses": 152,
+        "pixel_count": 757,
+        "distinct_measurement_loci": 1447
+      },
+      "D2+D4+D6": {
+        "roles": 33,
+        "ordered": 7,
+        "addresses": 936,
+        "outside": 749,
+        "repeated_slot_addresses": 154,
+        "pixel_count": 759,
+        "distinct_measurement_loci": 1447
+      },
+      "D2+D5+D6": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 953,
+        "outside": 763,
+        "repeated_slot_addresses": 156,
+        "pixel_count": 767,
+        "distinct_measurement_loci": 1562
+      },
+      "D3+D4+D5": {
+        "roles": 28,
+        "ordered": 6,
+        "addresses": 831,
+        "outside": 658,
+        "repeated_slot_addresses": 145,
+        "pixel_count": 665,
+        "distinct_measurement_loci": 1811
+      },
+      "D3+D4+D6": {
+        "roles": 32,
+        "ordered": 6,
+        "addresses": 855,
+        "outside": 673,
+        "repeated_slot_addresses": 150,
+        "pixel_count": 666,
+        "distinct_measurement_loci": 1811
+      },
+      "D3+D5+D6": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 893,
+        "outside": 706,
+        "repeated_slot_addresses": 153,
+        "pixel_count": 694,
+        "distinct_measurement_loci": 1926
+      },
+      "D4+D5+D6": {
+        "roles": 24,
+        "ordered": 1,
+        "addresses": 235,
+        "outside": 197,
+        "repeated_slot_addresses": 14,
+        "pixel_count": 188,
+        "distinct_measurement_loci": 245
+      },
+      "D1+D2+D3+D4+D5": {
+        "roles": 29,
+        "ordered": 6,
+        "addresses": 970,
+        "outside": 771,
+        "repeated_slot_addresses": 170,
+        "pixel_count": 772,
+        "distinct_measurement_loci": 4819
+      },
+      "D1+D2+D3+D4+D6": {
+        "roles": 33,
+        "ordered": 7,
+        "addresses": 1013,
+        "outside": 807,
+        "repeated_slot_addresses": 173,
+        "pixel_count": 779,
+        "distinct_measurement_loci": 4819
+      },
+      "D1+D2+D3+D5+D6": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 1024,
+        "outside": 816,
+        "repeated_slot_addresses": 174,
+        "pixel_count": 783,
+        "distinct_measurement_loci": 4934
+      },
+      "D1+D2+D4+D5+D6": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 1024,
+        "outside": 816,
+        "repeated_slot_addresses": 174,
+        "pixel_count": 783,
+        "distinct_measurement_loci": 3253
+      },
+      "D1+D3+D4+D5+D6": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 894,
+        "outside": 707,
+        "repeated_slot_addresses": 153,
+        "pixel_count": 695,
+        "distinct_measurement_loci": 3617
+      },
+      "D2+D3+D4+D5+D6": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 1024,
+        "outside": 816,
+        "repeated_slot_addresses": 174,
+        "pixel_count": 783,
+        "distinct_measurement_loci": 3253
+      },
+      "D1+D2+D3+D4+D5+D6": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 1024,
+        "outside": 816,
+        "repeated_slot_addresses": 174,
+        "pixel_count": 783,
+        "distinct_measurement_loci": 4939
+      },
+      "full+R0": {
+        "roles": 34,
+        "ordered": 8,
+        "addresses": 1058,
+        "outside": 845,
+        "repeated_slot_addresses": 179
+      },
+      "full+R1": {
+        "roles": 37,
+        "ordered": 9,
+        "addresses": 1171,
+        "outside": 927,
+        "repeated_slot_addresses": 207
+      },
+      "full+R3": {
+        "roles": 37,
+        "ordered": 9,
+        "addresses": 1172,
+        "outside": 928,
+        "repeated_slot_addresses": 207
+      },
+      "full+R4": {
+        "roles": 37,
+        "ordered": 9,
+        "addresses": 1172,
+        "outside": 928,
+        "repeated_slot_addresses": 207
+      },
+      "full+E": {
+        "roles": 35,
+        "ordered": 8,
+        "addresses": 1074,
+        "outside": 852,
+        "repeated_slot_addresses": 187
+      },
+      "full+relations": {
+        "roles": 37,
+        "ordered": 9,
+        "addresses": 1175,
+        "outside": 931,
+        "repeated_slot_addresses": 207
+      }
+    },
+    "dimensions": {
+      "D1": {
+        "addresses": 0,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 1686,
+        "reason_count": 1686
+      },
+      "D2": {
+        "addresses": 130,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 1322,
+        "reason_count": 1513
+      },
+      "D3": {
+        "addresses": 0,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 1686,
+        "reason_count": 1686
+      },
+      "D4": {
+        "addresses": 0,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 5,
+        "reason_count": 5
+      },
+      "D5": {
+        "addresses": 11,
+        "role_loss": 1,
+        "ordered_loss": 1,
+        "exclusive_measurement_loci": 120,
+        "reason_count": 120
+      },
+      "D6": {
+        "addresses": 54,
+        "role_loss": 5,
+        "ordered_loss": 2,
+        "exclusive_measurement_loci": 120,
+        "reason_count": 120
+      }
+    },
+    "same_image_disjoint_roots": 751,
+    "shared_cross_dimension_roots": 794,
+    "shared_roots_distinct_loci": 794,
+    "equal_pixel_multiple_addresses": 241,
+    "relation": {
+      "R0": {
+        "rows": 3749,
+        "graded": {
+          "unverified_point_pair": 207,
+          "supported_point_pair": 81
+        },
+        "new_addresses": 34
+      },
+      "R1": {
+        "rows": 15106,
+        "graded": {
+          "unassessable": 171,
+          "correct_redundant": 54,
+          "correct_other": 32,
+          "association_error": 53,
+          "correct_target": 2
+        },
+        "new_addresses": 147
+      },
+      "R3": {
+        "rows": 14172,
+        "graded": {
+          "unassessable": 187,
+          "correct_redundant": 53,
+          "correct_other": 47,
+          "association_error": 23,
+          "correct_target": 2
+        },
+        "new_addresses": 148
+      },
+      "R4": {
+        "rows": 14172,
+        "graded": {
+          "unassessable": 188,
+          "correct_redundant": 53,
+          "correct_other": 46,
+          "association_error": 23,
+          "correct_target": 2
+        },
+        "new_addresses": 148
+      }
+    },
+    "evolution": {
+      "rows": 1106,
+      "verification": {
+        "endpoint_measurement_unverified": 817,
+        "verified_transition": 230,
+        "intermediate_native_support_failed": 14,
+        "same_layer_reference_or_state": 45
+      },
+      "verified_target_pair": 0,
+      "rows_returned": 50,
+      "new_full_catalogue_addresses": 50,
+      "selected_new_catalogue_addresses": 9,
+      "new_roles_in_queries": 0,
+      "potential_nonlocal_role_addresses": 6
+    },
+    "gap": {
+      "direct": {
+        "roles": 2,
+        "ordered": 0,
+        "addresses": 12,
+        "outside": 9,
+        "repeated_slot_addresses": 1
+      },
+      "dense": {
+        "roles": 5,
+        "ordered": 0,
+        "addresses": 42,
+        "outside": 26,
+        "repeated_slot_addresses": 11
+      },
+      "fixed": {
+        "roles": 3,
+        "ordered": 0,
+        "addresses": 12,
+        "outside": 8,
+        "repeated_slot_addresses": 1
+      },
+      "DACF": {
+        "roles": 4,
+        "ordered": 0,
+        "addresses": 18,
+        "outside": 11,
+        "repeated_slot_addresses": 3
+      },
+      "AMR_time": {
+        "roles": 2,
+        "ordered": 0,
+        "addresses": 18,
+        "outside": 13,
+        "repeated_slot_addresses": 3
+      },
+      "AMR_space": {
+        "roles": 2,
+        "ordered": 0,
+        "addresses": 12,
+        "outside": 9,
+        "repeated_slot_addresses": 1
+      },
+      "cases": 6,
+      "median_scope_seconds": 1.3249999999999993,
+      "time_calculations": 18,
+      "space_calculations": 6,
+      "time_cache_hits": 6,
+      "space_cache_hits": 6,
+      "metadata_attachments": 0
+    },
+    "query_combination": {
+      "1": {
+        "fixed": 25,
+        "greedy": 28,
+        "joint": 28
+      },
+      "2": {
+        "fixed": 29,
+        "greedy": 29,
+        "joint": 29
+      },
+      "3": {
+        "fixed": 29,
+        "greedy": 29,
+        "joint": 29
+      }
+    }
+  },
+  "holdout": {
+    "cases": 11,
+    "native_addresses": 1355,
+    "registered_roles": 32,
+    "registered_ordered": 10,
+    "navigation": {
+      "A": {
+        "roles": 20,
+        "ordered": 3,
+        "addresses": 132,
+        "outside": 109,
+        "repeated_slot_addresses": 3,
+        "metadata_calls": 33,
+        "rendered_metadata_bytes": 23947,
+        "direct_endpoints": {
+          "roles": 0,
+          "ordered": 0,
+          "addresses": 22,
+          "outside": 22,
+          "repeated_slot_addresses": 0
+        },
+        "routes": {
+          "time": {
+            "roles": 20,
+            "ordered": 3,
+            "addresses": 132,
+            "outside": 109,
+            "repeated_slot_addresses": 3
+          }
+        }
+      },
+      "B": {
+        "roles": 23,
+        "ordered": 5,
+        "addresses": 241,
+        "outside": 195,
+        "repeated_slot_addresses": 23,
+        "metadata_calls": 176,
+        "rendered_metadata_bytes": 293249,
+        "direct_endpoints": {
+          "roles": 0,
+          "ordered": 0,
+          "addresses": 22,
+          "outside": 22,
+          "repeated_slot_addresses": 0
+        },
+        "routes": {
+          "time": {
+            "roles": 20,
+            "ordered": 3,
+            "addresses": 132,
+            "outside": 109,
+            "repeated_slot_addresses": 3
+          },
+          "reasons": {
+            "roles": 15,
+            "ordered": 0,
+            "addresses": 132,
+            "outside": 107,
+            "repeated_slot_addresses": 10
+          }
+        }
+      },
+      "C": {
+        "roles": 23,
+        "ordered": 5,
+        "addresses": 260,
+        "outside": 211,
+        "repeated_slot_addresses": 26,
+        "metadata_calls": 308,
+        "rendered_metadata_bytes": 672658,
+        "direct_endpoints": {
+          "roles": 0,
+          "ordered": 0,
+          "addresses": 22,
+          "outside": 22,
+          "repeated_slot_addresses": 0
+        },
+        "routes": {
+          "time": {
+            "roles": 20,
+            "ordered": 3,
+            "addresses": 132,
+            "outside": 109,
+            "repeated_slot_addresses": 3
+          },
+          "reasons": {
+            "roles": 15,
+            "ordered": 0,
+            "addresses": 132,
+            "outside": 107,
+            "repeated_slot_addresses": 10
+          },
+          "change": {
+            "roles": 2,
+            "ordered": 0,
+            "addresses": 20,
+            "outside": 16,
+            "repeated_slot_addresses": 2
+          },
+          "local": {
+            "roles": 6,
+            "ordered": 0,
+            "addresses": 47,
+            "outside": 39,
+            "repeated_slot_addresses": 2
+          }
+        }
+      },
+      "D": {
+        "roles": 23,
+        "ordered": 5,
+        "addresses": 301,
+        "outside": 246,
+        "repeated_slot_addresses": 32,
+        "metadata_calls": 319,
+        "rendered_metadata_bytes": 727264,
+        "direct_endpoints": {
+          "roles": 0,
+          "ordered": 0,
+          "addresses": 22,
+          "outside": 22,
+          "repeated_slot_addresses": 0
+        },
+        "routes": {
+          "time": {
+            "roles": 20,
+            "ordered": 3,
+            "addresses": 132,
+            "outside": 109,
+            "repeated_slot_addresses": 3
+          },
+          "reasons": {
+            "roles": 15,
+            "ordered": 0,
+            "addresses": 132,
+            "outside": 107,
+            "repeated_slot_addresses": 10
+          },
+          "change": {
+            "roles": 2,
+            "ordered": 0,
+            "addresses": 20,
+            "outside": 16,
+            "repeated_slot_addresses": 2
+          },
+          "local": {
+            "roles": 6,
+            "ordered": 0,
+            "addresses": 47,
+            "outside": 39,
+            "repeated_slot_addresses": 2
+          },
+          "evolution": {
+            "roles": 3,
+            "ordered": 0,
+            "addresses": 58,
+            "outside": 50,
+            "repeated_slot_addresses": 5
+          }
+        }
+      }
+    },
+    "subsets": {
+      "D1": {
+        "roles": 22,
+        "ordered": 3,
+        "addresses": 673,
+        "outside": 554,
+        "repeated_slot_addresses": 97,
+        "pixel_count": 528,
+        "distinct_measurement_loci": 1411
+      },
+      "D2": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 789,
+        "outside": 644,
+        "repeated_slot_addresses": 120,
+        "pixel_count": 651,
+        "distinct_measurement_loci": 1188
+      },
+      "D3": {
+        "roles": 22,
+        "ordered": 3,
+        "addresses": 673,
+        "outside": 554,
+        "repeated_slot_addresses": 97,
+        "pixel_count": 528,
+        "distinct_measurement_loci": 1411
+      },
+      "D4": {
+        "roles": 0,
+        "ordered": 0,
+        "addresses": 4,
+        "outside": 4,
+        "repeated_slot_addresses": 0,
+        "pixel_count": 4,
+        "distinct_measurement_loci": 4
+      },
+      "D5": {
+        "roles": 8,
+        "ordered": 0,
+        "addresses": 129,
+        "outside": 100,
+        "repeated_slot_addresses": 21,
+        "pixel_count": 103,
+        "distinct_measurement_loci": 135
+      },
+      "D6": {
+        "roles": 14,
+        "ordered": 0,
+        "addresses": 96,
+        "outside": 79,
+        "repeated_slot_addresses": 3,
+        "pixel_count": 80,
+        "distinct_measurement_loci": 96
+      },
+      "D1+D2": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 850,
+        "outside": 698,
+        "repeated_slot_addresses": 127,
+        "pixel_count": 661,
+        "distinct_measurement_loci": 2599
+      },
+      "D1+D3": {
+        "roles": 22,
+        "ordered": 3,
+        "addresses": 673,
+        "outside": 554,
+        "repeated_slot_addresses": 97,
+        "pixel_count": 528,
+        "distinct_measurement_loci": 2822
+      },
+      "D1+D4": {
+        "roles": 22,
+        "ordered": 3,
+        "addresses": 674,
+        "outside": 555,
+        "repeated_slot_addresses": 97,
+        "pixel_count": 529,
+        "distinct_measurement_loci": 1415
+      },
+      "D1+D5": {
+        "roles": 24,
+        "ordered": 5,
+        "addresses": 718,
+        "outside": 588,
+        "repeated_slot_addresses": 106,
+        "pixel_count": 557,
+        "distinct_measurement_loci": 1546
+      },
+      "D1+D6": {
+        "roles": 24,
+        "ordered": 4,
+        "addresses": 719,
+        "outside": 594,
+        "repeated_slot_addresses": 101,
+        "pixel_count": 549,
+        "distinct_measurement_loci": 1507
+      },
+      "D2+D3": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 850,
+        "outside": 698,
+        "repeated_slot_addresses": 127,
+        "pixel_count": 661,
+        "distinct_measurement_loci": 2599
+      },
+      "D2+D4": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 790,
+        "outside": 645,
+        "repeated_slot_addresses": 120,
+        "pixel_count": 652,
+        "distinct_measurement_loci": 1192
+      },
+      "D2+D5": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 814,
+        "outside": 662,
+        "repeated_slot_addresses": 126,
+        "pixel_count": 659,
+        "distinct_measurement_loci": 1323
+      },
+      "D2+D6": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 832,
+        "outside": 684,
+        "repeated_slot_addresses": 123,
+        "pixel_count": 661,
+        "distinct_measurement_loci": 1284
+      },
+      "D3+D4": {
+        "roles": 22,
+        "ordered": 3,
+        "addresses": 674,
+        "outside": 555,
+        "repeated_slot_addresses": 97,
+        "pixel_count": 529,
+        "distinct_measurement_loci": 1415
+      },
+      "D3+D5": {
+        "roles": 24,
+        "ordered": 5,
+        "addresses": 718,
+        "outside": 588,
+        "repeated_slot_addresses": 106,
+        "pixel_count": 557,
+        "distinct_measurement_loci": 1546
+      },
+      "D3+D6": {
+        "roles": 24,
+        "ordered": 4,
+        "addresses": 719,
+        "outside": 594,
+        "repeated_slot_addresses": 101,
+        "pixel_count": 549,
+        "distinct_measurement_loci": 1507
+      },
+      "D4+D5": {
+        "roles": 8,
+        "ordered": 0,
+        "addresses": 133,
+        "outside": 104,
+        "repeated_slot_addresses": 21,
+        "pixel_count": 107,
+        "distinct_measurement_loci": 139
+      },
+      "D4+D6": {
+        "roles": 14,
+        "ordered": 0,
+        "addresses": 100,
+        "outside": 83,
+        "repeated_slot_addresses": 3,
+        "pixel_count": 84,
+        "distinct_measurement_loci": 100
+      },
+      "D5+D6": {
+        "roles": 17,
+        "ordered": 0,
+        "addresses": 216,
+        "outside": 174,
+        "repeated_slot_addresses": 25,
+        "pixel_count": 167,
+        "distinct_measurement_loci": 231
+      },
+      "D1+D2+D3": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 850,
+        "outside": 698,
+        "repeated_slot_addresses": 127,
+        "pixel_count": 661,
+        "distinct_measurement_loci": 4010
+      },
+      "D1+D2+D4": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 850,
+        "outside": 698,
+        "repeated_slot_addresses": 127,
+        "pixel_count": 661,
+        "distinct_measurement_loci": 2603
+      },
+      "D1+D2+D5": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 865,
+        "outside": 708,
+        "repeated_slot_addresses": 131,
+        "pixel_count": 664,
+        "distinct_measurement_loci": 2734
+      },
+      "D1+D2+D6": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 889,
+        "outside": 734,
+        "repeated_slot_addresses": 130,
+        "pixel_count": 670,
+        "distinct_measurement_loci": 2695
+      },
+      "D1+D3+D4": {
+        "roles": 22,
+        "ordered": 3,
+        "addresses": 674,
+        "outside": 555,
+        "repeated_slot_addresses": 97,
+        "pixel_count": 529,
+        "distinct_measurement_loci": 2826
+      },
+      "D1+D3+D5": {
+        "roles": 24,
+        "ordered": 5,
+        "addresses": 718,
+        "outside": 588,
+        "repeated_slot_addresses": 106,
+        "pixel_count": 557,
+        "distinct_measurement_loci": 2957
+      },
+      "D1+D3+D6": {
+        "roles": 24,
+        "ordered": 4,
+        "addresses": 719,
+        "outside": 594,
+        "repeated_slot_addresses": 101,
+        "pixel_count": 549,
+        "distinct_measurement_loci": 2918
+      },
+      "D1+D4+D5": {
+        "roles": 24,
+        "ordered": 5,
+        "addresses": 719,
+        "outside": 589,
+        "repeated_slot_addresses": 106,
+        "pixel_count": 558,
+        "distinct_measurement_loci": 1550
+      },
+      "D1+D4+D6": {
+        "roles": 24,
+        "ordered": 4,
+        "addresses": 720,
+        "outside": 595,
+        "repeated_slot_addresses": 101,
+        "pixel_count": 550,
+        "distinct_measurement_loci": 1511
+      },
+      "D1+D5+D6": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 764,
+        "outside": 628,
+        "repeated_slot_addresses": 110,
+        "pixel_count": 578,
+        "distinct_measurement_loci": 1642
+      },
+      "D2+D3+D4": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 850,
+        "outside": 698,
+        "repeated_slot_addresses": 127,
+        "pixel_count": 661,
+        "distinct_measurement_loci": 2603
+      },
+      "D2+D3+D5": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 865,
+        "outside": 708,
+        "repeated_slot_addresses": 131,
+        "pixel_count": 664,
+        "distinct_measurement_loci": 2734
+      },
+      "D2+D3+D6": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 889,
+        "outside": 734,
+        "repeated_slot_addresses": 130,
+        "pixel_count": 670,
+        "distinct_measurement_loci": 2695
+      },
+      "D2+D4+D5": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 815,
+        "outside": 663,
+        "repeated_slot_addresses": 126,
+        "pixel_count": 660,
+        "distinct_measurement_loci": 1327
+      },
+      "D2+D4+D6": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 833,
+        "outside": 685,
+        "repeated_slot_addresses": 123,
+        "pixel_count": 662,
+        "distinct_measurement_loci": 1288
+      },
+      "D2+D5+D6": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 857,
+        "outside": 702,
+        "repeated_slot_addresses": 129,
+        "pixel_count": 669,
+        "distinct_measurement_loci": 1419
+      },
+      "D3+D4+D5": {
+        "roles": 24,
+        "ordered": 5,
+        "addresses": 719,
+        "outside": 589,
+        "repeated_slot_addresses": 106,
+        "pixel_count": 558,
+        "distinct_measurement_loci": 1550
+      },
+      "D3+D4+D6": {
+        "roles": 24,
+        "ordered": 4,
+        "addresses": 720,
+        "outside": 595,
+        "repeated_slot_addresses": 101,
+        "pixel_count": 550,
+        "distinct_measurement_loci": 1511
+      },
+      "D3+D5+D6": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 764,
+        "outside": 628,
+        "repeated_slot_addresses": 110,
+        "pixel_count": 578,
+        "distinct_measurement_loci": 1642
+      },
+      "D4+D5+D6": {
+        "roles": 17,
+        "ordered": 0,
+        "addresses": 220,
+        "outside": 178,
+        "repeated_slot_addresses": 25,
+        "pixel_count": 171,
+        "distinct_measurement_loci": 235
+      },
+      "D1+D2+D3+D4+D5": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 865,
+        "outside": 708,
+        "repeated_slot_addresses": 131,
+        "pixel_count": 664,
+        "distinct_measurement_loci": 4149
+      },
+      "D1+D2+D3+D4+D6": {
+        "roles": 25,
+        "ordered": 5,
+        "addresses": 889,
+        "outside": 734,
+        "repeated_slot_addresses": 130,
+        "pixel_count": 670,
+        "distinct_measurement_loci": 4110
+      },
+      "D1+D2+D3+D5+D6": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 904,
+        "outside": 744,
+        "repeated_slot_addresses": 134,
+        "pixel_count": 673,
+        "distinct_measurement_loci": 4241
+      },
+      "D1+D2+D4+D5+D6": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 904,
+        "outside": 744,
+        "repeated_slot_addresses": 134,
+        "pixel_count": 673,
+        "distinct_measurement_loci": 2834
+      },
+      "D1+D3+D4+D5+D6": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 765,
+        "outside": 629,
+        "repeated_slot_addresses": 110,
+        "pixel_count": 579,
+        "distinct_measurement_loci": 3057
+      },
+      "D2+D3+D4+D5+D6": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 904,
+        "outside": 744,
+        "repeated_slot_addresses": 134,
+        "pixel_count": 673,
+        "distinct_measurement_loci": 2834
+      },
+      "D1+D2+D3+D4+D5+D6": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 904,
+        "outside": 744,
+        "repeated_slot_addresses": 134,
+        "pixel_count": 673,
+        "distinct_measurement_loci": 4245
+      },
+      "full+R0": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 940,
+        "outside": 772,
+        "repeated_slot_addresses": 142
+      },
+      "full+R1": {
+        "roles": 28,
+        "ordered": 8,
+        "addresses": 1037,
+        "outside": 841,
+        "repeated_slot_addresses": 168
+      },
+      "full+R3": {
+        "roles": 28,
+        "ordered": 8,
+        "addresses": 1034,
+        "outside": 838,
+        "repeated_slot_addresses": 168
+      },
+      "full+R4": {
+        "roles": 28,
+        "ordered": 8,
+        "addresses": 1034,
+        "outside": 838,
+        "repeated_slot_addresses": 168
+      },
+      "full+E": {
+        "roles": 26,
+        "ordered": 6,
+        "addresses": 943,
+        "outside": 772,
+        "repeated_slot_addresses": 145
+      },
+      "full+relations": {
+        "roles": 28,
+        "ordered": 8,
+        "addresses": 1040,
+        "outside": 843,
+        "repeated_slot_addresses": 169
+      }
+    },
+    "dimensions": {
+      "D1": {
+        "addresses": 0,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 1411,
+        "reason_count": 1411
+      },
+      "D2": {
+        "addresses": 139,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 1188,
+        "reason_count": 1358
+      },
+      "D3": {
+        "addresses": 0,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 1411,
+        "reason_count": 1411
+      },
+      "D4": {
+        "addresses": 0,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 4,
+        "reason_count": 4
+      },
+      "D5": {
+        "addresses": 15,
+        "role_loss": 1,
+        "ordered_loss": 1,
+        "exclusive_measurement_loci": 135,
+        "reason_count": 135
+      },
+      "D6": {
+        "addresses": 39,
+        "role_loss": 0,
+        "ordered_loss": 0,
+        "exclusive_measurement_loci": 96,
+        "reason_count": 96
+      }
+    },
+    "same_image_disjoint_roots": 654,
+    "shared_cross_dimension_roots": 676,
+    "shared_roots_distinct_loci": 676,
+    "equal_pixel_multiple_addresses": 231,
+    "relation": {
+      "R0": {
+        "rows": 3225,
+        "graded": {
+          "unverified_point_pair": 187,
+          "supported_point_pair": 77
+        },
+        "new_addresses": 36
+      },
+      "R1": {
+        "rows": 13072,
+        "graded": {
+          "association_error": 61,
+          "unassessable": 132,
+          "correct_other": 28,
+          "correct_redundant": 39,
+          "correct_target": 4
+        },
+        "new_addresses": 133
+      },
+      "R3": {
+        "rows": 12262,
+        "graded": {
+          "association_error": 42,
+          "unassessable": 140,
+          "correct_redundant": 50,
+          "correct_other": 30,
+          "correct_target": 2
+        },
+        "new_addresses": 130
+      },
+      "R4": {
+        "rows": 12263,
+        "graded": {
+          "association_error": 42,
+          "unassessable": 139,
+          "correct_redundant": 50,
+          "correct_other": 31,
+          "correct_target": 2
+        },
+        "new_addresses": 130
+      }
+    },
+    "evolution": {
+      "rows": 916,
+      "verification": {
+        "endpoint_measurement_unverified": 729,
+        "verified_transition": 168,
+        "same_layer_reference_or_state": 19
+      },
+      "verified_target_pair": 2,
+      "rows_returned": 42,
+      "new_full_catalogue_addresses": 39,
+      "selected_new_catalogue_addresses": 8,
+      "new_roles_in_queries": 0,
+      "potential_nonlocal_role_addresses": 4
+    },
+    "gap": {
+      "direct": {
+        "roles": 1,
+        "ordered": 0,
+        "addresses": 10,
+        "outside": 9,
+        "repeated_slot_addresses": 0
+      },
+      "dense": {
+        "roles": 4,
+        "ordered": 0,
+        "addresses": 35,
+        "outside": 25,
+        "repeated_slot_addresses": 6
+      },
+      "fixed": {
+        "roles": 2,
+        "ordered": 0,
+        "addresses": 10,
+        "outside": 8,
+        "repeated_slot_addresses": 0
+      },
+      "DACF": {
+        "roles": 3,
+        "ordered": 0,
+        "addresses": 15,
+        "outside": 11,
+        "repeated_slot_addresses": 1
+      },
+      "AMR_time": {
+        "roles": 1,
+        "ordered": 0,
+        "addresses": 15,
+        "outside": 13,
+        "repeated_slot_addresses": 1
+      },
+      "AMR_space": {
+        "roles": 1,
+        "ordered": 0,
+        "addresses": 10,
+        "outside": 9,
+        "repeated_slot_addresses": 0
+      },
+      "cases": 5,
+      "median_scope_seconds": 1.407,
+      "time_calculations": 15,
+      "space_calculations": 5,
+      "time_cache_hits": 5,
+      "space_cache_hits": 5,
+      "metadata_attachments": 0
+    },
+    "query_combination": {
+      "1": {
+        "fixed": 20,
+        "greedy": 21,
+        "joint": 21
+      },
+      "2": {
+        "fixed": 23,
+        "greedy": 23,
+        "joint": 23
+      },
+      "3": {
+        "fixed": 23,
+        "greedy": 23,
+        "joint": 23
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "tasks": {
+    "T01": {
+      "selection_reason": "basic",
+      "case": "cr04-d-simple-static",
+      "question": "有哪些画面足以核对布局是否变化？",
+      "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+      "visibility": "assigned source only; any exact source PTS allowed"
+    },
+    "T02": {
+      "selection_reason": "burden",
+      "case": "cr04-h-negative",
+      "question": "是否能找到两块纹理同步位移？哪些画面能支持或限制判断？",
+      "source_sha256": "a76ac9222c28ca25ded867e8a4b735e5bbd754be69be0397eeb79bf9ad9b3aaa",
+      "visibility": "assigned source only; any exact source PTS allowed"
+    },
+    "T03": {
+      "selection_reason": "occluded_unknown",
+      "case": "cr04-h-screen",
+      "question": "遮挡前后怎样核对局部布局？遮挡期间有哪些信息无法确定？",
+      "source_sha256": "2d686a7b92922595b38d7cea9b45e9a4e2e7c5de2d095bc01d58fe672e85426c",
+      "visibility": "assigned source only; any exact source PTS allowed"
+    },
+    "T04": {
+      "selection_reason": "counterfactual_a",
+      "case": "cr04-h-matched-joint",
+      "question": "首尾布局一样。中间是否出现可见的同步位移，随后回到原处？",
+      "source_sha256": "38e0e07321f401e533fd47121178c5f6afea79c7aba990eadad15b856e5380ac",
+      "visibility": "assigned source only; any exact source PTS allowed"
+    },
+    "T05": {
+      "selection_reason": "counterfactual_b",
+      "case": "cr04-h-matched-split",
+      "question": "首尾布局一样。中间能否找到两块纹理不同步的画面？",
+      "source_sha256": "9ccd7b11c1f2b67a5014035308f48b75cdd702c52f734d03b3a3efa11c60d4f0",
+      "visibility": "assigned source only; any exact source PTS allowed"
+    },
+    "T06": {
+      "selection_reason": "full_navigation",
+      "case": "cr04-d-screen",
+      "question": "遮挡前后怎样核对局部布局？遮挡期间有哪些信息无法确定？",
+      "source_sha256": "7c5cc6ff84f29d553a639818f0ab055c3dc5fd56f63a2b7fdac7e09fed915ff8",
+      "visibility": "assigned source only; any exact source PTS allowed"
+    },
+    "T07": {
+      "selection_reason": "evolution_verified_context",
+      "case": "cr04-d-repeated",
+      "question": "几段相似的移动中，哪一段能看到橙色和青色纹理同步移动？",
+      "source_sha256": "73f75d881e1cbf2ba1d3fd494e63a9820aca25198729b4c9fdfca5feb447c3d4",
+      "visibility": "assigned source only; any exact source PTS allowed"
+    },
+    "T08": {
+      "selection_reason": "amr_grounded_gap",
+      "case": "cr04-h-boundary",
+      "question": "找出横跨较长视频的局部变化，观察其前后与中间画面。",
+      "source_sha256": "ef8ad96e51304e590c36f4e48e63455b13309644638346da125d73529d25d91c",
+      "visibility": "assigned source only; any exact source PTS allowed"
+    }
+  },
+  "models_run": 0,
+  "conditions": {
+    "A": "address and time",
+    "B": "dimension reasons",
+    "C": "measurement and roots",
+    "D": "evolution and routes",
+    "E": "separate D evidence, static/dynamic disclosure plus fallback"
+  },
+  "presentation": "pass question and assigned opaque source alias only; hide selection_reason and evaluator files"
+}

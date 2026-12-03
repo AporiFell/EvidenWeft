@@ -1,0 +1,177 @@
+[
+  {
+    "case": "cr04-d-repeated",
+    "family": "A",
+    "question": "几段相似的移动中，哪一段能看到橙色和青色纹理同步移动？",
+    "source": "<scratch>/media/cr04-d-repeated/source.mp4",
+    "source_sha256": "73f75d881e1cbf2ba1d3fd494e63a9820aca25198729b4c9fdfca5feb447c3d4"
+  },
+  {
+    "case": "cr04-d-matched-joint",
+    "family": "B",
+    "question": "首尾布局一样。中间是否出现可见的同步位移，随后回到原处？",
+    "source": "<scratch>/media/cr04-d-matched-joint/source.mp4",
+    "source_sha256": "1f77b9583de9187b5977f814c8118a39ad3dd4137630c63bdd438e9b4c1312b7"
+  },
+  {
+    "case": "cr04-d-matched-split",
+    "family": "B",
+    "question": "首尾布局一样。中间能否找到两块纹理不同步的画面？",
+    "source": "<scratch>/media/cr04-d-matched-split/source.mp4",
+    "source_sha256": "5935c124049999e98742fcfe36268cab187046d9aa1606fe01c7805a54991570"
+  },
+  {
+    "case": "cr04-d-micro",
+    "family": "C",
+    "question": "画面有明显的大变化。还能找到更小的局部变化及其前后参照吗？",
+    "source": "<scratch>/media/cr04-d-micro/source.mp4",
+    "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4"
+  },
+  {
+    "case": "cr04-d-parallax",
+    "family": "D",
+    "question": "画面整体在移动，哪些局部变化与邻近纹理的变化不同？",
+    "source": "<scratch>/media/cr04-d-parallax/source.mp4",
+    "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d"
+  },
+  {
+    "case": "cr04-d-relay",
+    "family": "E",
+    "question": "几块纹理先后改变相对布局。可以找到前后两种不同的组合吗？",
+    "source": "<scratch>/media/cr04-d-relay/source.mp4",
+    "source_sha256": "7ada05aea5f19af4917d76f9afcb9eff3020a8c791761b30a633a4e2cb361e6e"
+  },
+  {
+    "case": "cr04-d-absorbed",
+    "family": "F",
+    "question": "局部到达一个新位置后是否保持？请找出移动与保持的画面。",
+    "source": "<scratch>/media/cr04-d-absorbed/source.mp4",
+    "source_sha256": "a6828f0de805b50eee2dd115af92d6ae1bb322f98481da2ccee1317b4b59efdb"
+  },
+  {
+    "case": "cr04-d-screen",
+    "family": "G",
+    "question": "遮挡前后怎样核对局部布局？遮挡期间有哪些信息无法确定？",
+    "source": "<scratch>/media/cr04-d-screen/source.mp4",
+    "source_sha256": "7c5cc6ff84f29d553a639818f0ab055c3dc5fd56f63a2b7fdac7e09fed915ff8"
+  },
+  {
+    "case": "cr04-d-flash",
+    "family": "H",
+    "question": "缓慢移动中有无很短的局部变化？什么前后画面能检查它？",
+    "source": "<scratch>/media/cr04-d-flash/source.mp4",
+    "source_sha256": "cc03a1c0c0bb972dcf476e5f474851e56ac58d6220ddc461a3c858badbbedda9"
+  },
+  {
+    "case": "cr04-d-boundary",
+    "family": "I",
+    "question": "找出横跨较长视频的局部变化，观察其前后与中间画面。",
+    "source": "<scratch>/media/cr04-d-boundary/source.mp4",
+    "source_sha256": "3c9819aacf694af4572fb1af600ef216e2b47b5559d37db1fe2a970dd3f3608a"
+  },
+  {
+    "case": "cr04-d-negative",
+    "family": "J",
+    "question": "是否能找到两块纹理同步位移？哪些画面能支持或限制判断？",
+    "source": "<scratch>/media/cr04-d-negative/source.mp4",
+    "source_sha256": "6a3d2d576dc28c7bb9a19fe403db172588f9cd2e200a7df6587c89ccf5fd7d59"
+  },
+  {
+    "case": "cr04-d-independent",
+    "family": "E",
+    "question": "几块纹理先后改变，能否区分开头、中间和最后的相对布局？",
+    "source": "<scratch>/media/cr04-d-independent/source.mp4",
+    "source_sha256": "ae5877d03603ffac159380cd2ecfc6fed9edef1d77ebd88e38422a03892d8647"
+  },
+  {
+    "case": "cr04-d-simple-static",
+    "family": "control",
+    "question": "有哪些画面足以核对布局是否变化？",
+    "source": "<scratch>/media/cr04-d-simple-static/source.mp4",
+    "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c"
+  },
+  {
+    "case": "cr04-d-simple-approach",
+    "family": "control",
+    "question": "从最少几个画面能看清一块纹理靠近另一块的过程？",
+    "source": "<scratch>/media/cr04-d-simple-approach/source.mp4",
+    "source_sha256": "4b8fd941213d3178e04bd8f279034ed28a4782036ea3dabc732e1a4f52ca1bd0"
+  },
+  {
+    "case": "cr04-h-repeated",
+    "family": "A",
+    "question": "几段相似的移动中，哪一段能看到橙色和青色纹理同步移动？",
+    "source": "<scratch>/media/cr04-h-repeated/source.mp4",
+    "source_sha256": "ae68e4c00352b395c12e0259bfe35f409331487fa5922e93971894f9de7a4b09"
+  },
+  {
+    "case": "cr04-h-matched-joint",
+    "family": "B",
+    "question": "首尾布局一样。中间是否出现可见的同步位移，随后回到原处？",
+    "source": "<scratch>/media/cr04-h-matched-joint/source.mp4",
+    "source_sha256": "38e0e07321f401e533fd47121178c5f6afea79c7aba990eadad15b856e5380ac"
+  },
+  {
+    "case": "cr04-h-matched-split",
+    "family": "B",
+    "question": "首尾布局一样。中间能否找到两块纹理不同步的画面？",
+    "source": "<scratch>/media/cr04-h-matched-split/source.mp4",
+    "source_sha256": "9ccd7b11c1f2b67a5014035308f48b75cdd702c52f734d03b3a3efa11c60d4f0"
+  },
+  {
+    "case": "cr04-h-micro",
+    "family": "C",
+    "question": "画面有明显的大变化。还能找到更小的局部变化及其前后参照吗？",
+    "source": "<scratch>/media/cr04-h-micro/source.mp4",
+    "source_sha256": "0d0f27105f779e6243504836277ce2e2f992026c9e31f41b7e68c5aa29ea82d7"
+  },
+  {
+    "case": "cr04-h-parallax",
+    "family": "D",
+    "question": "画面整体在移动，哪些局部变化与邻近纹理的变化不同？",
+    "source": "<scratch>/media/cr04-h-parallax/source.mp4",
+    "source_sha256": "a3a687475e1eea1f21d036ef098bb4176078fae2dc058f852ffa2057bb874941"
+  },
+  {
+    "case": "cr04-h-relay",
+    "family": "E",
+    "question": "几块纹理先后改变相对布局。可以找到前后两种不同的组合吗？",
+    "source": "<scratch>/media/cr04-h-relay/source.mp4",
+    "source_sha256": "40ca0d26229378ca375d0dc3ec8e8247881a2d6185db8ca4893568b0301a83e4"
+  },
+  {
+    "case": "cr04-h-absorbed",
+    "family": "F",
+    "question": "局部到达一个新位置后是否保持？请找出移动与保持的画面。",
+    "source": "<scratch>/media/cr04-h-absorbed/source.mp4",
+    "source_sha256": "6ba12764c177d77d2f7b730059383dd2987cdd20864c575d0918100bed9a7d04"
+  },
+  {
+    "case": "cr04-h-screen",
+    "family": "G",
+    "question": "遮挡前后怎样核对局部布局？遮挡期间有哪些信息无法确定？",
+    "source": "<scratch>/media/cr04-h-screen/source.mp4",
+    "source_sha256": "2d686a7b92922595b38d7cea9b45e9a4e2e7c5de2d095bc01d58fe672e85426c"
+  },
+  {
+    "case": "cr04-h-flash",
+    "family": "H",
+    "question": "缓慢移动中有无很短的局部变化？什么前后画面能检查它？",
+    "source": "<scratch>/media/cr04-h-flash/source.mp4",
+    "source_sha256": "e400d0d8b3310586e8d48fac14f36dc2b221944dcd9083d06fc803d5714e9435"
+  },
+  {
+    "case": "cr04-h-boundary",
+    "family": "I",
+    "question": "找出横跨较长视频的局部变化，观察其前后与中间画面。",
+    "source": "<scratch>/media/cr04-h-boundary/source.mp4",
+    "source_sha256": "ef8ad96e51304e590c36f4e48e63455b13309644638346da125d73529d25d91c"
+  },
+  {
+    "case": "cr04-h-negative",
+    "family": "J",
+    "question": "是否能找到两块纹理同步位移？哪些画面能支持或限制判断？",
+    "source": "<scratch>/media/cr04-h-negative/source.mp4",
+    "source_sha256": "a76ac9222c28ca25ded867e8a4b735e5bbd754be69be0397eeb79bf9ad9b3aaa"
+  }
+]

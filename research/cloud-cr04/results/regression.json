@@ -1,0 +1,713 @@
+{
+  "runtime_environment": {
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "hash_seed": 0,
+    "numpy": "2.5.5",
+    "opencv": "5.0.0",
+    "opencv_worker_threads": 1,
+    "pillow": "13.0.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "release_output_switches": {
+    "full_dense_case": "cr04-d-parallax",
+    "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+    "runtime_tree_sha256": "8aa810d0c8e8063cfa592dc631b7365fe09fcddad7b6d8dd76a6509dab003890",
+    "release_channel_toggles": {
+      "D1": {
+        "removed": 104,
+        "others_retained": 213,
+        "catalogue_sha256": "85b2e3fc3531067f76b7de84d4b552dc2fb395214de2287c7197b8216cd63fd5"
+      },
+      "D2": {
+        "removed": 87,
+        "others_retained": 230,
+        "catalogue_sha256": "f886a50eb041e4c2f94b1c4890f91bb6b28d8b0acb6aab4798468bde7ea9ed62"
+      },
+      "D3": {
+        "removed": 104,
+        "others_retained": 213,
+        "catalogue_sha256": "910884981b5f810641b6a95fad14e8613b9c0f80657ad1d46926806f1e314738"
+      },
+      "D4": {
+        "removed": 5,
+        "others_retained": 312,
+        "catalogue_sha256": "26cfd7f8a2285cc573fe0686e67bda419e5255f8e43075b171425cef58a2d732"
+      },
+      "D5": {
+        "removed": 9,
+        "others_retained": 308,
+        "catalogue_sha256": "4353ed57313909174215259640ce0d7e3c9c62b7738c92fbe2c1ddbffec1315a"
+      },
+      "D6": {
+        "removed": 8,
+        "others_retained": 309,
+        "catalogue_sha256": "422b44eb376640504e6bc2cce962f95545cbdd3c6fdf0ece6833838a968da64e"
+      }
+    },
+    "E_off_case": "cr04-d-repeated",
+    "E_removed": 202,
+    "E_off_measurements_preserved": 11802,
+    "historical_private_video_rerun": false
+  },
+  "capability_registration": {
+    "passed": true,
+    "video_sha256": "e840546559bed5a29969e16433beca22bddcb770a03ff2c79234b5f722d8af9c",
+    "formal_tools": 32,
+    "stage18_d_amr_tools": 34,
+    "directory_static_d_tools": 34,
+    "directory_dynamic_initial_tools": 8,
+    "capabilities_in_manifest": 45,
+    "tools_in_manifest": 39,
+    "metadata_image_attachments": 0,
+    "explicit_image_attachments": 5,
+    "real_dsh_tools_verified": false
+  },
+  "registration_burden": {
+    "baseline_stage18_mode_d_amr": {
+      "initial_overview_prose_chars": 512,
+      "initial_guide_response_chars": 1237,
+      "initial_registered_tools": 34,
+      "initial_tool_schemas_chars": 28036,
+      "initial_tool_schemas_bytes": 28038,
+      "initial_tool_descriptions_chars": 12101,
+      "duplicated_guide_descriptions_in_schemas": 32,
+      "all_individual_tool_guides_chars": 14758,
+      "tool_discovery_hops": "1 call for flat names + up to N calls for individual tools (no branch grouping, no stage18/AMR/live capability map)"
+    },
+    "after_static_capability_directory": {
+      "initial_overview_prose_chars": 593,
+      "initial_guide_response_chars": 3512,
+      "initial_registered_tools": 34,
+      "initial_tool_schemas_chars": 24797,
+      "initial_tool_schemas_bytes": 24799,
+      "initial_tool_descriptions_chars": 8862,
+      "duplicated_guide_descriptions_in_schemas": 0,
+      "schema_reduction_chars": 3239,
+      "schema_reduction_pct": 11.55,
+      "branch_expansion_sizes": {
+        "overview": {
+          "chars": 3255,
+          "bytes": 3433,
+          "child_count": 5
+        },
+        "multidimensional_evidence": {
+          "chars": 5544,
+          "bytes": 5892,
+          "child_count": 11
+        },
+        "spatial_relation_evidence": {
+          "chars": 4538,
+          "bytes": 4824,
+          "child_count": 7
+        },
+        "scope_refinement": {
+          "chars": 3545,
+          "bytes": 3767,
+          "child_count": 5
+        },
+        "original_access": {
+          "chars": 3097,
+          "bytes": 3257,
+          "child_count": 4
+        },
+        "observation_ledger": {
+          "chars": 3874,
+          "bytes": 4078,
+          "child_count": 7
+        }
+      },
+      "sample_leaf_with_schema_chars": 3694,
+      "full_manifest_with_schemas_chars": 150721,
+      "catalog_capability_count": 45,
+      "catalog_tool_count": 39,
+      "tool_discovery_hops": "1 call to expand branch or 1 direct call to leaf/tool/dimension"
+    },
+    "after_dynamic_candidate_initial": {
+      "initial_registered_tools": 8,
+      "initial_tool_schemas_chars": 6882,
+      "initial_tool_schemas_bytes": 6884,
+      "initial_tool_descriptions_chars": 2457,
+      "schema_reduction_vs_legacy_chars": 21154,
+      "schema_reduction_vs_legacy_pct": 75.45
+    }
+  },
+  "run_development_dense": {
+    "cr04-d-absorbed": {
+      "C": "passed"
+    },
+    "cr04-d-boundary": {
+      "C": "passed"
+    },
+    "cr04-d-flash": {
+      "C": "passed"
+    },
+    "cr04-d-independent": {
+      "C": "passed"
+    },
+    "cr04-d-matched-joint": {
+      "C": "passed"
+    },
+    "cr04-d-matched-split": {
+      "C": "passed"
+    },
+    "cr04-d-micro": {
+      "C": "passed"
+    },
+    "cr04-d-negative": {
+      "C": "passed"
+    },
+    "cr04-d-parallax": {
+      "C": "passed"
+    },
+    "cr04-d-relay": {
+      "C": "passed"
+    },
+    "cr04-d-repeated": {
+      "C": "passed"
+    },
+    "cr04-d-screen": {
+      "C": "passed"
+    },
+    "cr04-d-simple-approach": {
+      "C": "passed"
+    },
+    "cr04-d-simple-static": {
+      "C": "passed"
+    }
+  },
+  "run_holdout_dense": {
+    "cr04-h-absorbed": {
+      "C": "passed"
+    },
+    "cr04-h-boundary": {
+      "C": "passed"
+    },
+    "cr04-h-flash": {
+      "C": "passed"
+    },
+    "cr04-h-matched-joint": {
+      "C": "passed"
+    },
+    "cr04-h-matched-split": {
+      "C": "passed"
+    },
+    "cr04-h-micro": {
+      "C": "passed"
+    },
+    "cr04-h-negative": {
+      "C": "passed"
+    },
+    "cr04-h-parallax": {
+      "C": "passed"
+    },
+    "cr04-h-relay": {
+      "C": "passed"
+    },
+    "cr04-h-repeated": {
+      "C": "passed"
+    },
+    "cr04-h-screen": {
+      "C": "passed"
+    }
+  },
+  "run_development_density": {
+    "cr04-d-boundary": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-d-flash": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-d-micro": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-d-relay": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-d-screen": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-d-simple-approach": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    }
+  },
+  "run_holdout_density": {
+    "cr04-h-boundary": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-h-flash": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-h-micro": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-h-relay": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    },
+    "cr04-h-screen": {
+      "A": "passed",
+      "B": "passed",
+      "D": "passed"
+    }
+  },
+  "stage18_published_original_parity": {
+    "actual_source_pts": 500,
+    "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+    "native_attachment_id": "sha256:7f34168153e68e0a7a36bbdf936e418752031e1173b7c1d2471ff66576590a33",
+    "total_originals": 5,
+    "metadata_images": 0,
+    "across_modes": {
+      "A": {
+        "catalogue": 117,
+        "guide": false,
+        "overlay": false,
+        "routeCount": 0
+      },
+      "B": {
+        "catalogue": 117,
+        "guide": true,
+        "overlay": false,
+        "routeCount": 0
+      },
+      "C": {
+        "catalogue": 117,
+        "guide": true,
+        "overlay": true,
+        "routeCount": 0
+      },
+      "amr": {
+        "time": {
+          "node": "investigation",
+          "mode": "time",
+          "pts": [
+            100,
+            350,
+            550
+          ],
+          "source_address_roots": [
+            {
+              "pts": 100,
+              "frame_id": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4:2:100:1/1000",
+              "type": "source_address"
+            },
+            {
+              "pts": 350,
+              "frame_id": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4:7:350:1/1000",
+              "type": "source_address"
+            },
+            {
+              "pts": 550,
+              "frame_id": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4:11:550:1/1000",
+              "type": "source_address"
+            }
+          ],
+          "scoped_calculations": [
+            {
+              "tool": "visual_compare",
+              "result_ref": "vo-8c4055613df9c702f8f16d6c3e367a1604e07a0641c2bf548801badb91063dc1",
+              "domain": {
+                "pts": [
+                  100,
+                  550
+                ],
+                "native_xywh": null
+              }
+            },
+            {
+              "tool": "visual_compare",
+              "result_ref": "vo-8f88661db1f93f112acc2a0160094820f16b7afa451241015f80970e441acd2b",
+              "domain": {
+                "pts": [
+                  100,
+                  350
+                ],
+                "native_xywh": null
+              }
+            },
+            {
+              "tool": "visual_compare",
+              "result_ref": "vo-2059f881e5ac91ef18d36c73c103da2e8d9d1548b1f7be6bfbee06aeabb3c74b",
+              "domain": {
+                "pts": [
+                  350,
+                  550
+                ],
+                "native_xywh": null
+              }
+            }
+          ],
+          "children": [
+            {
+              "id": "investigation/T1-85def10f",
+              "start": 0.1,
+              "end": 0.35,
+              "bounds_pts": [
+                100,
+                350
+              ],
+              "kind": "session_temporal",
+              "nomination_count": 0,
+              "known_original_address_count": 2,
+              "policy_hint": {
+                "policy": "S0",
+                "statuses": {
+                  "gray": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "hsv": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "edge": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "clip": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  }
+                }
+              },
+              "can_request_time_refinement": true,
+              "parent_id": "investigation",
+              "children": [],
+              "physical_continuity": "unknown"
+            },
+            {
+              "id": "investigation/T2-85def10f",
+              "start": 0.35,
+              "end": 0.55,
+              "bounds_pts": [
+                350,
+                550
+              ],
+              "kind": "session_temporal",
+              "nomination_count": 0,
+              "known_original_address_count": 2,
+              "policy_hint": {
+                "policy": "S0",
+                "statuses": {
+                  "gray": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "hsv": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "edge": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "clip": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  }
+                }
+              },
+              "can_request_time_refinement": true,
+              "parent_id": "investigation",
+              "children": [],
+              "physical_continuity": "unknown"
+            }
+          ],
+          "version": 1,
+          "faults": [],
+          "internal_pixel_access_used": true,
+          "observation_images_delivered": 0,
+          "host_status": "computed",
+          "cache_hit": false,
+          "temporal": {
+            "measurements": [
+              {
+                "pts": [
+                  100,
+                  550
+                ],
+                "ref": "vo-8c4055613df9c702f8f16d6c3e367a1604e07a0641c2bf548801badb91063dc1",
+                "edge": 0.020972222222222222,
+                "hsv_total_variation": 0.002256944444444447
+              },
+              {
+                "pts": [
+                  100,
+                  350
+                ],
+                "ref": "vo-8f88661db1f93f112acc2a0160094820f16b7afa451241015f80970e441acd2b",
+                "edge": 0,
+                "hsv_total_variation": 0
+              },
+              {
+                "pts": [
+                  350,
+                  550
+                ],
+                "ref": "vo-2059f881e5ac91ef18d36c73c103da2e8d9d1548b1f7be6bfbee06aeabb3c74b",
+                "edge": 0.020972222222222222,
+                "hsv_total_variation": 0.002256944444444447
+              }
+            ],
+            "scope": "Whole-frame coordinates; no time interpolation or spatial inference.",
+            "new_minus_old": {
+              "edge": 0,
+              "hsv_total_variation": 0
+            }
+          }
+        },
+        "space": {
+          "node": "investigation",
+          "mode": "space",
+          "pts": [
+            100,
+            550
+          ],
+          "source_address_roots": [
+            {
+              "pts": 100,
+              "frame_id": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4:2:100:1/1000",
+              "type": "source_address"
+            },
+            {
+              "pts": 550,
+              "frame_id": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4:11:550:1/1000",
+              "type": "source_address"
+            }
+          ],
+          "scoped_calculations": [
+            {
+              "tool": "compare_object_views",
+              "result_ref": "vo-d0afbf8ee35d3762090a4f6a0874b8bd67f08f5257d5800041f17153800e508d",
+              "domain": {
+                "pts": [
+                  100,
+                  550
+                ],
+                "native_xywh": [
+                  80,
+                  45,
+                  80,
+                  45
+                ]
+              }
+            }
+          ],
+          "children": [
+            {
+              "id": "investigation/R1-3c0d3141",
+              "start": 0.1,
+              "end": 0.55,
+              "bounds_pts": [
+                100,
+                550
+              ],
+              "kind": "session_spatial",
+              "nomination_count": 0,
+              "known_original_address_count": 2,
+              "policy_hint": {
+                "policy": "S0",
+                "statuses": {
+                  "gray": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "hsv": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "edge": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "clip": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  }
+                }
+              },
+              "can_request_time_refinement": true,
+              "parent_id": "investigation",
+              "children": [],
+              "physical_continuity": "unknown"
+            },
+            {
+              "id": "investigation/R2-3c0d3141",
+              "start": 0.1,
+              "end": 0.55,
+              "bounds_pts": [
+                100,
+                550
+              ],
+              "kind": "session_spatial",
+              "nomination_count": 0,
+              "known_original_address_count": 2,
+              "policy_hint": {
+                "policy": "S0",
+                "statuses": {
+                  "gray": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "hsv": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "edge": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "clip": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  }
+                }
+              },
+              "can_request_time_refinement": true,
+              "parent_id": "investigation",
+              "children": [],
+              "physical_continuity": "unknown"
+            },
+            {
+              "id": "investigation/R3-3c0d3141",
+              "start": 0.1,
+              "end": 0.55,
+              "bounds_pts": [
+                100,
+                550
+              ],
+              "kind": "session_spatial",
+              "nomination_count": 0,
+              "known_original_address_count": 2,
+              "policy_hint": {
+                "policy": "S0",
+                "statuses": {
+                  "gray": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "hsv": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "edge": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "clip": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  }
+                }
+              },
+              "can_request_time_refinement": true,
+              "parent_id": "investigation",
+              "children": [],
+              "physical_continuity": "unknown"
+            },
+            {
+              "id": "investigation/R4-3c0d3141",
+              "start": 0.1,
+              "end": 0.55,
+              "bounds_pts": [
+                100,
+                550
+              ],
+              "kind": "session_spatial",
+              "nomination_count": 0,
+              "known_original_address_count": 2,
+              "policy_hint": {
+                "policy": "S0",
+                "statuses": {
+                  "gray": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "hsv": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "edge": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  },
+                  "clip": {
+                    "state": "not_evaluated",
+                    "scope": "session_child"
+                  }
+                }
+              },
+              "can_request_time_refinement": true,
+              "parent_id": "investigation",
+              "children": [],
+              "physical_continuity": "unknown"
+            }
+          ],
+          "version": 2,
+          "faults": [],
+          "internal_pixel_access_used": true,
+          "observation_images_delivered": 0,
+          "host_status": "computed",
+          "cache_hit": false,
+          "geometry": {
+            "proof": "vo-d0afbf8ee35d3762090a4f6a0874b8bd67f08f5257d5800041f17153800e508d",
+            "state": "inspect_actual_heldout_scope"
+          }
+        }
+      },
+      "D": {
+        "catalogue": 117,
+        "guide": true,
+        "overlay": true,
+        "routeCount": 6
+      },
+      "published": {
+        "catalogue": 39,
+        "identical_native_bytes": true
+      }
+    },
+    "models": 0
+  },
+  "historical_receipts": {
+    "cr01_fixture_tests": 4,
+    "cr03_unit_tests": 5,
+    "cr03_verified_release_commit": "679ed3eca910bb4d6278c6f260b3ef841b842dd9",
+    "cr03_frozen_protocol_sha256": "3fddce057804654e9692a2a211e99aa59e476585a5864890793add6fde8944b9",
+    "pinned_export_verification": "passed",
+    "same_verifier_on_stage19_tree": "historical lock mismatch, two previously inherited source files differ from CR-03",
+    "private_b0_video_reexecution": "unavailable"
+  },
+  "real_dsh_registration": {
+    "passed": true,
+    "video_sha256": "e840546559bed5a29969e16433beca22bddcb770a03ff2c79234b5f722d8af9c",
+    "formal_tools": 32,
+    "stage18_d_amr_tools": 34,
+    "directory_static_d_tools": 34,
+    "directory_dynamic_initial_tools": 8,
+    "capabilities_in_manifest": 45,
+    "tools_in_manifest": 39,
+    "metadata_image_attachments": 0,
+    "explicit_image_attachments": 5,
+    "real_dsh_tools_verified": true
+  }
+}

@@ -56,3 +56,9 @@ M5 研究链可在公共真实 PTS 衔接两个或三个已有比较根，验证
 正式 B0 与基础能力保持独立。可选研究入口绑定 VisuReach b049a43312c9ee799ba8263cfb1cd8ba1767e9db。同一目录可运行四种导航配置。局部证据引用、图1/2 附层、时空 AMR 和原片逐项通过已执行的宿主验收。付费观察仍暂停。
 
 [阶段十八运行与依赖](research/stage18/README.md) · [宿主版本绑定](https://github.com/AporiFell/dsh-visureach/blob/b049a43312c9ee799ba8263cfb1cd8ba1767e9db/docs/ALGORITHM_BINDING.md)
+
+## Stage 20 / CR-04
+
+在同一全帧源与签名目录上比较独立提名、关系端点库存和实际查询。条件化提名解释观察到的检索收益高于本轮固定查找中新增的关系路线，后者仍可提供可回源端点及独立测量依据。AMR 保留节点、作用域、计算引用和独立原图访问。能力发现的真实宿主回归已经执行。所有阶段二十结论来自合成对照及工程验收。
+
+[阶段 20 报告](research/cloud-cr04/STAGE20_REPORT.md) · [能力与消费审计](research/cloud-cr04/CAPABILITY_EVIDENCE_AUDIT.md)

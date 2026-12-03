@@ -1,0 +1,282 @@
+{
+  "cr04-h-repeated": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-ed810e6f5394afe337beb6c448b41a1fb30ef256fcf97410977a20a1f33f06ce"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-ac764a6b52b7a0bc57c1f92a53e04b410b8788c1a0f9fdcbafd562d2a056373c"
+        }
+      ]
+    }
+  },
+  "cr04-h-matched-joint": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-57e4b666e6628bae1497007dd43e76e20c353ff9e6ad9cb34401fb9fbf94821e"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-b447d7dbcdb2914680bd2d2ee6d12b813400d3ffc4073e6ba67d72061f88a830"
+        }
+      ]
+    }
+  },
+  "cr04-h-matched-split": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-8dcda26bf972a310fa1f61f9a3d1d9178282820206e39a57d2edddb26e6bd249"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-d72ce175b2554b807a0d31e06466d81c426aeba67576113379cf5e85822fda9f"
+        }
+      ]
+    }
+  },
+  "cr04-h-micro": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-343b7e0f6632f500dd239dd703600e0825c6255095e3382658a4f834d3589b95"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-2388352145a544651c30c9241138006929b95033f6bd8149407d0a0cd355a4fd"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-124d803ea925f3f76f8071fa4653acd1f5c91834a999893bf6ea7ae9b8564b41"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "completed",
+          "count": 32,
+          "ref": "vo-eaa30d70b68a4b1cff9c62067e2fab2a9b9f16371dcac68df774d216335a05d2"
+        }
+      ]
+    }
+  },
+  "cr04-h-parallax": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-7bcb4bdf5cc1aa98fb0e118706f31286384199a5ea8929e512f8a2fa23e2a294"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-87e7a3f83730490360fac6fd29eea4edd6c9de79e722ca6121aa561b07c714a0"
+        }
+      ]
+    }
+  },
+  "cr04-h-relay": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-f0c0fa7ea27ffdc82b56368a31a86709031847655282f9f57a15c16c5ab848a8"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-c8eab2cc4ab867c5edc3c84341e2d63155e4cf5964294113d59265c911830bc7"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-c09bf87fbb32741e5b8b1a84cccd44d58f30b01c6966d102790d741badb42dd0"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "completed",
+          "count": 61,
+          "ref": "vo-00959026dafe0074c7affd765d5cdf0a9b8b0f926e428bfe42c83291743fff78"
+        }
+      ]
+    }
+  },
+  "cr04-h-absorbed": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-9c75ce98a695d9aff720a4251da7f47f6b6c9cbaff8c3d5aeffdb10d0bd60c95"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-514302e21d4101123f88fcf5365206d22af4dced7b3b22eaca3a2829622ef3f0"
+        }
+      ]
+    }
+  },
+  "cr04-h-screen": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-0e357d53666dd7d762773e6586e43be0973488c09b9bace76c34ea0ffb8716a1"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-547636e34ea0499b6cfff406d0b96430b4cc77f5e661a5bebd139648b494e6e3"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-d955cd92f39dbb6cf40a7b14d444ddb9996ecf88cd64b8c0365ea4f49051debd"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "completed",
+          "count": 30,
+          "ref": "vo-5e7c3a7e8f12e7568c7e26d31625250a3c4a418f7d9d801f8e5e266c8f3c7bb5"
+        }
+      ]
+    }
+  },
+  "cr04-h-flash": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-d5b85858ff76e435d8640dc65f08daa576f9e8ef5f8a96ff9f17e84f19867f22"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-9c7a64681b20c9c9e4eee4e7f1d4f083debf6a33a1879feed3ba4fbbdf966c54"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-c5c1a5e09ff57ccfa67944fe5df3c7c938986d10f206a9a30bd1541351f47aa1"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "completed",
+          "count": 77,
+          "ref": "vo-ba21729d4440d7f234acc56178fb2fcbff49b405abc6bcfb7bcef42bd49cbb37"
+        }
+      ]
+    }
+  },
+  "cr04-h-boundary": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-430829cbe2c89573ead18eed13436f7ca16d5d415bd004b3cebdad6ede1fff54"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-a46c6f805da9c5529067eca536960b3900662d8c4fa51d2a44d25e946378abce"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-e3bf4e7a0222b58df492c8f2c4fe0a576e2195e10b65355a86dce94c0007bde9"
+        },
+        {
+          "tool": "change_triggers",
+          "status": "completed",
+          "count": 91,
+          "ref": "vo-06b34a26403aed01da02b8c7d79f71a1721b3ce2f10d5e4874d182101b8fe036"
+        }
+      ]
+    }
+  },
+  "cr04-h-negative": {
+    "raster_mount": {
+      "before": [
+        {
+          "tool": "relation_figure2",
+          "status": "dependency_missing",
+          "count": null,
+          "ref": "vo-23c385d40448e77408eae2dd1609f2f0b9a35e56378d02797c2aade6a4d53dfd"
+        }
+      ],
+      "after": [
+        {
+          "tool": "relation_figure2",
+          "status": "completed",
+          "count": null,
+          "ref": "vo-1d051efaf7274785fe750ea885d585ad12abfe16fef5bfea5e1ebc2335178790"
+        }
+      ]
+    }
+  }
+}
