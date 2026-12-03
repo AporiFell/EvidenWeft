@@ -73,6 +73,7 @@ flowchart LR
 | [benchmark/](benchmark/) | 通用 B0 验证、固定配置和素材清单工具 |
 | [历史研究源码](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) | 阶段专项运行器、完整 AMR 研究实验和历史快照 |
 | [源码附件校验清单](https://github.com/AporiFell/EvidenWeft-Archive/releases/download/research-source-2026-12-01/archive-index.json) | 两个历史源码 ZIP 的 SHA-256；逐文件记录见各包内的 `ARCHIVE-MANIFEST.json` |
+| [旧版运行时源码清单](https://github.com/AporiFell/EvidenWeft-Archive/releases/download/records-2026-11-30/provenance.zip) | `provenance.zip` 内的 `algorithm/RESEARCH_SOURCE_MANIFEST.json`；与历史源码 ZIP 的校验清单是两份不同资料 |
 
 ## 测试、引用与参考
 
