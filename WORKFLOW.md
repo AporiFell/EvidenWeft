@@ -28,5 +28,3 @@ python benchmark/run.py --runtime <exported-plugin> --vault <vault>/manifest.loc
 ## 提交与同步
 
 每个独立变更单元执行受影响测试、对照 B0 和变更前后，复查差异、归档失败、更新架构和记录。只暂存可公开的相关文件。正常提交后推送到约定的开发分支，并用远端 ref 检查 SHA。失败按实际分支和错误报告。阶段结束跑完整集，重大研究基准用 tag，正式产品才走独立安装与 Release 验收。
-
-阶段专用脚本和各实验的复现说明从 [Archive 源码快照](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) 获取。通用 B0 命令在当前仓库运行。

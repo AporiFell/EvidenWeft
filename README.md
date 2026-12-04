@@ -47,3 +47,5 @@ python -m p224_research.mcp_server --packet prepared.json --log calls.jsonl --wa
 ## 许可与边界
 
 源码采用 [Apache 2.0](LICENSE)。实验能力（`dacf_gap_advisor`、`dynamic_weight_ranking`、`separated_reference_mix`）在能力注册表中明确标为 `experimental`，不作为强约束控制策略或真实 Agent 理解增益声明。
+
+现有稳定入口与历史资料见[合并前的 main 说明](https://github.com/AporiFell/EvidenWeft/blob/bd0d87e690c74146d36305685f39e9794d88158e/README.md)。IC-01 预试验及尚未通过的完整迁移验收见[独立审计](https://github.com/AporiFell/dsh-visureach/blob/7cea14b16fca4d83c297754a4c84c1f16cf0c141/docs/ic01-audit/INDEPENDENT_AUDIT_REPORT.md)。
