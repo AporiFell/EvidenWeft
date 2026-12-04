@@ -1,0 +1,380 @@
+{
+  "options": [
+    {
+      "action": "query_D1",
+      "tool": "evidence_search",
+      "branch": "multidimensional_evidence",
+      "theory": [
+        "D1",
+        "clock"
+      ],
+      "current_scope": {
+        "source_sha256": "de4001a27d9da5753382adbef8b93b01102b9d08bce49e55b8771dd44a6df19d",
+        "time_base": "1/1000",
+        "scope": "full native windows",
+        "measurement_ref": "D1",
+        "weights": {
+          "D1": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D1_AND_D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D1_OR_D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "optional_methods": [
+        "call_the_documented_surface"
+      ],
+      "tool_reference": {},
+      "measurement_audit_file": "rows/cr06-h-flat-interruption.json.gz",
+      "weight_matrix_file": "matrix/cr06-h-flat-interruption.json.gz"
+    },
+    {
+      "action": "query_D2",
+      "tool": "evidence_search",
+      "branch": "multidimensional_evidence",
+      "theory": [
+        "D2",
+        "clock"
+      ],
+      "current_scope": {
+        "source_sha256": "de4001a27d9da5753382adbef8b93b01102b9d08bce49e55b8771dd44a6df19d",
+        "time_base": "1/1000",
+        "scope": "full native windows",
+        "measurement_ref": "D2",
+        "weights": {
+          "D1": {
+            "n": 19,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 0.9473684210526315,
+            "interval": [
+              0.9473684210526315,
+              0.9473684210526315
+            ]
+          },
+          "D2": {
+            "n": 19,
+            "pass": 19,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D1_AND_D2": {
+            "n": 19,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 0.9473684210526315,
+            "interval": [
+              0.9473684210526315,
+              0.9473684210526315
+            ]
+          },
+          "D1_OR_D2": {
+            "n": 19,
+            "pass": 19,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "optional_methods": [
+        "call_the_documented_surface"
+      ],
+      "tool_reference": {},
+      "measurement_audit_file": "rows/cr06-h-flat-interruption.json.gz",
+      "weight_matrix_file": "matrix/cr06-h-flat-interruption.json.gz"
+    },
+    {
+      "action": "query_D3",
+      "tool": "evidence_search",
+      "branch": "multidimensional_evidence",
+      "theory": [
+        "D1",
+        "D3",
+        "clock"
+      ],
+      "current_scope": {
+        "source_sha256": "de4001a27d9da5753382adbef8b93b01102b9d08bce49e55b8771dd44a6df19d",
+        "time_base": "1/1000",
+        "scope": "full native windows",
+        "measurement_ref": "D3",
+        "weights": {
+          "D1": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D1_AND_D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D1_OR_D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "optional_methods": [
+        "call_the_documented_surface"
+      ],
+      "tool_reference": {},
+      "measurement_audit_file": "rows/cr06-h-flat-interruption.json.gz",
+      "weight_matrix_file": "matrix/cr06-h-flat-interruption.json.gz"
+    },
+    {
+      "action": "native_reference",
+      "tool": "cr06:reference.py",
+      "branch": "research_remeasurement",
+      "theory": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "can_resample",
+        "clock"
+      ],
+      "current_scope": {
+        "source_sha256": "de4001a27d9da5753382adbef8b93b01102b9d08bce49e55b8771dd44a6df19d",
+        "time_base": "1/1000",
+        "scope": "full native windows",
+        "measurement_ref": "union",
+        "weights": {
+          "D1": {
+            "n": 26,
+            "pass": 18,
+            "unknown": 2,
+            "weight": 0.6923076923076923,
+            "interval": [
+              0.6923076923076923,
+              0.7692307692307693
+            ]
+          },
+          "D2": {
+            "n": 26,
+            "pass": 19,
+            "unknown": 2,
+            "weight": 0.7307692307692307,
+            "interval": [
+              0.7307692307692307,
+              0.8076923076923077
+            ]
+          },
+          "D1_AND_D2": {
+            "n": 26,
+            "pass": 18,
+            "unknown": 2,
+            "weight": 0.6923076923076923,
+            "interval": [
+              0.6923076923076923,
+              0.7692307692307693
+            ]
+          },
+          "D1_OR_D2": {
+            "n": 26,
+            "pass": 19,
+            "unknown": 2,
+            "weight": 0.7307692307692307,
+            "interval": [
+              0.7307692307692307,
+              0.8076923076923077
+            ]
+          }
+        }
+      },
+      "optional_methods": [
+        "A_nominations",
+        "B_native",
+        "C_sparse",
+        "D_ranges"
+      ],
+      "measurement_audit_file": "rows/cr06-h-flat-interruption.json.gz",
+      "weight_matrix_file": "matrix/cr06-h-flat-interruption.json.gz"
+    },
+    {
+      "action": "range_reference",
+      "tool": "cr06:reference.py",
+      "branch": "research_remeasurement",
+      "theory": [
+        "D1",
+        "D2",
+        "D3",
+        "can_resample",
+        "clock"
+      ],
+      "current_scope": {
+        "source_sha256": "de4001a27d9da5753382adbef8b93b01102b9d08bce49e55b8771dd44a6df19d",
+        "time_base": "1/1000",
+        "scope": "full native windows",
+        "measurement_ref": "D1",
+        "weights": {
+          "D1": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D1_AND_D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          },
+          "D1_OR_D2": {
+            "n": 18,
+            "pass": 18,
+            "unknown": 0,
+            "weight": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "optional_methods": [
+        "A_nominations",
+        "B_native",
+        "C_sparse",
+        "D_ranges"
+      ],
+      "measurement_audit_file": "rows/cr06-h-flat-interruption.json.gz",
+      "weight_matrix_file": "matrix/cr06-h-flat-interruption.json.gz"
+    }
+  ],
+  "priority_annotations": {
+    "D2": 2
+  },
+  "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access.",
+  "condition_summary": {
+    "unknown_answers": 1,
+    "explicit_exclusions": [
+      "sparse_context"
+    ],
+    "matches": 5
+  },
+  "request_reproduced": {
+    "questions": [
+      {
+        "terms": [
+          "D1",
+          "D2"
+        ],
+        "operator": "any",
+        "answer": "yes"
+      },
+      {
+        "terms": [
+          "D5"
+        ],
+        "answer": "not_needed"
+      },
+      {
+        "terms": [
+          "D4"
+        ],
+        "answer": "unknown"
+      }
+    ],
+    "excluded": [
+      "sparse_context"
+    ],
+    "weights_for": [
+      "D1",
+      "D2",
+      "D1_AND_D2",
+      "D1_OR_D2"
+    ],
+    "priorities": {
+      "D2": 2
+    }
+  }
+}

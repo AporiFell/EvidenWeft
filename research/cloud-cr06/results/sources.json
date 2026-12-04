@@ -1,0 +1,371 @@
+{
+  "approach-00": {
+    "sha256": "b69a424acafa3461f8215529cb6987d41675f76311a877afba6202f2b46c46fc",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 49,
+    "matrix": "matrix/approach-00.json.gz",
+    "measurements_and_delivery": "rows/approach-00.json.gz",
+    "forecast": "forecasts/approach-00.json.gz"
+  },
+  "cr02-layered-0": {
+    "sha256": "8fe3c60c3774d70e7690b80a55d58e41fa4fa894c70a52f617bb2d73d3d94db6",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 49,
+    "matrix": "matrix/cr02-layered-0.json.gz",
+    "measurements_and_delivery": "rows/cr02-layered-0.json.gz",
+    "forecast": "forecasts/cr02-layered-0.json.gz"
+  },
+  "cr03-join-0-episode": {
+    "sha256": "4107416116bdd0f43609823ce2df75a2c8cb03573ff5e5f1944b950a67d80d52",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 49,
+    "matrix": "matrix/cr03-join-0-episode.json.gz",
+    "measurements_and_delivery": "rows/cr03-join-0-episode.json.gz",
+    "forecast": "forecasts/cr03-join-0-episode.json.gz"
+  },
+  "cr04-d-absorbed": {
+    "sha256": "a6828f0de805b50eee2dd115af92d6ae1bb322f98481da2ccee1317b4b59efdb",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-absorbed.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-absorbed.json.gz",
+    "forecast": "forecasts/cr04-d-absorbed.json.gz"
+  },
+  "cr04-d-boundary": {
+    "sha256": "3c9819aacf694af4572fb1af600ef216e2b47b5559d37db1fe2a970dd3f3608a",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 321,
+    "matrix": "matrix/cr04-d-boundary.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-boundary.json.gz",
+    "forecast": "forecasts/cr04-d-boundary.json.gz"
+  },
+  "cr04-d-flash": {
+    "sha256": "cc03a1c0c0bb972dcf476e5f474851e56ac58d6220ddc461a3c858badbbedda9",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 165,
+    "matrix": "matrix/cr04-d-flash.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-flash.json.gz",
+    "forecast": "forecasts/cr04-d-flash.json.gz"
+  },
+  "cr04-d-independent": {
+    "sha256": "ae5877d03603ffac159380cd2ecfc6fed9edef1d77ebd88e38422a03892d8647",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-independent.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-independent.json.gz",
+    "forecast": "forecasts/cr04-d-independent.json.gz"
+  },
+  "cr04-d-matched-joint": {
+    "sha256": "1f77b9583de9187b5977f814c8118a39ad3dd4137630c63bdd438e9b4c1312b7",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-matched-joint.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-matched-joint.json.gz",
+    "forecast": "forecasts/cr04-d-matched-joint.json.gz"
+  },
+  "cr04-d-matched-split": {
+    "sha256": "5935c124049999e98742fcfe36268cab187046d9aa1606fe01c7805a54991570",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-matched-split.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-matched-split.json.gz",
+    "forecast": "forecasts/cr04-d-matched-split.json.gz"
+  },
+  "cr04-d-micro": {
+    "sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 165,
+    "matrix": "matrix/cr04-d-micro.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-micro.json.gz",
+    "forecast": "forecasts/cr04-d-micro.json.gz"
+  },
+  "cr04-d-negative": {
+    "sha256": "6a3d2d576dc28c7bb9a19fe403db172588f9cd2e200a7df6587c89ccf5fd7d59",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-negative.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-negative.json.gz",
+    "forecast": "forecasts/cr04-d-negative.json.gz"
+  },
+  "cr04-d-parallax": {
+    "sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-parallax.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-parallax.json.gz",
+    "forecast": "forecasts/cr04-d-parallax.json.gz"
+  },
+  "cr04-d-relay": {
+    "sha256": "7ada05aea5f19af4917d76f9afcb9eff3020a8c791761b30a633a4e2cb361e6e",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-relay.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-relay.json.gz",
+    "forecast": "forecasts/cr04-d-relay.json.gz"
+  },
+  "cr04-d-repeated": {
+    "sha256": "73f75d881e1cbf2ba1d3fd494e63a9820aca25198729b4c9fdfca5feb447c3d4",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-repeated.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-repeated.json.gz",
+    "forecast": "forecasts/cr04-d-repeated.json.gz"
+  },
+  "cr04-d-screen": {
+    "sha256": "7c5cc6ff84f29d553a639818f0ab055c3dc5fd56f63a2b7fdac7e09fed915ff8",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-screen.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-screen.json.gz",
+    "forecast": "forecasts/cr04-d-screen.json.gz"
+  },
+  "cr04-d-simple-approach": {
+    "sha256": "4b8fd941213d3178e04bd8f279034ed28a4782036ea3dabc732e1a4f52ca1bd0",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-simple-approach.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-simple-approach.json.gz",
+    "forecast": "forecasts/cr04-d-simple-approach.json.gz"
+  },
+  "cr04-d-simple-static": {
+    "sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-d-simple-static.json.gz",
+    "measurements_and_delivery": "rows/cr04-d-simple-static.json.gz",
+    "forecast": "forecasts/cr04-d-simple-static.json.gz"
+  },
+  "cr04-h-absorbed": {
+    "sha256": "6ba12764c177d77d2f7b730059383dd2987cdd20864c575d0918100bed9a7d04",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-h-absorbed.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-absorbed.json.gz",
+    "forecast": "forecasts/cr04-h-absorbed.json.gz"
+  },
+  "cr04-h-boundary": {
+    "sha256": "ef8ad96e51304e590c36f4e48e63455b13309644638346da125d73529d25d91c",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 321,
+    "matrix": "matrix/cr04-h-boundary.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-boundary.json.gz",
+    "forecast": "forecasts/cr04-h-boundary.json.gz"
+  },
+  "cr04-h-flash": {
+    "sha256": "e400d0d8b3310586e8d48fac14f36dc2b221944dcd9083d06fc803d5714e9435",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 165,
+    "matrix": "matrix/cr04-h-flash.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-flash.json.gz",
+    "forecast": "forecasts/cr04-h-flash.json.gz"
+  },
+  "cr04-h-matched-joint": {
+    "sha256": "38e0e07321f401e533fd47121178c5f6afea79c7aba990eadad15b856e5380ac",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-h-matched-joint.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-matched-joint.json.gz",
+    "forecast": "forecasts/cr04-h-matched-joint.json.gz"
+  },
+  "cr04-h-matched-split": {
+    "sha256": "9ccd7b11c1f2b67a5014035308f48b75cdd702c52f734d03b3a3efa11c60d4f0",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-h-matched-split.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-matched-split.json.gz",
+    "forecast": "forecasts/cr04-h-matched-split.json.gz"
+  },
+  "cr04-h-micro": {
+    "sha256": "0d0f27105f779e6243504836277ce2e2f992026c9e31f41b7e68c5aa29ea82d7",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 165,
+    "matrix": "matrix/cr04-h-micro.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-micro.json.gz",
+    "forecast": "forecasts/cr04-h-micro.json.gz"
+  },
+  "cr04-h-negative": {
+    "sha256": "a76ac9222c28ca25ded867e8a4b735e5bbd754be69be0397eeb79bf9ad9b3aaa",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-h-negative.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-negative.json.gz",
+    "forecast": "forecasts/cr04-h-negative.json.gz"
+  },
+  "cr04-h-parallax": {
+    "sha256": "a3a687475e1eea1f21d036ef098bb4176078fae2dc058f852ffa2057bb874941",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-h-parallax.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-parallax.json.gz",
+    "forecast": "forecasts/cr04-h-parallax.json.gz"
+  },
+  "cr04-h-relay": {
+    "sha256": "40ca0d26229378ca375d0dc3ec8e8247881a2d6185db8ca4893568b0301a83e4",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-h-relay.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-relay.json.gz",
+    "forecast": "forecasts/cr04-h-relay.json.gz"
+  },
+  "cr04-h-repeated": {
+    "sha256": "ae68e4c00352b395c12e0259bfe35f409331487fa5922e93971894f9de7a4b09",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-h-repeated.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-repeated.json.gz",
+    "forecast": "forecasts/cr04-h-repeated.json.gz"
+  },
+  "cr04-h-screen": {
+    "sha256": "2d686a7b92922595b38d7cea9b45e9a4e2e7c5de2d095bc01d58fe672e85426c",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 88,
+    "matrix": "matrix/cr04-h-screen.json.gz",
+    "measurements_and_delivery": "rows/cr04-h-screen.json.gz",
+    "forecast": "forecasts/cr04-h-screen.json.gz"
+  },
+  "cr05-h-crossed-pulses": {
+    "sha256": "5d607c25108e1dbdc8b17315dd29475a5dcc7ebb3a568565a94edb28c7275172",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 141,
+    "matrix": "matrix/cr05-h-crossed-pulses.json.gz",
+    "measurements_and_delivery": "rows/cr05-h-crossed-pulses.json.gz",
+    "forecast": "forecasts/cr05-h-crossed-pulses.json.gz"
+  },
+  "cr05-h-emergence": {
+    "sha256": "3b4d76518aefaad76c7ba0f2174faef6e25c011de517d9a74c388996095529db",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 81,
+    "matrix": "matrix/cr05-h-emergence.json.gz",
+    "measurements_and_delivery": "rows/cr05-h-emergence.json.gz",
+    "forecast": "forecasts/cr05-h-emergence.json.gz"
+  },
+  "cr05-h-handover-a": {
+    "sha256": "9b3193091216c27d6d4f677d9b3fb7eebce5742500f62a46b151357c96e15117",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 81,
+    "matrix": "matrix/cr05-h-handover-a.json.gz",
+    "measurements_and_delivery": "rows/cr05-h-handover-a.json.gz",
+    "forecast": "forecasts/cr05-h-handover-a.json.gz"
+  },
+  "cr05-h-handover-b": {
+    "sha256": "f88e63c1c82568d35083cd9e64b0d8b834210d57a1992735ed7bec0a083552c7",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 81,
+    "matrix": "matrix/cr05-h-handover-b.json.gz",
+    "measurements_and_delivery": "rows/cr05-h-handover-b.json.gz",
+    "forecast": "forecasts/cr05-h-handover-b.json.gz"
+  },
+  "cr05-h-limit-then-shift": {
+    "sha256": "f4d1904c491d1211d9fce39f9da1d57cfd26fae1059a8977ba2089b3f278316b",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 141,
+    "matrix": "matrix/cr05-h-limit-then-shift.json.gz",
+    "measurements_and_delivery": "rows/cr05-h-limit-then-shift.json.gz",
+    "forecast": "forecasts/cr05-h-limit-then-shift.json.gz"
+  },
+  "cr05-h-switchback": {
+    "sha256": "8fca8e90767f3bc8725e7c0ae4efc2ce9ef290dd10ccc03c99c007987d2b2ac7",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 81,
+    "matrix": "matrix/cr05-h-switchback.json.gz",
+    "measurements_and_delivery": "rows/cr05-h-switchback.json.gz",
+    "forecast": "forecasts/cr05-h-switchback.json.gz"
+  },
+  "cr06-h-dwell-drift": {
+    "sha256": "537780659cc63933a8544e11a5f80ef79772d981ee4845cb3a99774ebc5d0e0f",
+    "cohort": "holdout",
+    "time_base": "1/1000",
+    "native_frames": 86,
+    "matrix": "matrix/cr06-h-dwell-drift.json.gz",
+    "measurements_and_delivery": "rows/cr06-h-dwell-drift.json.gz",
+    "forecast": "forecasts/cr06-h-dwell-drift.json.gz"
+  },
+  "cr06-h-flat-interruption": {
+    "sha256": "de4001a27d9da5753382adbef8b93b01102b9d08bce49e55b8771dd44a6df19d",
+    "cohort": "holdout",
+    "time_base": "1/1000",
+    "native_frames": 86,
+    "matrix": "matrix/cr06-h-flat-interruption.json.gz",
+    "measurements_and_delivery": "rows/cr06-h-flat-interruption.json.gz",
+    "forecast": "forecasts/cr06-h-flat-interruption.json.gz"
+  },
+  "cr06-h-pan-offset": {
+    "sha256": "e569b3b0fd285d2735139298be74a027a458fdbee12c4c57b9c844fd0cb4841d",
+    "cohort": "holdout",
+    "time_base": "1/1000",
+    "native_frames": 86,
+    "matrix": "matrix/cr06-h-pan-offset.json.gz",
+    "measurements_and_delivery": "rows/cr06-h-pan-offset.json.gz",
+    "forecast": "forecasts/cr06-h-pan-offset.json.gz"
+  },
+  "cr06-h-repeat-distractor": {
+    "sha256": "102d01d0d3cde8c0106a199465e3180f822c20e4bc84904fa344f055c40fa89d",
+    "cohort": "holdout",
+    "time_base": "1/1000",
+    "native_frames": 141,
+    "matrix": "matrix/cr06-h-repeat-distractor.json.gz",
+    "measurements_and_delivery": "rows/cr06-h-repeat-distractor.json.gz",
+    "forecast": "forecasts/cr06-h-repeat-distractor.json.gz"
+  },
+  "cr06-h-step-band": {
+    "sha256": "4eb6a979fc644cc3bffe06f68995b5b4b2f732e7b3664735fa6079d6414b17cf",
+    "cohort": "holdout",
+    "time_base": "1/1000",
+    "native_frames": 141,
+    "matrix": "matrix/cr06-h-step-band.json.gz",
+    "measurements_and_delivery": "rows/cr06-h-step-band.json.gz",
+    "forecast": "forecasts/cr06-h-step-band.json.gz"
+  },
+  "cr06-h-zoned-motion": {
+    "sha256": "ca51c1d3b0e9959116788e2826216dd7108f1c5424c07dbc931cc071958cc6e9",
+    "cohort": "holdout",
+    "time_base": "1/1000",
+    "native_frames": 86,
+    "matrix": "matrix/cr06-h-zoned-motion.json.gz",
+    "measurements_and_delivery": "rows/cr06-h-zoned-motion.json.gz",
+    "forecast": "forecasts/cr06-h-zoned-motion.json.gz"
+  },
+  "quiet-00": {
+    "sha256": "95411f410e0d5efe9378544f45a7d0d24574398bd8542d2e9638f4184dfd6e29",
+    "cohort": "exposed",
+    "time_base": "1/1000",
+    "native_frames": 31,
+    "matrix": "matrix/quiet-00.json.gz",
+    "measurements_and_delivery": "rows/quiet-00.json.gz",
+    "forecast": "forecasts/quiet-00.json.gz"
+  }
+}

@@ -1,0 +1,3985 @@
+{
+  "prediloom_api_git_sha": "09860d6ee29a8f5f6dc4f756525ac0362fdf1829",
+  "core_model_sha256": "e2c2c66d24c0886f2e4bb097208fc6b454008df2874b29c499e3440c7da3aff0",
+  "runtime_directory_schema": "1.0.0",
+  "actual_tool_ids": [
+    "amr_query",
+    "amr_refine",
+    "appearance_search",
+    "catalog_search",
+    "change_recheck",
+    "change_search",
+    "change_triggers",
+    "claim_verify",
+    "compare_object_views",
+    "delivery_request",
+    "evidence_crop",
+    "evidence_detail",
+    "evidence_graph",
+    "evidence_list",
+    "evidence_reference",
+    "evidence_routes",
+    "evidence_search",
+    "external_source",
+    "frame_ocr",
+    "investigation_regions",
+    "live_catalog",
+    "live_read",
+    "live_status",
+    "live_wave",
+    "object_candidate",
+    "observation_coverage",
+    "observation_dispute",
+    "observation_goal",
+    "observation_record",
+    "observation_review",
+    "observer_guide",
+    "relation_figure2",
+    "semantic_search",
+    "source_resample",
+    "state_chain",
+    "video_open",
+    "video_text_search",
+    "visual_compare",
+    "wave_query"
+  ],
+  "theoretical_profiles": {
+    "source_time": {
+      "tool": "catalog_search",
+      "properties": [
+        "D6",
+        "clock"
+      ]
+    },
+    "native_original": {
+      "tool": "delivery_request",
+      "properties": [
+        "clock",
+        "native"
+      ]
+    },
+    "query_D1": {
+      "tool": "evidence_search",
+      "properties": [
+        "D1",
+        "clock"
+      ]
+    },
+    "query_D2": {
+      "tool": "evidence_search",
+      "properties": [
+        "D2",
+        "clock"
+      ]
+    },
+    "query_D3": {
+      "tool": "evidence_search",
+      "properties": [
+        "D1",
+        "D3",
+        "clock"
+      ]
+    },
+    "query_D4": {
+      "tool": "evidence_search",
+      "properties": [
+        "D4",
+        "clock"
+      ]
+    },
+    "query_D5": {
+      "tool": "evidence_search",
+      "properties": [
+        "D5",
+        "clock"
+      ]
+    },
+    "query_D6": {
+      "tool": "evidence_search",
+      "properties": [
+        "D6",
+        "clock"
+      ]
+    },
+    "evolution": {
+      "tool": "evidence_routes",
+      "properties": [
+        "clock",
+        "relation_path"
+      ]
+    },
+    "native_reference": {
+      "tool": "cr06:reference.py",
+      "properties": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "can_resample",
+        "clock"
+      ]
+    },
+    "sparse_reference": {
+      "tool": "cr06:reference.py",
+      "properties": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "can_resample",
+        "clock",
+        "sparse_context"
+      ]
+    },
+    "range_reference": {
+      "tool": "cr06:reference.py",
+      "properties": [
+        "D1",
+        "D2",
+        "D3",
+        "can_resample",
+        "clock"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "task": "stable",
+      "questions": [
+        [
+          [
+            "D6"
+          ],
+          "any",
+          "yes"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "source_time",
+        "query_D6",
+        "native_reference",
+        "sparse_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 8,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 10,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 6,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 287
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "source_time",
+            "query_D6",
+            "native_reference",
+            "sparse_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 1,
+          "bytes": 174
+        },
+        "compound_form": {
+          "profiles": [
+            "source_time",
+            "query_D6",
+            "native_reference",
+            "sparse_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 1,
+          "bytes": 150
+        },
+        "weighted_form": {
+          "profiles": [
+            "source_time",
+            "query_D6",
+            "native_reference",
+            "sparse_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 1,
+          "bytes": 2258
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "source_time",
+            "query_D6",
+            "native_reference",
+            "sparse_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 131
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "source_time",
+            "tool": "catalog_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D6",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D6": {
+                  "n": 42,
+                  "pass": 2,
+                  "unknown": 0,
+                  "weight": 0.047619047619047616,
+                  "interval": [
+                    0.047619047619047616,
+                    0.047619047619047616
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D6",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D6",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D6",
+              "weights": {
+                "D6": {
+                  "n": 8,
+                  "pass": 8,
+                  "unknown": 0,
+                  "weight": 1.0,
+                  "interval": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {
+                "D6": {
+                  "n": 117,
+                  "pass": 8,
+                  "unknown": 0,
+                  "weight": 0.06837606837606838,
+                  "interval": [
+                    0.06837606837606838,
+                    0.06837606837606838
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "sparse_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock",
+              "sparse_context"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D6": {
+                  "n": 42,
+                  "pass": 2,
+                  "unknown": 0,
+                  "weight": 0.047619047619047616,
+                  "interval": [
+                    0.047619047619047616,
+                    0.047619047619047616
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": true,
+      "branches_inspected": 2
+    },
+    {
+      "task": "residual_or_pair",
+      "questions": [
+        [
+          [
+            "D1",
+            "D2"
+          ],
+          "any",
+          "yes"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "query_D1",
+        "query_D2",
+        "query_D3",
+        "native_reference",
+        "sparse_reference",
+        "range_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 6,
+          "qualified_total": 6,
+          "unqualified": 6,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 10,
+          "qualified_kept": 6,
+          "qualified_total": 6,
+          "unqualified": 4,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 287
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 6,
+          "qualified_kept": 6,
+          "qualified_total": 6,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 223
+        },
+        "compound_form": {
+          "profiles": [
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 6,
+          "qualified_kept": 6,
+          "qualified_total": 6,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 186
+        },
+        "weighted_form": {
+          "profiles": [
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 6,
+          "qualified_kept": 6,
+          "qualified_total": 6,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 3406
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 6,
+          "qualified_kept": 6,
+          "qualified_total": 6,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 162
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "query_D1",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D2",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D2",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D2",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D3",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "D3",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D3",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {
+                "D1": {
+                  "n": 8,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "D2": {
+                  "n": 8,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "sparse_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock",
+              "sparse_context"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D1": {
+                  "n": 45,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "D2": {
+                  "n": 45,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "range_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {
+          "D2": 2
+        },
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": false,
+      "branches_inspected": 2
+    },
+    {
+      "task": "two_attributes",
+      "questions": [
+        [
+          [
+            "D1",
+            "D2"
+          ],
+          "all",
+          "yes"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "native_reference",
+        "sparse_reference",
+        "range_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 9,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 10,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 7,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 287
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 3,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 190
+        },
+        "compound_form": {
+          "profiles": [
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 3,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 153
+        },
+        "weighted_form": {
+          "profiles": [
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 3,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 2144
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 3,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 129
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {
+                "D1": {
+                  "n": 66,
+                  "pass": 54,
+                  "unknown": 0,
+                  "weight": 0.8181818181818182,
+                  "interval": [
+                    0.8181818181818182,
+                    0.8181818181818182
+                  ]
+                },
+                "D2": {
+                  "n": 66,
+                  "pass": 55,
+                  "unknown": 0,
+                  "weight": 0.8333333333333334,
+                  "interval": [
+                    0.8333333333333334,
+                    0.8333333333333334
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "sparse_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock",
+              "sparse_context"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D1": {
+                  "n": 45,
+                  "pass": 28,
+                  "unknown": 0,
+                  "weight": 0.6222222222222222,
+                  "interval": [
+                    0.6222222222222222,
+                    0.6222222222222222
+                  ]
+                },
+                "D2": {
+                  "n": 45,
+                  "pass": 27,
+                  "unknown": 0,
+                  "weight": 0.6,
+                  "interval": [
+                    0.6,
+                    0.6
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "range_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D1": {
+                  "n": 54,
+                  "pass": 54,
+                  "unknown": 0,
+                  "weight": 1.0,
+                  "interval": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                "D2": {
+                  "n": 54,
+                  "pass": 48,
+                  "unknown": 0,
+                  "weight": 0.8888888888888888,
+                  "interval": [
+                    0.8888888888888888,
+                    0.8888888888888888
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {
+          "D2": 2
+        },
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": false,
+      "branches_inspected": 2
+    },
+    {
+      "task": "gap_uncertain",
+      "questions": [
+        [
+          [
+            "D5"
+          ],
+          "any",
+          "unknown"
+        ],
+        [
+          [
+            "clock"
+          ],
+          "any",
+          "yes"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 1,
+      "not_needed_count": 0,
+      "qualified": [
+        "source_time",
+        "native_original",
+        "query_D1",
+        "query_D2",
+        "query_D3",
+        "query_D4",
+        "query_D5",
+        "query_D6",
+        "evolution",
+        "native_reference",
+        "sparse_reference",
+        "range_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 12,
+          "qualified_total": 12,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 10,
+          "qualified_kept": 10,
+          "qualified_total": 12,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 287
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 5,
+          "displayed_profile_count": 12,
+          "qualified_kept": 12,
+          "qualified_total": 12,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 321
+        },
+        "compound_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 5,
+          "displayed_profile_count": 12,
+          "qualified_kept": 12,
+          "qualified_total": 12,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 281
+        },
+        "weighted_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 5,
+          "displayed_profile_count": 12,
+          "qualified_kept": 12,
+          "qualified_total": 12,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 5818
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 5,
+          "displayed_profile_count": 12,
+          "qualified_kept": 12,
+          "qualified_total": 12,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 262
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "source_time",
+            "tool": "catalog_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D6",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D5": {
+                  "n": 42,
+                  "pass": 9,
+                  "unknown": 0,
+                  "weight": 0.21428571428571427,
+                  "interval": [
+                    0.21428571428571427,
+                    0.21428571428571427
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_original",
+            "tool": "delivery_request",
+            "branch": "original_access",
+            "theory": [
+              "clock",
+              "native"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": null,
+              "weights": {}
+            },
+            "optional_methods": [
+              "exact_native_delivery"
+            ]
+          },
+          {
+            "action": "query_D1",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D5": {
+                  "n": 26,
+                  "pass": 14,
+                  "unknown": 0,
+                  "weight": 0.5384615384615384,
+                  "interval": [
+                    0.5384615384615384,
+                    0.5384615384615384
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D2",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D2",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D2",
+              "weights": {
+                "D5": {
+                  "n": 107,
+                  "pass": 20,
+                  "unknown": 0,
+                  "weight": 0.18691588785046728,
+                  "interval": [
+                    0.18691588785046728,
+                    0.18691588785046728
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D3",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "D3",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D3",
+              "weights": {
+                "D5": {
+                  "n": 26,
+                  "pass": 14,
+                  "unknown": 0,
+                  "weight": 0.5384615384615384,
+                  "interval": [
+                    0.5384615384615384,
+                    0.5384615384615384
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D4",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D4",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D4",
+              "weights": {
+                "D5": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D5",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D5",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D5",
+              "weights": {
+                "D5": {
+                  "n": 22,
+                  "pass": 22,
+                  "unknown": 0,
+                  "weight": 1.0,
+                  "interval": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D6",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D6",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D6",
+              "weights": {
+                "D5": {
+                  "n": 8,
+                  "pass": 2,
+                  "unknown": 0,
+                  "weight": 0.25,
+                  "interval": [
+                    0.25,
+                    0.25
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "evolution",
+            "tool": "evidence_routes",
+            "branch": "spatial_relation_evidence",
+            "theory": [
+              "clock",
+              "relation_path"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": null,
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {
+                "D5": {
+                  "n": 117,
+                  "pass": 22,
+                  "unknown": 0,
+                  "weight": 0.18803418803418803,
+                  "interval": [
+                    0.18803418803418803,
+                    0.18803418803418803
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "sparse_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock",
+              "sparse_context"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D5": {
+                  "n": 42,
+                  "pass": 9,
+                  "unknown": 0,
+                  "weight": 0.21428571428571427,
+                  "interval": [
+                    0.21428571428571427,
+                    0.21428571428571427
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "range_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D5": {
+                  "n": 26,
+                  "pass": 14,
+                  "unknown": 0,
+                  "weight": 0.5384615384615384,
+                  "interval": [
+                    0.5384615384615384,
+                    0.5384615384615384
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": true,
+      "branches_inspected": 2
+    },
+    {
+      "task": "exclude_sparse",
+      "questions": [
+        [
+          [
+            "D2"
+          ],
+          "any",
+          "yes"
+        ]
+      ],
+      "explicit_excludes": [
+        "sparse_context"
+      ],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "query_D2",
+        "native_reference",
+        "range_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 9,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 10,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 7,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 287
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "query_D2",
+            "native_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 3,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 175
+        },
+        "compound_form": {
+          "profiles": [
+            "query_D2",
+            "native_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 3,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 151
+        },
+        "weighted_form": {
+          "profiles": [
+            "query_D2",
+            "native_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 3,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 1650
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "query_D2",
+            "native_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 3,
+          "qualified_kept": 3,
+          "qualified_total": 3,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 132
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "query_D2",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D2",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D2",
+              "weights": {
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {
+                "D2": {
+                  "n": 8,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "range_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": true,
+      "branches_inspected": 2
+    },
+    {
+      "task": "irrelevant_gap",
+      "questions": [
+        [
+          [
+            "D3"
+          ],
+          "any",
+          "yes"
+        ],
+        [
+          [
+            "D5"
+          ],
+          "any",
+          "not_needed"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 1,
+      "qualified": [
+        "query_D3",
+        "native_reference",
+        "sparse_reference",
+        "range_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 8,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 10,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 6,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 287
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "query_D3",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 219
+        },
+        "compound_form": {
+          "profiles": [
+            "query_D3",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 182
+        },
+        "weighted_form": {
+          "profiles": [
+            "query_D3",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 2288
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "query_D3",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 163
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "query_D3",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "D3",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D3",
+              "weights": {
+                "D3": {
+                  "n": 54,
+                  "pass": 54,
+                  "unknown": 0,
+                  "weight": 1.0,
+                  "interval": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {
+                "D3": {
+                  "n": 66,
+                  "pass": 54,
+                  "unknown": 0,
+                  "weight": 0.8181818181818182,
+                  "interval": [
+                    0.8181818181818182,
+                    0.8181818181818182
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "sparse_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock",
+              "sparse_context"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D3": {
+                  "n": 45,
+                  "pass": 28,
+                  "unknown": 0,
+                  "weight": 0.6222222222222222,
+                  "interval": [
+                    0.6222222222222222,
+                    0.6222222222222222
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "range_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D3": {
+                  "n": 54,
+                  "pass": 54,
+                  "unknown": 0,
+                  "weight": 1.0,
+                  "interval": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": true,
+      "branches_inspected": 2
+    },
+    {
+      "task": "clock_and_no_relation_path",
+      "questions": [
+        [
+          [
+            "clock"
+          ],
+          "any",
+          "yes"
+        ],
+        [
+          [
+            "relation_path"
+          ],
+          "any",
+          "no"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "source_time",
+        "native_original",
+        "query_D1",
+        "query_D2",
+        "query_D3",
+        "query_D4",
+        "query_D5",
+        "query_D6",
+        "native_reference",
+        "sparse_reference",
+        "range_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 11,
+          "qualified_total": 11,
+          "unqualified": 1,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 5,
+          "displayed_profile_count": 12,
+          "qualified_kept": 11,
+          "qualified_total": 11,
+          "unqualified": 1,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 400
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 4,
+          "displayed_profile_count": 11,
+          "qualified_kept": 11,
+          "qualified_total": 11,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 345
+        },
+        "compound_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 4,
+          "displayed_profile_count": 11,
+          "qualified_kept": 11,
+          "qualified_total": 11,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 294
+        },
+        "weighted_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 4,
+          "displayed_profile_count": 11,
+          "qualified_kept": 11,
+          "qualified_total": 11,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 4460
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 4,
+          "displayed_profile_count": 11,
+          "qualified_kept": 11,
+          "qualified_total": 11,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 256
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "source_time",
+            "tool": "catalog_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D6",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_original",
+            "tool": "delivery_request",
+            "branch": "original_access",
+            "theory": [
+              "clock",
+              "native"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": null,
+              "weights": {}
+            },
+            "optional_methods": [
+              "exact_native_delivery"
+            ]
+          },
+          {
+            "action": "query_D1",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D2",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D2",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D2",
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D3",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "D3",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D3",
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D4",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D4",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D4",
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D5",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D5",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D5",
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D6",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D6",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D6",
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {}
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "sparse_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock",
+              "sparse_context"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {}
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "range_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "fce1ac0fd1af70e38e18be44a7c383ae28abf208f83f7a6efbf383c915664fb4",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {}
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": true,
+      "branches_inspected": 4
+    },
+    {
+      "task": "three_way",
+      "questions": [
+        [
+          [
+            "D1",
+            "D2",
+            "D4"
+          ],
+          "any",
+          "yes"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "query_D1",
+        "query_D2",
+        "query_D3",
+        "query_D4",
+        "native_reference",
+        "sparse_reference",
+        "range_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 5,
+          "fields": 0,
+          "basic_attributes": 3,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 10,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 3,
+          "fields": 0,
+          "basic_attributes": 3,
+          "bytes": 287
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 7,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 0,
+          "fields": 3,
+          "basic_attributes": 3,
+          "bytes": 257
+        },
+        "compound_form": {
+          "profiles": [
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 7,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 3,
+          "bytes": 207
+        },
+        "weighted_form": {
+          "profiles": [
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 7,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 3,
+          "bytes": 4371
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 7,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 3,
+          "bytes": 178
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "query_D1",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D4": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D2",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D2",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D2",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D4": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D3",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "D3",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D3",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D4": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D4",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D4",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D4",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D4": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {
+                "D1": {
+                  "n": 8,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "D2": {
+                  "n": 8,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "D4": {
+                  "n": 8,
+                  "pass": 0,
+                  "unknown": 1,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.125
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "sparse_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock",
+              "sparse_context"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D1": {
+                  "n": 45,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "D2": {
+                  "n": 45,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "D4": {
+                  "n": 45,
+                  "pass": 0,
+                  "unknown": 1,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.022222222222222223
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "range_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D1": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D2": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                },
+                "D4": {
+                  "n": 0,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": null,
+                  "interval": null
+                }
+              }
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": false,
+      "branches_inspected": 2
+    },
+    {
+      "task": "only_source",
+      "questions": [
+        [
+          [
+            "native"
+          ],
+          "any",
+          "yes"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "native_original"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 1,
+          "qualified_total": 1,
+          "unqualified": 11,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "native_original"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 1,
+          "qualified_kept": 1,
+          "qualified_total": 1,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 98
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "native_original"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 1,
+          "qualified_kept": 1,
+          "qualified_total": 1,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 1,
+          "bytes": 141
+        },
+        "compound_form": {
+          "profiles": [
+            "native_original"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 1,
+          "qualified_kept": 1,
+          "qualified_total": 1,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 1,
+          "bytes": 113
+        },
+        "weighted_form": {
+          "profiles": [
+            "native_original"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 1,
+          "qualified_kept": 1,
+          "qualified_total": 1,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 1,
+          "bytes": 602
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "native_original"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 1,
+          "qualified_kept": 1,
+          "qualified_total": 1,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 90
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "native_original",
+            "tool": "delivery_request",
+            "branch": "original_access",
+            "theory": [
+              "clock",
+              "native"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": null,
+              "weights": {}
+            },
+            "optional_methods": [
+              "exact_native_delivery"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": true,
+      "branches_inspected": 1
+    },
+    {
+      "task": "conflicting",
+      "questions": [
+        [
+          [
+            "native"
+          ],
+          "any",
+          "yes"
+        ],
+        [
+          [
+            "native"
+          ],
+          "any",
+          "no"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 0,
+          "qualified_total": 0,
+          "unqualified": 12,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "native_original"
+          ],
+          "displayed_tool_or_prototype_count": 1,
+          "displayed_profile_count": 1,
+          "qualified_kept": 0,
+          "qualified_total": 0,
+          "unqualified": 1,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 98
+        },
+        "single_attribute_form": {
+          "profiles": [],
+          "displayed_tool_or_prototype_count": 0,
+          "displayed_profile_count": 0,
+          "qualified_kept": 0,
+          "qualified_total": 0,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 1,
+          "bytes": 165
+        },
+        "compound_form": {
+          "profiles": [],
+          "displayed_tool_or_prototype_count": 0,
+          "displayed_profile_count": 0,
+          "qualified_kept": 0,
+          "qualified_total": 0,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 1,
+          "bytes": 120
+        },
+        "weighted_form": {
+          "profiles": [],
+          "displayed_tool_or_prototype_count": 0,
+          "displayed_profile_count": 0,
+          "qualified_kept": 0,
+          "qualified_total": 0,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 1,
+          "bytes": 267
+        },
+        "direct_attribute_filter": {
+          "profiles": [],
+          "displayed_tool_or_prototype_count": 0,
+          "displayed_profile_count": 0,
+          "qualified_kept": 0,
+          "qualified_total": 0,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 1,
+          "bytes": 97
+        }
+      },
+      "weighted_example": {
+        "options": [],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": true,
+      "branches_inspected": 1
+    },
+    {
+      "task": "range_or_path",
+      "questions": [
+        [
+          [
+            "can_resample",
+            "relation_path"
+          ],
+          "any",
+          "yes"
+        ]
+      ],
+      "explicit_excludes": [],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "evolution",
+        "native_reference",
+        "sparse_reference",
+        "range_reference"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 8,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 202
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 2,
+          "bytes": 265
+        },
+        "compound_form": {
+          "profiles": [
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 207
+        },
+        "weighted_form": {
+          "profiles": [
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 2,
+          "bytes": 1954
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 2,
+          "displayed_profile_count": 4,
+          "qualified_kept": 4,
+          "qualified_total": 4,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 2,
+          "bytes": 162
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "evolution",
+            "tool": "evidence_routes",
+            "branch": "spatial_relation_evidence",
+            "theory": [
+              "clock",
+              "relation_path"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": null,
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "union",
+              "weights": {}
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "sparse_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "can_resample",
+              "clock",
+              "sparse_context"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {}
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          },
+          {
+            "action": "range_reference",
+            "tool": "cr06:reference.py",
+            "branch": "research_remeasurement",
+            "theory": [
+              "D1",
+              "D2",
+              "D3",
+              "can_resample",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "4f5f94acfc9be1c5e80f41ec4f60f9a6584b630d55c81d4479f990a20af4622c",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {}
+            },
+            "optional_methods": [
+              "A_nominations",
+              "B_native",
+              "C_sparse",
+              "D_ranges"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": false,
+      "branches_inspected": 2
+    },
+    {
+      "task": "avoid_view_change",
+      "questions": [
+        [
+          [
+            "D4",
+            "D2"
+          ],
+          "any",
+          "no"
+        ]
+      ],
+      "explicit_excludes": [
+        "sparse_context"
+      ],
+      "unknown_count": 0,
+      "not_needed_count": 0,
+      "qualified": [
+        "source_time",
+        "native_original",
+        "query_D1",
+        "query_D3",
+        "query_D5",
+        "query_D6",
+        "evolution"
+      ],
+      "results": {
+        "full_directory": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "evolution",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 39,
+          "displayed_profile_count": 12,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 5,
+          "fields": 0,
+          "basic_attributes": 3,
+          "bytes": 39137
+        },
+        "capability_tree": {
+          "profiles": [
+            "source_time",
+            "query_D1",
+            "query_D2",
+            "query_D3",
+            "query_D4",
+            "query_D5",
+            "query_D6",
+            "native_reference",
+            "sparse_reference",
+            "range_reference"
+          ],
+          "displayed_tool_or_prototype_count": 3,
+          "displayed_profile_count": 10,
+          "qualified_kept": 5,
+          "qualified_total": 7,
+          "unqualified": 5,
+          "fields": 0,
+          "basic_attributes": 3,
+          "bytes": 287
+        },
+        "single_attribute_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D3",
+            "query_D5",
+            "query_D6",
+            "evolution"
+          ],
+          "displayed_tool_or_prototype_count": 4,
+          "displayed_profile_count": 7,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 0,
+          "fields": 2,
+          "basic_attributes": 3,
+          "bytes": 237
+        },
+        "compound_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D3",
+            "query_D5",
+            "query_D6",
+            "evolution"
+          ],
+          "displayed_tool_or_prototype_count": 4,
+          "displayed_profile_count": 7,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 3,
+          "bytes": 200
+        },
+        "weighted_form": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D3",
+            "query_D5",
+            "query_D6",
+            "evolution"
+          ],
+          "displayed_tool_or_prototype_count": 4,
+          "displayed_profile_count": 7,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 0,
+          "fields": 1,
+          "basic_attributes": 3,
+          "bytes": 3754
+        },
+        "direct_attribute_filter": {
+          "profiles": [
+            "source_time",
+            "native_original",
+            "query_D1",
+            "query_D3",
+            "query_D5",
+            "query_D6",
+            "evolution"
+          ],
+          "displayed_tool_or_prototype_count": 4,
+          "displayed_profile_count": 7,
+          "qualified_kept": 7,
+          "qualified_total": 7,
+          "unqualified": 0,
+          "fields": 0,
+          "basic_attributes": 3,
+          "bytes": 176
+        }
+      },
+      "weighted_example": {
+        "options": [
+          {
+            "action": "source_time",
+            "tool": "catalog_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D6",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "T",
+              "weights": {
+                "D4": {
+                  "n": 45,
+                  "pass": 3,
+                  "unknown": 1,
+                  "weight": 0.06666666666666667,
+                  "interval": [
+                    0.06666666666666667,
+                    0.08888888888888889
+                  ]
+                },
+                "D2": {
+                  "n": 45,
+                  "pass": 27,
+                  "unknown": 0,
+                  "weight": 0.6,
+                  "interval": [
+                    0.6,
+                    0.6
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "native_original",
+            "tool": "delivery_request",
+            "branch": "original_access",
+            "theory": [
+              "clock",
+              "native"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": null,
+              "weights": {}
+            },
+            "optional_methods": [
+              "exact_native_delivery"
+            ]
+          },
+          {
+            "action": "query_D1",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D1",
+              "weights": {
+                "D4": {
+                  "n": 54,
+                  "pass": 4,
+                  "unknown": 0,
+                  "weight": 0.07407407407407407,
+                  "interval": [
+                    0.07407407407407407,
+                    0.07407407407407407
+                  ]
+                },
+                "D2": {
+                  "n": 54,
+                  "pass": 48,
+                  "unknown": 0,
+                  "weight": 0.8888888888888888,
+                  "interval": [
+                    0.8888888888888888,
+                    0.8888888888888888
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D3",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D1",
+              "D3",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D3",
+              "weights": {
+                "D4": {
+                  "n": 54,
+                  "pass": 4,
+                  "unknown": 0,
+                  "weight": 0.07407407407407407,
+                  "interval": [
+                    0.07407407407407407,
+                    0.07407407407407407
+                  ]
+                },
+                "D2": {
+                  "n": 54,
+                  "pass": 48,
+                  "unknown": 0,
+                  "weight": 0.8888888888888888,
+                  "interval": [
+                    0.8888888888888888,
+                    0.8888888888888888
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D5",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D5",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D5",
+              "weights": {
+                "D4": {
+                  "n": 9,
+                  "pass": 0,
+                  "unknown": 0,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "D2": {
+                  "n": 9,
+                  "pass": 6,
+                  "unknown": 0,
+                  "weight": 0.6666666666666666,
+                  "interval": [
+                    0.6666666666666666,
+                    0.6666666666666666
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "query_D6",
+            "tool": "evidence_search",
+            "branch": "multidimensional_evidence",
+            "theory": [
+              "D6",
+              "clock"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": "D6",
+              "weights": {
+                "D4": {
+                  "n": 8,
+                  "pass": 0,
+                  "unknown": 1,
+                  "weight": 0.0,
+                  "interval": [
+                    0.0,
+                    0.125
+                  ]
+                },
+                "D2": {
+                  "n": 8,
+                  "pass": 4,
+                  "unknown": 0,
+                  "weight": 0.5,
+                  "interval": [
+                    0.5,
+                    0.5
+                  ]
+                }
+              }
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          },
+          {
+            "action": "evolution",
+            "tool": "evidence_routes",
+            "branch": "spatial_relation_evidence",
+            "theory": [
+              "clock",
+              "relation_path"
+            ],
+            "current_scope": {
+              "source_sha256": "6357b92c90b9793ea34a978d678127dd9bdbbd93e6f1b02ebdf90fc264d3f05d",
+              "time_base": "1/1000",
+              "scope": "full native windows",
+              "measurement_ref": null,
+              "weights": {}
+            },
+            "optional_methods": [
+              "call_the_documented_surface"
+            ]
+          }
+        ],
+        "priority_annotations": {},
+        "limits": "Theoretical support and current measured content are separate. Unknown retains candidate access."
+      },
+      "pl02_direct_tested": false,
+      "branches_inspected": 2
+    }
+  ],
+  "models_run": 0
+}
