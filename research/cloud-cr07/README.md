@@ -24,3 +24,5 @@ CR07_PYTHON=/tmp/cr07-venv/bin/python research/cloud-cr07/reproduce.sh /tmp/cr07
 ```
 
 阶段内仅提交许可清楚的合成见证与精简台账。缓存中的完整视频及未处理工具日志留在云端工作目录。
+
+从空 scratch 复跑后核对了 64 个产物。结果保持相同的选图、预测、评分、真实端点、范围和原图签名。12 个 AMR 计算中有 11 个结果引用受轻微浮点差异影响而变化，核对时保留各运行的原始引用，并比对实际计算输入和底层数值。[复现与回归记录](results/regression.json)

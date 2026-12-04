@@ -13,3 +13,5 @@ CR‑06 全部 41 段登记为已曝光。本轮用其中 11 段诊断素材，�
 single-transfer 和 staggered-transfer 的实际首尾解码像素逐字节相同，原生时钟一致，中段像素不同。直接 D2 在 staggered-transfer 保留了分离角色，参照策略没有读到它。masked-return 中，时间采样读到缺少可见支持状态，参照策略读到实际后段，二者提供不同核验入口。[分离阶段原图](results/witnesses/cr07-h-staggered-transfer/3514.png) · [无可见支持原图](results/witnesses/cr07-h-masked-return/4007.png)
 
 全片五个有序组合在真实源中均可得。权重互斥只作用于校准样本，未从主评分裁掉测试时段。两组曝光与留出逐片均保留判据通过、确定失败、未知以及源 SHA。结果属于这一小规模合成研究，现实数据和真实 Agent 效果尚待检验。冻结 CR‑04、CR‑05、CR‑06 的发布结果均重新通过自动核验。正式 B0 固定组的 17 段私有源及标注未在云端取得，未执行该私有回归。[独立评分角色与有序组](results/rubrics)
+
+空目录首次复跑发现 DACF 依赖历史 A/D 扫描。复现脚本补齐三个诊断片的真实扫描后，从新生成的同一组检查点继续并完成。策略、留出规则和评分冻结保持有效。[复现与回归记录](results/regression.json)

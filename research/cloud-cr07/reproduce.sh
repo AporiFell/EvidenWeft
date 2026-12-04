@@ -41,6 +41,8 @@ for name in runtime history plugin; do
 done
 "$python" -B "$repo/research/cloud-cr01/run.py" "$base" --suite development --modes C --jobs "$jobs" --select \
   cr04-d-micro cr04-d-flash cr04-d-boundary cr04-d-repeated cr04-d-parallax cr04-d-screen
+"$python" -B "$repo/research/cloud-cr01/run.py" "$base" --suite development --modes A D --jobs "$jobs" --select \
+  cr04-d-micro cr04-d-flash cr04-d-boundary
 "$python" -B "$cr04/pipeline.py" "$work/new" holdout dense --jobs "$jobs"
 "$python" -B "$research/prepare.py" "$scratch" "$work" --jobs "$jobs"
 "$python" -B "$research/prepare.py" "$scratch" "$work" --bundles
