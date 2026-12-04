@@ -149,8 +149,16 @@ class UnifiedRuntimeTests(unittest.TestCase):
         catalog_doc = json.loads((out_dir / "catalog.json").read_text(encoding="utf-8"))
         views = build_evidence_views(catalog_doc, manifest, routes, view="all")
         self.assertEqual(views["image_cost"], 0)
+        self.assertEqual(views["strategy"], "default")
         for key in ("time", "dimension", "temporal_ranges", "spatial", "common_root", "endpoints", "combined"):
             self.assertIn(key, views["views"])
+
+        cr05_views = build_evidence_views(catalog_doc, manifest, routes, view="all", strategy="cr05")
+        self.assertEqual(cr05_views["strategy"], "cr05")
+        for key in ("time", "dimension", "temporal_ranges", "spatial", "common_root", "endpoints", "combined"):
+            self.assertIn(key, cr05_views["cr05_orders"])
+        cr05_ep = build_evidence_views(catalog_doc, manifest, routes, view="endpoints", strategy="cr05_temporal_domain")
+        self.assertEqual(cr05_ep["ordered_pts"], cr05_views["cr05_orders"]["temporal_ranges"])
 
         # DACF advisory plan & AMR scope refinement (zero automatic attachments)
         stream, clock = probe_source(self.video)
