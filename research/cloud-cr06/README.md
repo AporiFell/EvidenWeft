@@ -13,6 +13,8 @@ CR06_PYTHON=/tmp/cr06-venv/bin/python research/cloud-cr06/reproduce.sh /tmp/cr06
 
 CR06_JOBS 默认 3。每个视频可从 scratch 下已签名的视觉检查点续跑。曝光素材首先生成，然后验证发布时间点和原有提名。候选算法读取源时钟与原始视觉记录，独立评分才加载合成角色标注。记录中的原始裁决为确定性观测量而非 Agent 判断。
 
+云端从空 scratch 重新生成素材与检查点，完成全部 41 段复现。两次运行的 154 份实验产物通过一致性核验。宿主收据比较实际工具序列、原图地址和交付签名，运行耗时及路径绑定签名单独保存在各自运行收据中。[复现与回归记录](results/regression.json)
+
 使用生成后的 PrediLoom 和 VisuReach 导出目录，可独立运行可填写的需求 JSON。
 
 ```bash

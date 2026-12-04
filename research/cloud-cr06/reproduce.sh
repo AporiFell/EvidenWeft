@@ -51,10 +51,13 @@ for subdir in runtime history; do
   if [[ ! -e "$older/$subdir" ]]; then ln -s "$base/$subdir" "$older/$subdir"; fi
 done
 "$python" -B "$cr04/pipeline.py" "$older" holdout dense --jobs "$jobs"
-PYTHONPATH="$cr04" "$python" -B - "$base" <<'PY'
+"$python" -B - "$base" "$cr04" <<'PY'
 import sys
 from pathlib import Path
+
+sys.path.insert(0, sys.argv[2])
 from pipeline import bundle
+
 for name in ('cr04-d-micro','cr04-d-parallax'):
     bundle(Path(sys.argv[1]),name)
 PY
