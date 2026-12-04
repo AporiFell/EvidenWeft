@@ -1,0 +1,28 @@
+{
+  "pins": {
+    "cr06": "234b4a41b5d0e747ccb75aad2208a19b52e47cc0",
+    "cr05": "abe60e28c4d61f5ee0e96a8d2e8883c98cbb673c",
+    "cr04": "a7b9790665da960c95ed8b9db00febd9364137d5",
+    "prediloom": "09860d6ee29a8f5f6dc4f756525ac0362fdf1829",
+    "capabilities": "4b600cc0aa31244098024da4d2c570424f2acfec"
+  },
+  "sha256": {
+    "study.json": "42510573f9f6804bca99678a5b3de2efee38c40df8e81fa6a832e5c4a72911b9",
+    "common.py": "3a868f5f18b07d5149a921d7e81f80d9cbb29583ade5a05758d685c6773b6e23",
+    "policy.py": "fc5d1466c16c539aabf39788e9b54969a77ca3caf8faa067d27f1bbab7b78b45",
+    "prepare.py": "ec36594e425cdd34d1fd0d8593787b38ae63a1a65b8265edbc2e522d6cccc327",
+    "fixtures.py": "ba02421257a61448c4960ac89e64e3e6a60598073da08572a8f166e1e3d28924",
+    "navigation.mjs": "28462f996de6c2627d48240acd44344d9b37dc5082d3866f0c5939b669a95cd3",
+    "orders.py": "75f889f032c6b4a8e9449c7fa2b02150d13dc8f398b64cce896eb9b9b4b85d4e",
+    "evaluate.py": "f3779e8b0a95fb0c05be67becc792a24a60139914ca735b1f57dec898d64947f",
+    "test_protocol.py": "d6ab629e0735b821e3871655cab37bb7c9fc473167fa15ed10f003b89c2c1107",
+    "lock.py": "b00638ffe3e57725c307218857ea60ecb4ab247502cfec9f4ccb321154bfa721"
+  },
+  "holdout": [
+    "cr07-h-single-transfer",
+    "cr07-h-staggered-transfer",
+    "cr07-h-double-settle",
+    "cr07-h-masked-return",
+    "cr07-h-tiny-reversal"
+  ]
+}
