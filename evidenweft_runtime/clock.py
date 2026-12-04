@@ -5,6 +5,7 @@ from hashlib import file_digest
 import json
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -82,10 +83,15 @@ def probe_source(video_path: str | Path) -> tuple[dict, list[dict]]:
     return stream_info, clock
 
 
-def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count: int, *, pix_fmt: str = "bgr24"):
+def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count: int, *, pix_fmt: str = "bgr24", ordinals: list[int] | None = None):
     """Yield exact passthrough decoded frames matching the probed source clock count."""
     width, height = size
     length = width * height * 3
+    filters = f"scale={width}:{height},format={pix_fmt}"
+    if ordinals is not None:
+        if len(ordinals) != expected_count or ordinals != sorted(set(ordinals)) or not ordinals or ordinals[0] < 0:
+            raise ValueError("Invalid selection of source raster ordinals")
+        filters = "select=" + "+".join(f"eq(n\\,{i})" for i in ordinals) + "," + filters
     cmd = [
         "ffmpeg",
         "-v",
@@ -101,13 +107,26 @@ def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count:
         "-map",
         "0:v:0",
         "-vf",
-        f"scale={width}:{height},format={pix_fmt}",
+        filters,
         "-fps_mode",
         "passthrough",
+        *(["-frames:v", str(expected_count)] if ordinals is not None else []),
         "-f",
         "rawvideo",
         "-",
     ]
+    if ordinals is None:
+        yield from _read_rasters(cmd, expected_count, width, height, length)
+    else:
+        with TemporaryDirectory() as folder:
+            graph = Path(folder) / "select.txt"
+            graph.write_text(filters, encoding="ascii")
+            start = cmd.index("-vf")
+            cmd[start:start + 2] = ["-filter_script:v", str(graph)]
+            yield from _read_rasters(cmd, expected_count, width, height, length)
+
+
+def _read_rasters(cmd, expected_count, width, height, length):
     with subprocess.Popen(cmd, stdout=subprocess.PIPE) as reader:
         try:
             for i in range(expected_count):

@@ -1,7 +1,6 @@
 """Read-only multi-view projections over catalog, manifest, and relation routes (zero image decoding)."""
 
 from collections import defaultdict
-from typing import Iterable
 
 
 def _catalog_entries(catalog_doc: dict | list) -> list[dict]:
@@ -85,6 +84,7 @@ def build_evidence_views(
             temporal_ranges.append({"bounds_pts": [a, b], "endpoints_in_catalog": [a, b]})
 
     endpoints_view = []
+    seen_routes = set()
     for pts_str, rlist in sorted(per_pts.items(), key=lambda kv: int(kv[0])):
         p = int(pts_str)
         if not in_range(p):
@@ -92,6 +92,11 @@ def build_evidence_views(
         for r in rlist:
             if root is not None and r.get("root") != root:
                 continue
+            ident = r.get("id")
+            if ident is not None:
+                if ident in seen_routes:
+                    continue
+                seen_routes.add(ident)
             endpoints_view.append(
                 {
                     "pts": r.get("pts", [p]),
@@ -111,7 +116,7 @@ def build_evidence_views(
         "time": {"sampled_pts": time_pts, "catalog_pts": [int(e["pts"]) for e in filtered_entries]},
         "dimension": dict(sorted(by_dim.items())),
         "temporal_ranges": temporal_ranges,
-        "spatial": {"nomination_regions": spatial_hits, "domains_by_pts": domains_by_pts},
+        "spatial": {"nomination_regions": spatial_hits, "domains_by_pts": {p: rows for p, rows in domains_by_pts.items() if in_range(int(p))}},
         "common_root": dict(sorted(by_root.items())),
         "endpoints": endpoints_view,
         "evolution_orders": [
@@ -124,7 +129,8 @@ def build_evidence_views(
                 "shared_point_counts": ev.get("shared_point_counts"),
             }
             for ev in evolution
-            if not start_pts or any(in_range(int(p)) for p in ev.get("pts", ()))
+            if (start_pts is None and end_pts is None or any(in_range(int(p)) for p in ev.get("pts", ()))
+            and (root is None or root in ev.get("roots", ())))
         ],
     }
     views["combined"] = {

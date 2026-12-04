@@ -155,31 +155,19 @@ class UnifiedRuntimeTests(unittest.TestCase):
         self.assertEqual(amr_scope["automatic_attachments"], 0)
         self.assertGreaterEqual(len(amr_scope["candidate_pts"]), 2)
 
-        # 1) Sparse sequence resampling on explicit context_pts preserving A and fallback
-        prev_snap = {"stage": "A", "pts": [r["pts"] for r in manifest["pool"][:4]]}
+        # Compare explicit modes and continue an actual measured carrier.
+        all_pts = [r["pts"] for r in manifest["pool"]]
+        res_native = resample_with_context(self.video, target_dimension="D2", mode="B")
         res_sparse = resample_with_context(
-            self.video,
-            context_pts=[r["pts"] for r in manifest["pool"][::2]],
-            target_dimension="D2",
-            max_gap_s=0.15,
-            previous_result=prev_snap,
-        )
-        self.assertTrue(res_sparse["fallback_available"])
-        self.assertEqual(res_sparse["previous_result_preserved"], prev_snap)
+            self.video, context_pts=all_pts[::2], target_dimension="D2", max_gap_s=0.15, mode="C")
+        self.assertEqual(res_sparse["selected_pts"], all_pts[::2])
+        self.assertFalse(res_sparse["fallback_available"])
         self.assertGreater(len(res_sparse["points"]), 0)
-
-        # 2) Cross-dimension resampling D2 -> D3 (computes full-clock snapshot of A first, then resamples B)
         res_b = resample_with_context(
-            self.video,
-            source_dimension="D2",
-            target_dimension="D3",
-            max_gap_s=0.15,
-            previous_result=res_sparse,
-        )
+            self.video, target_dimension="D3", previous_result=res_native, mode="B")
         self.assertTrue(res_b["fallback_available"])
-        self.assertEqual(res_b["previous_result_preserved"], res_sparse)
-        self.assertIsNotNone(res_b["prior_full_clock_snapshot"])
-        self.assertGreater(len(res_b["prior_full_clock_snapshot"]), 0)
+        self.assertEqual(res_b["carrier_pts"], res_native["positive_pts"])
+        self.assertNotIn("previous_result_preserved", res_b)
 
         # Dynamic attribute weight invariants (n=0 -> None; Strong Kleene; separated reference sampling)
         empty_w = compute_attribute_weight([], {})
@@ -188,8 +176,8 @@ class UnifiedRuntimeTests(unittest.TestCase):
         self.assertIs(compose_three_valued(False, None, "and"), False)
         self.assertIs(compose_three_valued(True, None, "or"), True)
 
-        if res_b["prior_full_clock_snapshot"]:
-            native_rows = {int(k): v for k, v in res_b["prior_full_clock_snapshot"].items()}
+        if res_native["points"]:
+            native_rows = {int(k): v for k, v in res_native["points"].items()}
             pools = {"T": [r["pts"] for r in manifest["pool"][::2]], "D6": [r["pts"] for r in manifest["pool"] if r["in_catalog"]]}
             ref_mix = sample_references(native_rows, pools, dimension="D2")
             self.assertIn("references", ref_mix)

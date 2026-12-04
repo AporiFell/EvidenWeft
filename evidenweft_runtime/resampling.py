@@ -3,27 +3,24 @@
 from collections import defaultdict
 from hashlib import sha256
 import json
-from math import hypot
+from itertools import groupby
+from math import hypot, isfinite
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+import gzip
 from unittest.mock import patch
 
 import cv2
 import numpy as np
 
 from p1.core import Parameters, pair_metrics, quality
-from .clock import probe_source, raster_stream
+from .clock import digest, probe_source, raster_stream
 from .indexing import ALL_DIMENSIONS, _attach_runtime_paths, resolve_visureach_runtime
+from .weights import compose_three_valued, compute_attribute_weight
 
 
 def _pt(frame_id: str) -> int:
     return int(frame_id.split(":")[2])
-
-
-def _by_window(frames: list[dict], window_seconds: int = 30) -> dict[int, list[dict]]:
-    groups: dict[int, list[dict]] = defaultdict(list)
-    for row in frames:
-        groups[int(row["t"] // window_seconds)].append(row)
-    return dict(groups)
 
 
 def perform_exact_clock(
@@ -171,106 +168,256 @@ def perform_exact_clock(
     return pts_rows, standard, {"scope": scope, "operations": dict(attempts)}
 
 
-def resample_with_context(
-    video_path: str | Path,
-    *,
-    runtime_root: str | Path | None = None,
-    context_pts: list[int] | tuple[int, ...] | None = None,
-    bounds_pts: tuple[int, int] | None = None,
-    source_dimension: str | None = None,
-    target_dimension: str = "D3",
-    max_gap_s: float | None = None,
-    previous_result: dict | None = None,
-) -> dict:
-    """Re-measure or cross-dimension resample B on the result/scope of A, keeping originals and fallback."""
-    if target_dimension not in ALL_DIMENSIONS:
-        raise ValueError(f"Unknown target_dimension {target_dimension!r}")
-    if source_dimension is not None and source_dimension not in ALL_DIMENSIONS:
-        raise ValueError(f"Unknown source_dimension {source_dimension!r}")
+def _engine(runtime_root):
+    runtime = resolve_visureach_runtime(runtime_root)
+    _attach_runtime_paths(runtime)
+    from if16_research import nominate
+    cv2.setNumThreads(1)
+    return nominate
 
-    rt = resolve_visureach_runtime(runtime_root)
-    _attach_runtime_paths(rt)
-    from if16_research import nominate as engine
 
-    params = Parameters()
-    gap_limit = params.max_gap_s if max_gap_s is None else float(max_gap_s)
-    video = Path(video_path).resolve()
-    stream, clock = probe_source(video)
+def _measure(video, stream, rows, engine, maximum_gap, disabled, *, sparse=False):
     size = (320, max(8, round(320 * stream["height"] / stream["width"])))
-    rasters = list(raster_stream(video, size, len(clock)))
-    frames = []
-    for row, bgr in zip(clock, rasters, strict=True):
-        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-        frames.append(
-            {
-                "sample": row["frame"],
-                "source_frame": row["frame"],
-                "pts": row["pts"],
-                "t": row["seconds"],
-                "time_base": stream["time_base"],
-                "rgb": bgr,
-                "gray": gray,
-            }
-            | quality(gray)
-        )
-    source_meta = {"sha256": stream["sha256"], "time_base": stream["time_base"], "path": str(video)}
+    ordinals = [r["frame"] for r in rows] if sparse else None
+    decoded = raster_stream(video, size, len(rows), ordinals=ordinals) if rows else ()
+    source = {"sha256": stream["sha256"], "time_base": stream["time_base"], "path": str(video)}
+    points, nominations, schedules = {}, defaultdict(set), []
+    for _, window in groupby(zip(rows, decoded, strict=True), lambda pair: int(pair[0]["seconds"] // 30)):
+        frames = []
+        for row, bgr in window:
+            gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+            frames.append({
+                "sample": row["frame"], "source_frame": row["frame"], "pts": row["pts"],
+                "t": row["seconds"], "time_base": stream["time_base"], "gray": gray, "rgb": bgr,
+            } | quality(gray))
+        snapshot, standard, schedule = perform_exact_clock(
+            engine, source, frames, maximum_gap, disabled_dimensions=disabled)
+        points.update(snapshot)
+        for d, proposals in standard.items():
+            nominations[d].update(_pt(row["frame_id"]) for row in proposals)
+        schedules.append(schedule)
+    return points, {d: sorted(nominations[d]) for d in ALL_DIMENSIONS}, schedules
 
-    selected_frames = list(frames)
-    if bounds_pts is not None:
-        lo, hi = int(bounds_pts[0]), int(bounds_pts[1])
-        selected_frames = [f for f in selected_frames if lo <= f["pts"] <= hi]
-    if context_pts is not None:
-        keep_set = {int(p) for p in context_pts}
-        selected_frames = [f for f in selected_frames if f["pts"] in keep_set]
 
-    if not selected_frames:
-        return {
-            "source_sha256": stream["sha256"],
-            "time_base": stream["time_base"],
-            "source_dimension": source_dimension,
-            "target_dimension": target_dimension,
-            "selected_pts": [],
-            "points": {},
-            "schedules": [],
-            "positive_pts": [],
-            "unknown_pts": [],
-            "fallback_available": previous_result is not None,
-            "previous_result_preserved": previous_result,
-        }
+def native_inventory(video_path, *, runtime_root=None, disabled_dimensions=(), cache_dir=None, version="",
+                     expected_sha=None):
+    """Measure the CR-06 B predicate, optionally persisting source/version-bound results."""
+    disabled = tuple(sorted(set(disabled_dimensions)))
+    if set(disabled) - set(ALL_DIMENSIONS):
+        raise ValueError("Invalid disabled dimension")
+    video = Path(video_path).resolve()
+    # A host-verified index signature avoids a repeated frame probe on cache hits.
+    source_sha = expected_sha or digest(video)
+    cache = None
+    if cache_dir is not None and version:
+        binding = sha256(json.dumps([source_sha, version, disabled]).encode()).hexdigest()
+        cache = Path(cache_dir) / f"ic01-native-{binding}.json.gz"
+        if cache.is_file():
+            with gzip.open(cache, "rt", encoding="utf-8") as handle:
+                result = json.load(handle)
+            if result["stream"]["sha256"] != source_sha or result["version"] != version:
+                raise ValueError("Native measurement cache binding mismatch")
+            result["points"] = {int(p): v for p, v in result["points"].items()}
+            return result, True
 
-    # First evaluate source_dimension on full clock if cross-dimension conditioning requested without explicit context_pts.
-    full_native = None
-    if source_dimension is not None and context_pts is None:
-        full_native = {}
-        for rows in _by_window(selected_frames).values():
-            snap, _, _ = perform_exact_clock(engine, source_meta, rows, float("inf"))
-            full_native.update(snap)
-        conditioned_pts = [
-            f["pts"] for f in selected_frames if full_native[f["pts"]]["properties"][source_dimension]["value"] is True
-        ]
-        selected_frames = [f for f in selected_frames if f["pts"] in set(conditioned_pts)]
+    stream, clock = probe_source(video)
+    if stream["sha256"] != source_sha:
+        raise ValueError("Source changed during native measurement")
+    points, nominations, schedules = _measure(video, stream, clock, _engine(runtime_root), float("inf"), disabled)
+    result = {"stream": stream, "clock": clock, "points": points, "nominations": nominations,
+              "schedules": schedules, "version": version, "disabled_dimensions": disabled}
+    if cache is not None:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(dir=cache.parent, delete=False) as handle:
+            pending = Path(handle.name)
+        try:
+            with gzip.open(pending, "wt", encoding="utf-8") as handle:
+                json.dump(result, handle, separators=(",", ":"))
+            pending.replace(cache)
+        finally:
+            pending.unlink(missing_ok=True)
+    return result, False
 
-    points: dict[int, dict] = {}
-    schedules: list[dict] = []
-    for rows in _by_window(selected_frames).values():
-        snap, _, detail = perform_exact_clock(engine, source_meta, rows, gap_limit)
-        points.update(snap)
-        schedules.append(detail)
 
-    positive_pts = sorted(p for p, row in points.items() if row["properties"][target_dimension]["value"] is True)
-    unknown_pts = sorted(p for p, row in points.items() if row["properties"][target_dimension]["value"] is None)
+def attribute_cells(inventory, carriers, attributes, *, bounds_pts=None, roi=None, include_evidence=False):
+    """Use actual carriers and strong Kleene predicates with original temporal context."""
+    points = inventory["points"]
+    bounds = _bounds(bounds_pts, points)
+    analysis_roi = _analysis_roi(inventory["stream"], roi)
     return {
-        "source_sha256": stream["sha256"],
-        "time_base": stream["time_base"],
-        "source_dimension": source_dimension,
-        "target_dimension": target_dimension,
-        "maximum_gap_seconds": gap_limit if np.isfinite(gap_limit) else None,
-        "selected_pts": [int(f["pts"]) for f in selected_frames],
-        "points": points,
-        "schedules": schedules,
-        "positive_pts": positive_pts,
-        "unknown_pts": unknown_pts,
-        "fallback_available": previous_result is not None,
-        "previous_result_preserved": previous_result,
-        "prior_full_clock_snapshot": full_native,
+        carrier: {attr: _attribute_cell(inventory, [p for p in sorted(set(ids)) if bounds[0] <= p <= bounds[1]],
+                                       attr, bounds, roi, analysis_roi, include_evidence)
+                  for attr in attributes}
+        for carrier, ids in carriers.items()
     }
+
+
+def _attribute_cell(inventory, pts, attribute, bounds, roi, analysis_roi, include_evidence):
+    points = inventory["points"]
+    pieces = attribute.split("_")
+    if len(pieces) == 1 and attribute in ALL_DIMENSIONS:
+        terms, op = (attribute,), None
+    elif len(pieces) == 3 and pieces[0] in ALL_DIMENSIONS and pieces[2] in ALL_DIMENSIONS and pieces[1] in ("AND", "OR"):
+        terms, op = (pieces[0], pieces[2]), pieces[1].lower()
+    else:
+        raise ValueError(f"Unknown native attribute predicate {attribute!r}")
+    def values_at(p):
+        return [points[p]["properties"][t] for t in terms]
+
+    def state(term, cell):
+        if analysis_roi is None:
+            return cell["value"]
+        return _regional_state(cell, analysis_roi) if term != "D6" else None
+
+    values = {}
+    for p in pts:
+        observations = [state(term, cell) for term, cell in zip(terms, values_at(p), strict=True)]
+        values[p] = observations[0] if op is None else compose_three_valued(*observations, op)
+    stream = inventory["stream"]
+    scope = {"source_sha256": stream["sha256"], "time_base": stream["time_base"],
+             "pts_bounds": list(bounds), "native_xywh": roi,
+             "coordinate_space": "320-wide analysis raster", "original_context_ids": sorted({points[p]["scope"] for p in pts})}
+    weight = compute_attribute_weight(pts, values, scope=scope, source="original_context_predicate")
+    detail = {}
+    if include_evidence:
+        detail = {**weight, "predicate": attribute, "unit": "unique_source_pts",
+                  "passed_pts": [p for p,v in values.items() if v is True],
+                  "failed_pts": [p for p,v in values.items() if v is False],
+                  "unknown_pts": [p for p,v in values.items() if v is None],
+                  "calculation_roots": sorted({root for p in pts for cell in values_at(p) for root in cell["roots"]}),
+                  "support_by_pts": {p: [{"compare_pts": cell["compare_pts"], "boxes": cell["boxes"],
+                                         "roots": cell["roots"]} for cell in values_at(p)] for p in pts}}
+    return weight, detail
+
+
+def _bounds(bounds, points):
+    if bounds is None:
+        return min(points), max(points)
+    if len(bounds) != 2 or any(type(p) is not int or p not in points for p in bounds) or bounds[0] > bounds[1]:
+        raise ValueError("Use ordered, actual source PTS as interval bounds")
+    return tuple(bounds)
+
+
+def _analysis_roi(stream, roi):
+    if roi is None:
+        return None
+    if len(roi) != 4 or any(type(v) is not int for v in roi):
+        raise ValueError("ROI must be four integer source pixels")
+    x, y, w, h = roi
+    width, height = stream["width"], stream["height"]
+    if min(x,y) < 0 or min(w,h) <= 0 or x+w > width or y+h > height:
+        raise ValueError("ROI falls outside source pixels")
+    scale = 320 / width, max(8, round(320 * height / width)) / height
+    return [v * scale[i%2] for i,v in enumerate(roi)]
+
+
+def _regional_state(cell, roi):
+    if cell["value"] is not True:
+        return cell["value"]
+    if not cell["boxes"]:
+        return None
+    x, y, w, h = roi
+    return any(x < a+c and a < x+w and y < b+d and b < y+h for a,b,c,d in cell["boxes"])
+
+
+def resample_with_context(
+    video_path: str | Path, *, runtime_root=None, context_pts=None, bounds_pts=None,
+    source_dimension=None, target_dimension="D3", max_gap_s=None, previous_result=None,
+    mode="C", roi=None, inventory=None, nominations=None, disabled_dimensions=(),
+) -> dict:
+    """A intersects emitted nominations, B keeps native context, C rebuilds sparse context, D searches the native range."""
+    if target_dimension not in ALL_DIMENSIONS or source_dimension not in (*ALL_DIMENSIONS, None):
+        raise ValueError("Unknown source or target dimension")
+    if mode not in "ABCD" or len(mode) != 1:
+        raise ValueError("Select exactly one resampling mode A, B, C, or D")
+    if max_gap_s is not None and (mode != "C" or not isfinite(max_gap_s) or max_gap_s <= 0):
+        raise ValueError("Only sparse mode C takes a positive finite max_gap_s")
+    if roi is not None and mode != "D":
+        raise ValueError("Only range mode D takes a spatial ROI")
+    video = Path(video_path).resolve()
+    if inventory is None:
+        inventory, _ = native_inventory(video, runtime_root=runtime_root, disabled_dimensions=disabled_dimensions)
+    points = inventory["points"]
+    stream = inventory["stream"]
+    published = inventory["nominations"] if nominations is None else nominations
+    input_bounds = _bounds(bounds_pts, points)
+    if previous_result is not None:
+        if previous_result.get("source_sha256") != stream["sha256"] or previous_result.get("time_base") != stream["time_base"]:
+            raise ValueError("Previous result belongs to another source or source clock")
+        prev_lo, prev_hi = _bounds(previous_result["bounds_pts"], points)
+        if bounds_pts is None:
+            input_bounds = (prev_lo, prev_hi)
+        elif input_bounds[0] < prev_lo or input_bounds[1] > prev_hi:
+            raise ValueError("New bounds exceed the previous result scope")
+        parent_pts = set(previous_result["positive_pts"])
+    else:
+        parent_pts = set(points)
+
+    if context_pts is not None:
+        if any(type(p) is not int or p not in points for p in context_pts):
+            raise ValueError("context_pts must be actual source PTS")
+        if previous_result is not None and not set(context_pts) <= parent_pts:
+            raise ValueError("Explicit context must be within the previous qualifying set")
+        parent_pts &= set(context_pts)
+    source = set(published[source_dimension]) if source_dimension else set(points)
+    lo, hi = input_bounds
+    carrier = sorted(p for p in source & parent_pts if lo <= p <= hi)
+    selected = carrier
+    scope_roi = previous_result.get("roi") if previous_result is not None else None
+    schedules = []
+    gap = None
+    if mode == "C":
+        gap = Parameters().max_gap_s if max_gap_s is None else max_gap_s
+        retained = set(carrier)
+        clock = [row for row in inventory["clock"] if row["pts"] in retained]
+        measured, _, schedules = _measure(video, stream, clock, _engine(runtime_root), gap,
+                                          disabled_dimensions, sparse=True)
+    else:
+        if mode == "D":
+            if bounds_pts is None and previous_result is None:
+                raise ValueError("Range mode D needs explicit time bounds or a previous scope")
+            if roi is None and previous_result is not None:
+                roi = previous_result.get("roi")
+            if previous_result is not None and (parent_roi := previous_result.get("roi")):
+                if not roi or len(roi) != 4:
+                    raise ValueError("Use an ROI within the previous result")
+                x, y, w, h = roi
+                a, b, c, d = parent_roi
+                if x < a or y < b or x+w > a+c or y+h > b+d:
+                    raise ValueError("New ROI exceeds the previous result scope")
+            selected = [p for p in points if lo <= p <= hi]
+            scope_roi = roi
+        measured = {p: points[p] for p in selected}
+        if mode == "A":
+            measured = {p: {} for p in selected}
+        else:
+            scope_ids = {row["scope"] for row in measured.values()}
+            schedules = [detail["scope"] for detail in inventory["schedules"]
+                         if detail["scope"]["context_id"] in scope_ids]
+
+    nominations_for_target = set(published[target_dimension])
+    disabled = target_dimension in disabled_dimensions
+    analysis_roi = _analysis_roi(stream, roi)
+    values = {}
+    for p,row in measured.items():
+        if mode == "A":
+            value = None if disabled else p in nominations_for_target
+        elif analysis_roi is not None:
+            value = _regional_state(row["properties"][target_dimension], analysis_roi) if target_dimension != "D6" else None
+        else:
+            value = row["properties"][target_dimension]["value"]
+        values[p] = value
+
+    positive = [p for p,v in values.items() if v is True]
+    unknown = [p for p,v in values.items() if v is None]
+    failed = [p for p,v in values.items() if v is False]
+    carrier_set = set(carrier)
+    return {"source_sha256": stream["sha256"], "time_base": stream["time_base"], "mode": mode,
+            "source_dimension": source_dimension, "target_dimension": target_dimension,
+            "maximum_gap_seconds": gap, "bounds_pts": list(input_bounds), "roi": scope_roi,
+            "carrier_pts": carrier, "selected_pts": selected, "points": measured, "schedules": schedules,
+            "positive_pts": sorted(positive), "unknown_pts": sorted(unknown), "failed_pts": sorted(failed),
+            "retained_pts": sorted(carrier_set.intersection(positive)), "new_pts": sorted(set(positive)-carrier_set),
+            "carrier_weight": compute_attribute_weight(carrier, {p: values[p] for p in carrier}),
+            "new_measurements": mode == "C" and bool(carrier),
+            "fallback_available": previous_result is not None}
