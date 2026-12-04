@@ -105,7 +105,7 @@ def run(prediloom,plugin,work,out):
     import prediloom as pl
     from pl02.domain import filter_capabilities
     binary={k:set(row[2].split()) for k,row in PROFILES.items()}
-    matrix=pl.Matrix(NAMES,[[int(d in row) for d in NAMES] for row in binary],ids=tuple(binary))
+    matrix=pl.Matrix(NAMES,[[int(d in row) for d in NAMES] for row in binary.values()],ids=tuple(binary))
     register=read(plugin/'video_observer_offline060/capability_catalog.json')
     actual_tools=register['tools']
     assert all(tool in actual_tools or tool=='cr06:reference.py' for tool,_,_,_ in PROFILES.values())
