@@ -4,72 +4,88 @@
 [![Stage 8](https://img.shields.io/badge/research-stage%208-5865F2)](https://github.com/AporiFell/EvidenWeft/releases/tag/modules-stage8)
 [![Archive](https://img.shields.io/badge/data-EvidenWeft%20Archive-2b7a4b)](https://github.com/AporiFell/EvidenWeft-Archive)
 
-EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/dsh-visureach)，实验数据和失败记录见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
+[English](README_en.md) · [开发规则](AGENTS.md) · [工作流程](WORKFLOW.md) · [B0 基准配置](benchmark/B0.json) · [测试](tests/test_algorithm_surface.py)
+
+EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/dsh-visureach)，实验数据、协议锁与历史研究快照见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
+
+---
 
 ## 核心能力
 
-- **D1–D6 独立提名。** 每个维度分别保存提名理由和比较根，同一个源帧可有多个独立理由。
-- **证据组织。** 图 1／图 2、局部测量和离散波形支持检索和比较。原图引用关联源哈希、时基和整数 PTS。
-- **DACF／AMR 研究。** 在首次提名之后提出过渡待查区间，记录前后锚点、适用性、未知间隙和局部细化层级。
-- **阶段八对照。** 单独检验 M4 参照邻域、局部原型和 R2 调查依赖，阶段七 P 仍是过渡包络开发候选。
+- **D1–D6 独立提名**：每个维度分别保存提名理由和比较根，同一个源帧可保留多个彼此独立的提名依据。
+- **证据组织与图导航**：图 1／图 2 局部测量与离散波形支持目录检索、关系邻接与局部比较，原图引用关联源 SHA-256、时基与整数 PTS。
+- **DACF／AMR 研究**：在首次提名后提出过渡待查区间，记录前后锚点、适用边界、未知间隙与局部细化层级。
+- **阶段八对照与公共表面**：保留核心可复用提名、建库、关系提取、原型对比与 B0 基准验证入口，并将独立实验源码与历史数据迁往 Archive。
 
 ## 快速开始
 
-使用 Python 3.12、NumPy、OpenCV 和 Pillow。处理源视频的实验另需 FFmpeg 和 FFprobe。可选 CLIP 路线另需 ONNX Runtime 和本地模型资产。
+建议使用 Python 3.12+、NumPy、OpenCV 和 Pillow（完整依赖见 [requirements.txt](requirements.txt)）。处理源视频的实验另需 FFmpeg 与 FFprobe；可选 CLIP 语义路线另需 ONNX Runtime 及本地模型资产。
 
-~~~powershell
+```powershell
 git clone https://github.com/AporiFell/EvidenWeft.git
 cd EvidenWeft
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m unittest discover -s tests -v
 .venv\Scripts\python.exe -m p224_research.mcp_server --help
-~~~
+```
 
-在 Bash 中可用 `.venv/bin/python` 运行同样的 Python 命令。轻量 MCP 服务从已准备的证据包读取候选、特征及导航信息，在仓库根目录启动。
+在 Bash / macOS / Linux 下可用 `.venv/bin/python` 运行相同命令（Windows 若 `python` 指向应用商店存根，可使用 `py -3`）。
 
-~~~sh
+轻量 MCP 服务可读取已准备的证据包（`prepared.json`），在仓库根目录启动：
+
+```sh
 python -m p224_research.mcp_server --packet prepared.json --log calls.jsonl --wave
-~~~
+```
 
-客户端可发送以下单行 JSON-RPC，请求该证据包在前五秒内的候选元数据。需要原图时，用返回的帧 ID 或整数 PTS 调用 `delivery_request`。从本地视频开始的完整流程见 [VisuReach 快速开始](https://github.com/AporiFell/dsh-visureach#快速开始)。
+客户端可发送以下单行 JSON-RPC 请求前 5 秒内的候选元数据；需要查看原生帧时，再用返回的帧 ID 或整数 PTS 调用 `delivery_request`。从任意本地视频开始的完整插件流程见 [VisuReach 快速开始](https://github.com/AporiFell/dsh-visureach#快速开始)。
 
-~~~json
+```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"catalog_search","arguments":{"start":0,"end":5,"page_size":6}}}
-~~~
+```
 
 ## 架构与设计
 
-~~~mermaid
+```mermaid
 flowchart LR
-    V["源帧、SHA、PTS"] --> N["D1–D6 独立提名"]
-    V --> M["局部比较与差异"]
-    N --> I["证据目录和导航"]
+    V["源帧 · SHA · 真实 PTS"] --> N["D1–D6 独立提名"]
+    V --> M["局部比较与差异测量"]
+    N --> I["证据目录与图导航"]
     M --> I
     I --> D["DACF 待查区间"]
-    D -. 按需 .-> A["AMR 局部细化"]
-    V --> E["原图证据"]
+    D -. "按需细化" .-> A["AMR 局部范围细化"]
+    V --> E["原生原图证据"]
     A --> E
-~~~
+```
 
-提名表达一条可检查的观察理由，几何和残余有各自的测量范围。波形与过渡括号用于导航，计算停止后仍可独立回源。共同局部结构、场景区分和物理身份各自需要证据。
+提名表达可核查的观察理由，几何拟合与局部残差各自保留测量域和边界。波形与过渡括号用于导航，计算停止后仍可独立回溯源帧。共同局部结构、场景区分与物理对象身份分别需要独立证据，未知部分显式保留为未知。
 
-## 目录
+## 仓库目录
 
 | 路径 | 内容 |
 |---|---|
-| [p1/](p1/) · [vendor/](vendor/) | 源帧读取、基础比较与运行工具 |
-| [p224_research/](p224_research/) | 轻量 MCP、选择和它所需的运行配置 |
-| [if16_research/](if16_research/) · [if17_research/](if17_research/) | 六维提名、候选合并与证据目录 |
-| [p223_research/](p223_research/) · [video_observer_offline060/](video_observer_offline060/) | 时序和空间证据、局部比较函数。完整安装包由 VisuReach 发布 |
-| [dacf_research/](dacf_research/) · [dacf_round2/](dacf_round2/) · [dacf_round3/](dacf_round3/) | 双锚点测量、调查区间和精确源帧读取 |
-| [benchmark/](benchmark/) | 通用 B0 验证、固定配置和素材清单工具 |
-| [历史研究源码](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) | 阶段专项运行器、完整 AMR 研究实验和历史快照 |
-| [RESEARCH_SOURCE_MANIFEST.json](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) | 本快照导入源码的 SHA-256 |
+| [p1/](p1/) · [vendor/](vendor/) | 源帧读取、光流/配准/光度测量与经典基线选择器（`select_v.py`） |
+| [p224_research/](p224_research/) | 轻量 stdio MCP 服务、帧选择策略与运行配置 |
+| [if09_research/](if09_research/) · [if16_research/](if16_research/) · [if17_research/](if17_research/) | D1–D6 独立提名、候选合并、证据目录建库与早期多视图协议 |
+| [p14_scene_prototypes/](p14_scene_prototypes/) · [p223_research/](p223_research/) | 场景原型特征比对、Figure 2 时序/空间关系特征与交付契约 |
+| [dacf_research/](dacf_research/) · [dacf_round2/](dacf_round2/) · [dacf_round3/](dacf_round3/) | 双锚点字段度量、待查区间与精确源帧直读 |
+| [identity_first/](identity_first/) · [identity_feature_decomposition/](identity_feature_decomposition/) · [identity_catalog_matching/](identity_catalog_matching/) | 对象局部特征分解与目录匹配公用基线/边界辅助 |
+| [v05/](v05/) · [v08/](v08/) · [validation_p13_20261116/](validation_p13_20261116/) | 早期离散边界划分、三边闭环协议及历史局部校验对照 |
+| [video_observer_offline060/](video_observer_offline060/) | 离线插件运行时锚点与 Vendored `P2_24` 对照；完整插件包由 VisuReach 维护 |
+| [benchmark/](benchmark/) · [tests/](tests/) | 通用 B0 验证器（[B0.json](benchmark/B0.json)）、素材清单脚本与公共算法接口单测 |
+| [AGENTS.md](AGENTS.md) · [WORKFLOW.md](WORKFLOW.md) · [requirements.txt](requirements.txt) | 仓库开发规范、离线评测与归档流程、Python 依赖锁定 |
+
+## 分支与归档关系
+
+- **`main`（当前默认分支）**：经阶段八归档清理后保留的可复用公共算法面与 B0 通用评测入口。
+- **`research/*` 分支**：Stage 9–23、BWI-01 与 CR-01..CR-07 等各阶段冻结研究提交。
+- **`integration/visureach-ic01`**：与 [VisuReach](https://github.com/AporiFell/dsh-visureach) / [PrediLoom](https://github.com/AporiFell/PrediLoom) 联调的 `evidenweft_runtime` 统一运行时集成候选分支（独立评审中，尚未合入 `main`）。
+- **历史实验源码与脱敏产物**：完整阶段快照、实验报告、来源 SHA-256（`RESEARCH_SOURCE_MANIFEST.json`）及回归数据均归档于 [EvidenWeft-Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
 
 ## 测试、引用与参考
 
-运行 `python -m unittest discover -s tests` 验证提名、建库和相关算法模块。原视频回归命令见 [WORKFLOW.md](WORKFLOW.md)。阶段专项复跑需要解压 Archive 的对应源码快照。引用时注明所用的[源码 tag](https://github.com/AporiFell/EvidenWeft/releases)及对应实验报告。源码采用 [Apache 2.0](LICENSE)。
+- **算法公共面测试**：在仓库根目录运行 `python -m unittest discover -s tests -v`（覆盖 D1–D6 提名、建库、图 2 特征与 DACF 过渡接口）。
+- **原视频回归**：按 [WORKFLOW.md](WORKFLOW.md) 使用本地固定选择文件运行 `benchmark/verify.py` / `benchmark/run.py`（私有实拍样本不随仓库分发）。
+- **引用与许可**：引用时请注明所使用的 [源码 Release / Tag](https://github.com/AporiFell/EvidenWeft/releases) 及对应 [Archive 实验记录](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)。本仓库代码采用 [Apache 2.0](LICENSE) 许可证开源。
 
-[阶段八架构与依赖](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [阶段八实测报告](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [归档引用](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)
-
-实验数据、来源签名、评测和研究报告可从 [EvidenWeft Archive 分类发布](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) 下载。
+[历史研究源码快照 (`research-source-2026-12-01`)](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) · [实验记录与清单 (`records-2026-11-30`)](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [Archive 总索引](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)
