@@ -33,19 +33,19 @@ B0 的实际执行为原片 → 发布包 Python 索引及随包算法 → 六�
 
 合成研究使用独立 Linux 复现链重跑冻结发布提名。源采样、底层测量、提名资格、可见原图、研究选图和观察交付逐层记录。M4/D2 的局部掩膜与 D3 的投影共同边缘可作为独立查询证据。M5 的局部点组距离候选在独立留出没有通过关系特异性条件，保留为负面研究。M7 的等图量选择保持实验对照。节点计算、作用域和原图访问的 AMR 工程检查已完成，M9 真实 Agent 理解未评价。
 
-[阶段 15 报告](research/cloud-cr01/STAGE15_REPORT.md) · [复现](research/cloud-cr01/README.md)
+[阶段 15 报告](https://github.com/AporiFell/EvidenWeft/blob/fb94fb0047e40420102c82f4ed447027de5c3df6/research/cloud-cr01/STAGE15_REPORT.md) · [EWA 归档工具与汇总](https://github.com/AporiFell/EvidenWeft-Archive/tree/integration/visureach-ic01/research/cloud-cr01)
 
 ## Stage 16 / CR-02
 
 M1/M3 新研究把短时图像对应、点组和验证后的局部或共同参照传给 M5。中心坐标与原图坐标的运动关系等价。位移一致性分组在独立合成留出减少错配，共同几何参照显著改善具体旋转和缩放域，但开放有用关系未能进一步增加。严格身份升级和 R5 暂无依据。研究 D3 和 M7 验证了同根去重、原图端点及基线理由保存。M8 复用图 1/2 与实际 AMR 的父子范围和原图查询，M9 理解收益未评价。
 
-[阶段 16 报告](research/cloud-cr02/STAGE16_REPORT.md) · [证据查询契约](research/cloud-cr02/QUERY_CONTRACT.md)
+[阶段 16 报告](https://github.com/AporiFell/EvidenWeft/blob/b041c76c49bf9dfe3843d4d4313446313c270641/research/cloud-cr02/STAGE16_REPORT.md) · [EWA 归档工具与汇总](https://github.com/AporiFell/EvidenWeft-Archive/tree/integration/visureach-ic01/research/cloud-cr02)
 
 ## Stage 17 / CR-03
 
 M5 研究链可在公共真实 PTS 衔接两个或三个已有比较根，验证实际中间解码帧的点支持并保存未知范围。多跨度能为不同中间过程增加原图证据。R0 单点、R3 网格分组和 R4 已核实参照各有独立查询价值。空间替代域未达到采用条件。研究 D3 承接解释路线，M7/M8 复用实际查询、图 1/2、AMR 和独立回源；M9 理解收益未评价。
 
-[阶段十七报告](research/cloud-cr03/STAGE17_REPORT.md) · [逐对结果](research/cloud-cr03/results/README.md)
+[阶段十七报告](https://github.com/AporiFell/EvidenWeft/blob/679ed3eca910bb4d6278c6f260b3ef841b842dd9/research/cloud-cr03/STAGE17_REPORT.md) · [EWA 归档工具与汇总](https://github.com/AporiFell/EvidenWeft-Archive/tree/integration/visureach-ic01/research/cloud-cr03)
 
 ## 阶段十八统一离线候选
 
@@ -55,28 +55,32 @@ M5 研究链可在公共真实 PTS 衔接两个或三个已有比较根，验证
 
 正式 B0 与基础能力保持独立。可选研究入口绑定 VisuReach b049a43312c9ee799ba8263cfb1cd8ba1767e9db。同一目录可运行四种导航配置。局部证据引用、图1/2 附层、时空 AMR 和原片逐项通过已执行的宿主验收。付费观察仍暂停。
 
-[阶段十八运行与依赖](research/stage18/README.md) · [宿主版本绑定](https://github.com/AporiFell/dsh-visureach/blob/b049a43312c9ee799ba8263cfb1cd8ba1767e9db/docs/ALGORITHM_BINDING.md)
+[阶段十八研究原址 (`6966b19`)](https://github.com/AporiFell/EvidenWeft/tree/6966b1980f04a566a1e9aa407c7de8a61a8b273a/research/stage18) · [EWA 归档工具](https://github.com/AporiFell/EvidenWeft-Archive/tree/integration/visureach-ic01/research/stage18) · [宿主版本绑定](https://github.com/AporiFell/dsh-visureach/blob/b049a43312c9ee799ba8263cfb1cd8ba1767e9db/docs/ALGORITHM_BINDING.md)
 
 ## Stage 20 / CR-04
 
 在同一全帧源与签名目录上比较独立提名、关系端点库存和实际查询。条件化提名解释观察到的检索收益高于本轮固定查找中新增的关系路线，后者仍可提供可回源端点及独立测量依据。AMR 保留节点、作用域、计算引用和独立原图访问。能力发现的真实宿主回归已经执行。所有阶段二十结论来自合成对照及工程验收。
 
-[阶段 20 报告](research/cloud-cr04/STAGE20_REPORT.md) · [能力与消费审计](research/cloud-cr04/CAPABILITY_EVIDENCE_AUDIT.md)
+[阶段 20 报告](https://github.com/AporiFell/EvidenWeft/blob/a7b9790665da960c95ed8b9db00febd9364137d5/research/cloud-cr04/STAGE20_REPORT.md) · [EWA 归档工具与汇总](https://github.com/AporiFell/EvidenWeft-Archive/tree/integration/visureach-ic01/research/cloud-cr04)
 
 ## Stage 21 / CR-05
 
 现有能力目录继续说明工具和限制。只读研究视图从签名原图目录、实际比较根、图 1/2 及关系索引组织可回源候选。可选择时间、维度、实测作用域、共享根及端点顺序。等图量与等元数据查询的工具实测将检索覆盖与严格关系支持独立评价。仍可从任意合法源 PTS 回源，所有结果来自冻结算法的合成素材试验。
 
-[阶段 21 报告](research/cloud-cr05/STAGE21_REPORT.md) · [等成本导航](research/cloud-cr05/MATCHED_IMAGE_NAVIGATION_REPORT.md)
+[阶段 21 报告](https://github.com/AporiFell/EvidenWeft/blob/abe60e28c4d61f5ee0e96a8d2e8883c98cbb673c/research/cloud-cr05/STAGE21_REPORT.md) · [EWA 归档工具与汇总](https://github.com/AporiFell/EvidenWeft-Archive/tree/integration/visureach-ic01/research/cloud-cr05)
 
 ## Stage 22 / CR-06
 
 独立研究原型在原生邻域、稀疏序列及原范围中重新评估既有候选，保留源时钟、空间支持、计算根和未知状态。隔离时间块的 D2 含量预测在六段合成留出上受益于当前视频权重。等图量对照中，直接目标判据取得同样的 D2 浓度和更多观察角色。PrediLoom 的二元需求表适配器独立展示实测权重、适用范围及原始测量引用。
 
-[阶段 22 报告](research/cloud-cr06/STAGE22_REPORT.md) · [复现与数据](research/cloud-cr06/README.md)
+[阶段 22 报告](https://github.com/AporiFell/EvidenWeft/blob/234b4a41b5d0e747ccb75aad2208a19b52e47cc0/research/cloud-cr06/STAGE22_REPORT.md) · [EWA 归档工具与汇总](https://github.com/AporiFell/EvidenWeft-Archive/tree/integration/visureach-ic01/research/cloud-cr06)
 
 ## Stage 23 / CR-07
 
 独立研究在完整源时域从同一已有地址出发，比较同图联合、实际根的端点及变化与前后参照分开取样。留出中分开取样提高有序组合覆盖，独立权重预测保留确认、失败和未知。PrediLoom 的渐进投影保留所有兼容能力，并按真实源地址和计算根提供可选审计。
 
-[阶段 23 报告](research/cloud-cr07/STAGE23_REPORT.md) · [复现与数据](research/cloud-cr07/README.md)
+[阶段 23 报告](https://github.com/AporiFell/EvidenWeft/blob/c92da96facd76a4f8a5f84da3b3780960e2957f2/research/cloud-cr07/STAGE23_REPORT.md) · [EWA 归档工具与回归](https://github.com/AporiFell/EvidenWeft-Archive/tree/integration/visureach-ic01/research/cloud-cr07)
+
+## IC-01 统一正式运行时（`evidenweft_runtime`）
+
+在保留历史提交与研究分支完整可追溯的前提下，已将 CR-01–CR-07 与 Stage 18 历史测试工具/数据归档至 `EvidenWeft-Archive`，并将核验通过的能力整理为 `evidenweft_runtime/`（稳定能力与实验能力在 `evidenweft_runtime/capabilities.py` 显式分层注册），详细登记见 [RESEARCH_INVENTORY.md](RESEARCH_INVENTORY.md)。
