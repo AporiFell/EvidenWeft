@@ -125,17 +125,25 @@ class UnifiedRuntimeTests(unittest.TestCase):
     def test_relations_dacf_amr_resampling_weights_and_views(self):
         out_dir = self.tmp_path / "pipeline"
         manifest = index_full_source(self.video, out_dir, fps_mode="all_real_pts")
-        receipt = compute_relations(self.video, out_dir, enabled=("R0", "R3", "R4", "E"), scale="scale")
+        receipt = compute_relations(self.video, out_dir, scale="scale")
         self.assertGreater(receipt["unique_comparison_roots"], 0)
+        self.assertGreater(receipt["spatial_records"], 0)
         self.assertTrue((out_dir / "routes.json").is_file())
         routes = json.loads((out_dir / "routes.json").read_text(encoding="utf-8"))
         self.assertEqual(routes["source_sha256"], manifest["video_sha256"])
+        self.assertGreater(len(routes["domains_by_pts"]), 0)
+        sample_node = next(rows[0] for rows in routes["domains_by_pts"].values() if rows)
+        self.assertEqual(sample_node["evidence_family"], "stage12_independent_measurement")
+        self.assertIn("target_pts", sample_node["measurement"])
+        self.assertIn("native_scale_xy", sample_node["measurement"])
+        self.assertTrue(sample_node["evidence_root_ids"])
 
-        # Independent toggle: disable E and R4, keep R0/R3 only
+        # Independent toggle: disable E, R4, spatial and keep R3 only
         out_r3_only = self.tmp_path / "pipeline_r3"
         index_full_source(self.video, out_r3_only, fps_mode="all_real_pts")
         rec_r3 = compute_relations(self.video, out_r3_only, enabled=("R3",), scale="near")
         self.assertEqual(rec_r3["evolution_records"], 0)
+        self.assertEqual(rec_r3["spatial_records"], 0)
 
         # Multi-view read-only projections (zero image cost)
         catalog_doc = json.loads((out_dir / "catalog.json").read_text(encoding="utf-8"))

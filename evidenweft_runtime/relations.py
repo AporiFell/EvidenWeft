@@ -14,10 +14,11 @@ import numpy as np
 
 from p1.core import Parameters, pair_metrics
 from .clock import comparison_plan, digest, frame_id, probe_source, raster_stream
-from .indexing import resolve_visureach_runtime
+from .indexing import _attach_runtime_paths, resolve_visureach_runtime
+from .spatial import SpatialStudy, paired_endpoints
 
 COORDINATE_SCOPE = "unrotated 320-wide analysis pixels; native pixel center = (grid+.5)*native/grid-.5"
-RELATION_OPTIONS = ("R0", "R3", "R4", "E")
+RELATION_OPTIONS = ("R0", "R3", "R4", "E", "spatial")
 CHANGE_STATES = {"approaching", "separating", "direction_changed"}
 ARM_GROUP_MODE = {"R1": "spatial", "R3": "coherent", "R4": "coherent"}
 
@@ -605,10 +606,9 @@ def compute_relations(
         raise FileNotFoundError(f"manifest.json not found in {out}; run index_full_source first.")
 
     rt = resolve_visureach_runtime(runtime_root)
-    py_dir = str(rt / "python")
-    if py_dir not in sys.path:
-        sys.path.insert(0, py_dir)
+    _attach_runtime_paths(rt)
     from local_observation import correspond, fit
+    from p1.core import quality
 
     cv2.setNumThreads(1)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
@@ -687,6 +687,33 @@ def compute_relations(
         items.append(item)
 
     evol = {k: build_evolution(rows) for k, rows in e_rows.items()}
+    domains: list[dict] = []
+    if "spatial" in enabled_set:
+        windows: dict[int, list[dict]] = defaultdict(list)
+        for i, r in enumerate(clock):
+            windows[int(r["seconds"] // 30)].append(
+                {
+                    "pts": r["pts"],
+                    "source_frame": i,
+                    "t": r["seconds"],
+                    "time_base": stream["time_base"],
+                    "rgb": rasters[i],
+                    "gray": grays[i],
+                    "frame_id": points[i],
+                    "native_size": [stream["width"], stream["height"]],
+                }
+                | quality(grays[i])
+            )
+        for fs in windows.values():
+            study = SpatialStudy(fs)
+            _, trace = paired_endpoints(fs, {"sha256": source_hash}, measure=study)
+            domains.extend(study.arms["C"])
+            reads.update(study.operations)
+            reads["spatial_comparison_pairs"] += len({tuple(row["pts"]) for row in trace})
+    domains_by_pts: dict[str, list[dict]] = defaultdict(list)
+    for node in domains:
+        domains_by_pts[str(node["measurement"]["target_pts"])].append(node)
+
     proposal_rows: dict[str, list[dict]] = defaultdict(list)
     for item in items:
         for pane, rows in item["arms"].items():
@@ -734,7 +761,7 @@ def compute_relations(
         "native_size": [stream["width"], stream["height"]],
         "enabled": sorted(enabled_set),
         "per_pts": dict(proposal_rows),
-        "domains_by_pts": {},
+        "domains_by_pts": dict(domains_by_pts),
         "evolution": evolution_rows,
     }
     _dump_json(out / "routes.json", routes_doc)
@@ -750,6 +777,7 @@ def compute_relations(
             Counter(k for z in items for k, v in z["arms"].items() for _ in v)
             + Counter({"R0": sum(len(z.get("R0", {}).get("measurements", ())) for z in items)})
         ),
+        "spatial_records": len(domains),
         "evolution_records": len(evolution_rows),
     }
     _dump_json(out / "relations-receipt.json", receipt)

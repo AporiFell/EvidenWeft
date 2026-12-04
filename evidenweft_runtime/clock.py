@@ -88,42 +88,64 @@ def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count:
     width, height = size
     length = width * height * 3
     filters = f"scale={width}:{height},format={pix_fmt}"
-    if ordinals is not None:
-        if len(ordinals) != expected_count or ordinals != sorted(set(ordinals)) or not ordinals or ordinals[0] < 0:
-            raise ValueError("Invalid selection of source raster ordinals")
-        filters = "select=" + "+".join(f"eq(n\\,{i})" for i in ordinals) + "," + filters
-    cmd = [
-        "ffmpeg",
-        "-v",
-        "error",
-        "-xerror",
-        "-threads",
-        "1",
-        "-filter_threads",
-        "1",
-        "-noautorotate",
-        "-i",
-        str(video_path),
-        "-map",
-        "0:v:0",
-        "-vf",
-        filters,
-        "-fps_mode",
-        "passthrough",
-        *(["-frames:v", str(expected_count)] if ordinals is not None else []),
-        "-f",
-        "rawvideo",
-        "-",
-    ]
     if ordinals is None:
+        cmd = [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-xerror",
+            "-threads",
+            "1",
+            "-filter_threads",
+            "1",
+            "-noautorotate",
+            "-i",
+            str(video_path),
+            "-map",
+            "0:v:0",
+            "-vf",
+            filters,
+            "-fps_mode",
+            "passthrough",
+            "-f",
+            "rawvideo",
+            "-",
+        ]
         yield from _read_rasters(cmd, expected_count, width, height, length)
-    else:
-        with TemporaryDirectory() as folder:
-            graph = Path(folder) / "select.txt"
-            graph.write_text(filters, encoding="ascii")
-            start = cmd.index("-vf")
-            cmd[start:start + 2] = ["-filter_script:v", str(graph)]
-            yield from _read_rasters(cmd, expected_count, width, height, length)
+        return
+
+    if len(ordinals) != expected_count or ordinals != sorted(set(ordinals)) or not ordinals or ordinals[0] < 0:
+        raise ValueError("Invalid selection of source raster ordinals")
+    # Pass -vf directly in bounded ordinal chunks for cross-version FFmpeg compatibility (FFmpeg 8/9 removed -filter_script:v).
+    chunk_size = 200
+    for start in range(0, len(ordinals), chunk_size):
+        chunk = ordinals[start : start + chunk_size]
+        chunk_filters = "select=" + "+".join(f"eq(n\\,{i})" for i in chunk) + "," + filters
+        cmd = [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-xerror",
+            "-threads",
+            "1",
+            "-filter_threads",
+            "1",
+            "-noautorotate",
+            "-i",
+            str(video_path),
+            "-map",
+            "0:v:0",
+            "-vf",
+            chunk_filters,
+            "-fps_mode",
+            "passthrough",
+            "-frames:v",
+            str(len(chunk)),
+            "-f",
+            "rawvideo",
+            "-",
+        ]
+        yield from _read_rasters(cmd, len(chunk), width, height, length)
 
 
 def _read_rasters(cmd, expected_count, width, height, length):
