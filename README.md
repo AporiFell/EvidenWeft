@@ -89,3 +89,7 @@ flowchart LR
 - **引用与许可**：引用时请注明所使用的 [源码 Release / Tag](https://github.com/AporiFell/EvidenWeft/releases) 及对应 [Archive 实验记录](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)。本仓库代码采用 [Apache 2.0](LICENSE) 许可证开源。
 
 [历史研究源码快照 (`research-source-2026-12-01`)](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) · [实验记录与清单 (`records-2026-11-30`)](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [Archive 总索引](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)
+
+## IC-01 候选
+
+此合并准备分支包含 [IC-01 运行时](evidenweft_runtime/)；已冻结的实验包、依赖和已知限制见[功能对齐版本锁](https://github.com/AporiFell/dsh-visureach/blob/9c8c993c8db2baccca4398cac9fda3a248038136/docs/ic01-audit/RELEASE_CANDIDATE_LOCK.json)。此处不代表已发布正式版本。

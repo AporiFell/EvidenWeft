@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evidenweft-runtime"
+version = "0.7.0rc1"
+description = "Unified visual evidence runtime for VisuReach Integrated Candidate 01"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.2.6",
+  "opencv-python-headless>=4.11.0",
+  "pillow>=11.3.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["evidenweft_runtime*", "p1*", "p224_research*", "vendor*"]
