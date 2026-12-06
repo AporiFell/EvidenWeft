@@ -21,7 +21,7 @@ def write_json(path, value):
         opener = gzip.open if path.suffix == ".gz" else open
         with opener(pending, "wt", encoding="utf-8") as handle:
             json.dump(value, handle, separators=(",", ":"), allow_nan=False)
-        with pending.open("rb") as handle:
+        with pending.open("r+b") as handle:
             os.fsync(handle.fileno())
         pending.replace(path)
     finally:
