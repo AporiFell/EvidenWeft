@@ -14,6 +14,7 @@ import numpy as np
 
 from p1.core import Parameters, pair_metrics
 from .clock import comparison_plan, digest, frame_id, probe_source, raster_stream
+from .demand import coverage, read_rasters, select_bounds, support_windows, write_json
 from .indexing import _attach_runtime_paths, resolve_visureach_runtime
 from .spatial import SpatialStudy, paired_endpoints
 
@@ -592,10 +593,15 @@ def compute_relations(
     runtime_root: str | Path | None = None,
     enabled: tuple[str, ...] | list[str] = RELATION_OPTIONS,
     scale: str = "scale",
+    source_binding: tuple[dict, list[dict]] | None = None,
+    bounds_pts: list[int] | None = None,
+    root_cache: Path | None = None,
+    enabled_evolution_arms: tuple[str, ...] | None = None,
+    include_catalogue_addresses: bool = False,
 ) -> dict:
     """Compute R0/R3/R4 local measurements, E discrete evolution, and routes.json over manifest.json."""
     enabled_set = set(enabled)
-    invalid = enabled_set - set(RELATION_OPTIONS)
+    invalid = enabled_set - {*RELATION_OPTIONS, "R1"}
     if invalid:
         raise ValueError(f"Unsupported relation channels: {sorted(invalid)}")
 
@@ -612,22 +618,53 @@ def compute_relations(
 
     cv2.setNumThreads(1)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
-    stream, clock = probe_source(video)
-    source_hash = digest(video)
+    scoped = source_binding is not None
+    stream, clock = source_binding if scoped else probe_source(video)
+    source_hash = stream["sha256"] if scoped else digest(video)
     if source_hash != manifest["video_sha256"]:
         raise ValueError("Source video SHA-256 mismatch against manifest.json")
-    if [p["pts"] for p in clock] != [p["pts"] for p in manifest["pool"]]:
-        raise ValueError("Source clock PTS mismatch against manifest.json pool")
+    if stream["time_base"] != manifest["time_base"] or [p["pts"] for p in clock] != [p["pts"] for p in manifest["pool"]]:
+        raise ValueError("Source clock mismatch against manifest.json pool")
 
     size = (320, max(8, round(320 * stream["height"] / stream["width"])))
-    rasters = list(raster_stream(video, size, len(clock)))
-    grays = [cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) for bgr in rasters]
     points = [frame_id(source_hash, r["frame"], r["pts"], stream["time_base"]) for r in clock]
-    comparison = comparison_plan(clock, scale)
+    lo, hi = select_bounds(clock, bounds_pts)
+    windows = support_windows(clock, [lo, hi])
+    evolution_arms = set(enabled_evolution_arms or ()) if scoped else enabled_set & {"R3", "R4"}
+    comparison = comparison_plan(clock, scale) if not scoped or enabled_set - {"spatial"} else {}
     by_pair: dict[tuple[int, int], list[str]] = defaultdict(list)
     for name, pairs in comparison.items():
         for pair in pairs:
             by_pair[pair].append(name)
+    spatial_ordinals = {
+        i for i, row in enumerate(clock) if "spatial" in enabled_set and int(row["seconds"] // 30) in windows
+    }
+    evolution_windows = windows | {
+        int(clock[i]["seconds"] // 30)
+        for (i, j), modes in by_pair.items()
+        if {"near", "long"}.intersection(modes) and clock[i]["pts"] <= hi and clock[j]["pts"] >= lo
+    }
+    emit, evolution_pairs, ordinals = set(), set(), set(spatial_ordinals)
+    for (i, j), modes in by_pair.items():
+        p, q = clock[i]["pts"], clock[j]["pts"]
+        if p <= hi and q >= lo:
+            if enabled_set & {"R1", "R3", "R4"} or ("R0" in enabled_set and "near" in modes):
+                emit.add((i, j))
+                ordinals.update((i, j))
+        # First-success 3-span extension ordering depends on all near/long edges
+        # in the original clock window. Other windows cannot share a PTS.
+        if "E" in enabled_set and evolution_arms and {"near", "long"}.intersection(modes):
+            if int(clock[i]["seconds"] // 30) in evolution_windows:
+                evolution_pairs.add((i, j))
+                ordinals.update(range(i, j + 1))
+
+    requested = sorted(ordinals) if scoped else list(range(len(clock)))
+    if scoped:
+        rasters, decoded_count = read_rasters(video, size, requested, root_cache / "raster" if root_cache else None)
+    else:
+        rasters = dict(enumerate(raster_stream(video, size, len(clock))))
+        decoded_count = len(rasters)
+    grays = {i: cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) for i, bgr in rasters.items()}
 
     params = Parameters()
 
@@ -645,18 +682,68 @@ def compute_relations(
         p, q = clock[i]["pts"], clock[j]["pts"]
         roots = [points[i], points[j]]
         root = "|".join(roots) + ":cr02_correspondence"
-        a, b, error, methods, counts = source_tracks(grays, i, j, cache, correspond, dt)
+        if scoped and (i, j) not in emit and (i, j) not in evolution_pairs:
+            continue
+        outputs = enabled_set if not scoped or (i, j) in emit else set()
+        witness_arms = evolution_arms if (i, j) in evolution_pairs else set()
+        active_arms = outputs | witness_arms
+        need_tracks = not scoped or bool(active_arms & {"R1", "R3", "R4"})
+        a, b, error, methods = np.empty((0, 2)), np.empty((0, 2)), np.empty(0), np.empty(0, np.uint8)
+        counts = {}
+        if need_tracks:
+            track_file = root_cache / f"tracks-{i}-{j}.json.gz" if root_cache is not None else None
+            if track_file is not None and track_file.is_file():
+                with gzip.open(track_file, "rt", encoding="utf-8") as handle:
+                    saved, counts = json.load(handle)
+                a, b, error, methods = (
+                    np.asarray(value, dtype=dtype).reshape(shape)
+                    for (dtype, value), shape in zip(saved, ((-1, 2), (-1, 2), (-1,), (-1,)), strict=True)
+                )
+                reads["tracks_reused"] += 1
+            else:
+                a, b, error, methods, counts = source_tracks(grays, i, j, cache, correspond, dt)
+                if track_file is not None:
+                    arrays = [[str(v.dtype), v.tolist()] for v in (a, b, error, methods)]
+                    write_json(track_file, [arrays, counts])
+                reads["tracks_computed"] += 1
         move = np.linalg.norm(b - a, axis=1)
         active = len(move) > 0 and int(np.count_nonzero(move >= 1.65)) >= 3
-        plain = describe_groups(a, b, error, methods, "spatial")
-        coherent = describe_groups(a, b, error, methods, "coherent") if ({"R3", "R4"} & enabled_set) else []
-        arms = {"R1": relation_rows(plain, a, b, None, None, fit) if active else []}
+        plain = describe_groups(a, b, error, methods, "spatial") if not scoped or "R1" in active_arms else []
+        coherent = []
+        if {"R3", "R4"} & active_arms:
+            group_file = root_cache / f"groups-{i}-{j}.json.gz" if root_cache is not None else None
+            if group_file is not None and group_file.is_file():
+                with gzip.open(group_file, "rt", encoding="utf-8") as handle:
+                    coherent = json.load(handle)
+                reads["coherent_groups_reused"] += 1
+            else:
+                coherent = describe_groups(a, b, error, methods, "coherent")
+                if group_file is not None:
+                    write_json(group_file, coherent)
+                reads["coherent_groups_computed"] += 1
+        arms = {}
+        if not scoped or "R1" in active_arms:
+            arms["R1"] = relation_rows(plain, a, b, None, None, fit) if active else []
         ref = {}
-        if "R3" in enabled_set:
-            arms["R3"] = relation_rows(coherent, a, b, None, None, fit) if active else []
-        if "R4" in enabled_set:
-            ref, hulls = reference_model(a, b, grays[i].shape, grays[i], grays[j], phase_fn) if active else ({"status": "no_measured_motion"}, None)
-            arms["R4"] = relation_rows(coherent, a, b, ref, hulls, fit) if active else []
+        for arm in ("R3", "R4"):
+            if arm not in active_arms:
+                continue
+            arm_file = root_cache / f"{arm}-{i}-{j}.json.gz" if root_cache is not None else None
+            if arm_file is not None and arm_file.is_file():
+                with gzip.open(arm_file, "rt", encoding="utf-8") as handle:
+                    arms[arm], reference = json.load(handle)
+                reads[f"{arm}_reused"] += 1
+            else:
+                reference, hulls = ({}, None)
+                if arm == "R4":
+                    reference, hulls = (reference_model(a, b, grays[i].shape, grays[i], grays[j], phase_fn)
+                                        if active else ({"status": "no_measured_motion"}, None))
+                arms[arm] = relation_rows(coherent, a, b, reference if arm == "R4" else None, hulls, fit) if active else []
+                if arm_file is not None:
+                    write_json(arm_file, [arms[arm], reference])
+                reads[f"{arm}_computed"] += 1
+            if arm == "R4":
+                ref = reference
         relevant = {k for g in plain + coherent for k in g["points"]}
         item = {
             "pts": [p, q],
@@ -671,12 +758,12 @@ def compute_relations(
             "arms": arms,
             "reference": ref,
         }
-        if "R0" in enabled_set and "near" in modes:
+        if "R0" in outputs and "near" in modes:
             status, r0 = fit_point_support(grays[i], grays[j])
             item["R0"] = {"state": status, "measurements": r0, "root": "|".join(roots) + ":cr01_point_pair"}
             reads["R0_pair_attempts"] += 1
-        if "E" in enabled_set and ("near" in modes or "long" in modes):
-            observations = {k: list(item_observations(item, k)) for k in ("R3", "R4") if k in arms}
+        if witness_arms:
+            observations = {k: list(item_observations(item, k)) for k in ("R3", "R4") if k in witness_arms and k in arms}
             combined = [o for arm_obs in observations.values() for o in arm_obs]
             if combined:
                 witness_pair(item, grays, combined)
@@ -684,13 +771,18 @@ def compute_relations(
                 reads["E_intermediate_raster_reuses"] += max(0, j - i - 1)
                 for k, arm_obs in observations.items():
                     e_rows[k].extend(arm_obs)
-        items.append(item)
+        if scoped:
+            item["arms"] = {k: v for k, v in arms.items() if k in outputs}
+        if not scoped or (i, j) in emit:
+            items.append(item)
 
     evol = {k: build_evolution(rows) for k, rows in e_rows.items()}
     domains: list[dict] = []
     if "spatial" in enabled_set:
         windows: dict[int, list[dict]] = defaultdict(list)
         for i, r in enumerate(clock):
+            if scoped and i not in spatial_ordinals:
+                continue
             windows[int(r["seconds"] // 30)].append(
                 {
                     "pts": r["pts"],
@@ -707,7 +799,8 @@ def compute_relations(
         for fs in windows.values():
             study = SpatialStudy(fs)
             _, trace = paired_endpoints(fs, {"sha256": source_hash}, measure=study)
-            domains.extend(study.arms["C"])
+            domains.extend(node for node in study.arms["C"]
+                           if not scoped or lo <= node["measurement"]["target_pts"] <= hi)
             reads.update(study.operations)
             reads["spatial_comparison_pairs"] += len({tuple(row["pts"]) for row in trace})
     domains_by_pts: dict[str, list[dict]] = defaultdict(list)
@@ -733,6 +826,8 @@ def compute_relations(
     revisions = {p["pts"]: p for p in manifest["pool"]}
     for pane, result in evol.items():
         for row in result["chains"] + result["extended"]:
+            if scoped and (row["pts"][0] > hi or row["pts"][-1] < lo):
+                continue
             key = (pane, tuple(row["pts"]), tuple(row["roots"]), tuple(row["keys"]))
             if key in seen:
                 continue
@@ -748,7 +843,8 @@ def compute_relations(
                     "shared_point_counts": row["shared_point_counts"],
                     "scope": row["scope"],
                     "frame_ids": [revisions[p]["frame_id"] for p in row["pts"]],
-                    "catalogue_addresses": [p for p in row["pts"] if revisions[p]["in_catalog"]],
+                    **({"catalogue_addresses": [p for p in row["pts"] if revisions[p]["in_catalog"]]}
+                       if not scoped or include_catalogue_addresses else {"catalogue_address_status": "uncomputed"}),
                 }
             )
 
@@ -770,6 +866,7 @@ def compute_relations(
         "source_sha256": source_hash,
         "time_base": stream["time_base"],
         "raster_count": len(rasters),
+        "raster_emitted_by_decoder": decoded_count,
         "unique_comparison_roots": len(items),
         "plans": {k: len(v) for k, v in comparison.items()},
         "stage_counts": dict(reads),
@@ -780,5 +877,9 @@ def compute_relations(
         "spatial_records": len(domains),
         "evolution_records": len(evolution_rows),
     }
+    if scoped:
+        receipt["coverage"] = coverage([lo, hi], [clock[i]["pts"] for i in requested],
+                                       [row["pts"] for row in clock if lo <= row["pts"] <= hi],
+                                       capabilities=sorted(enabled_set), comparison_roots=[row["root"] for row in items])
     _dump_json(out / "relations-receipt.json", receipt)
     return receipt

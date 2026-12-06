@@ -204,6 +204,7 @@ def refine_amr_scope(
     roi: list[int] | None = None,
     scope_id: str = "amr-scope",
     level: str = "time",
+    source_binding=None,
 ) -> dict:
     """Produce a scoped AMR refinement record bounded to native source PTS with zero auto-attachments."""
     if level not in ("time", "space", "nested"):
@@ -211,7 +212,7 @@ def refine_amr_scope(
     lo, hi = int(bounds_pts[0]), int(bounds_pts[1])
     if lo > hi:
         raise ValueError(f"Invalid bounds_pts {bounds_pts!r}")
-    stream, clock = probe_source(video_path)
+    stream, clock = source_binding if source_binding is not None else probe_source(video_path)
     inside = [row for row in clock if lo <= row["pts"] <= hi]
     if roi is not None:
         x, y, w, h = [int(v) for v in roi]

@@ -2,6 +2,7 @@
 
 from bisect import bisect_left
 from hashlib import file_digest
+from itertools import groupby
 import json
 from pathlib import Path
 import subprocess
@@ -116,11 +117,18 @@ def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count:
 
     if len(ordinals) != expected_count or ordinals != sorted(set(ordinals)) or not ordinals or ordinals[0] < 0:
         raise ValueError("Invalid selection of source raster ordinals")
-    # Pass -vf directly in bounded ordinal chunks for cross-version FFmpeg compatibility (FFmpeg 8/9 removed -filter_script:v).
-    chunk_size = 200
-    for start in range(0, len(ordinals), chunk_size):
-        chunk = ordinals[start : start + chunk_size]
-        chunk_filters = "select=" + "+".join(f"eq(n\\,{i})" for i in chunk) + "," + filters
+    # Collapse contiguous ordinals before bounding FFmpeg expression depth.
+    spans = []
+    for _, group in groupby(enumerate(ordinals), lambda item: item[1] - item[0]):
+        values = [value for _, value in group]
+        spans.append((values[0], values[-1]))
+    for start in range(0, len(spans), 48):
+        chunk = spans[start : start + 48]
+        expression = "+".join(
+            f"eq(n\\,{a})" if a == b else f"between(n\\,{a}\\,{b})" for a, b in chunk
+        )
+        chunk_filters = f"select={expression},{filters}"
+        selected_count = sum(b - a + 1 for a, b in chunk)
         cmd = [
             "ffmpeg",
             "-v",
@@ -140,12 +148,12 @@ def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count:
             "-fps_mode",
             "passthrough",
             "-frames:v",
-            str(len(chunk)),
+            str(selected_count),
             "-f",
             "rawvideo",
             "-",
         ]
-        yield from _read_rasters(cmd, len(chunk), width, height, length)
+        yield from _read_rasters(cmd, selected_count, width, height, length)
 
 
 def _read_rasters(cmd, expected_count, width, height, length):

@@ -84,3 +84,7 @@ M5 研究链可在公共真实 PTS 衔接两个或三个已有比较根，验证
 ## IC-01 统一正式运行时（`evidenweft_runtime`）
 
 在保留历史提交与研究分支完整可追溯的前提下，已将 CR-01–CR-07 与 Stage 18 历史测试工具/数据归档至 `EvidenWeft-Archive`，并将核验通过的能力整理为 `evidenweft_runtime/`（稳定能力与实验能力在 `evidenweft_runtime/capabilities.py` 显式分层注册），详细登记见 [RESEARCH_INVENTORY.md](RESEARCH_INVENTORY.md)。
+
+## CR-08 需求计算候选
+
+`demand.bind_source` 提供真实帧时钟和完整源地址池。原窗口 D1–D6 投影、CL 字段与关系计算按明确请求生成。作用域裁剪沿用原时钟和原窗口。R3/R4 共享同一端点跟踪与位移组缓存。CR-06 稀疏重算与原始上下文测量保留独立语义。全量参考入口仍可显式执行。VisuReach 的 `docs/cr08` 保存运行绑定、依赖及验收说明。

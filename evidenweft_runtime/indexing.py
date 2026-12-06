@@ -288,3 +288,114 @@ def index_full_source(
     }
     (out / "receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     return manifest
+
+
+def index_demand_source(
+    video_path, out_dir, *, runtime_root, source_binding, dimensions, bounds_pts=None,
+    cache_dir=None, include_wave=False, keep_analysis=False,
+):
+    """Project nominations from complete original windows onto the requested PTS."""
+    from .demand import coverage, read_rasters, select_bounds, support_windows, write_json
+    from .clock import frame_id
+    from p1.core import quality
+
+    _attach_runtime_paths(resolve_visureach_runtime(runtime_root))
+    import navigation
+    from if16_research.nominate import nominate
+    from if16_research.select import merge
+    from if17_research.catalog import build_catalog
+
+    cv2.setNumThreads(1)
+    stream, clock = source_binding
+    dimensions = tuple(d for d in ALL_DIMENSIONS if d in dimensions)
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    storage = Path(cache_dir) if cache_dir is not None else out
+    lo, hi = select_bounds(clock, bounds_pts)
+    windows = support_windows(clock, [lo, hi]) if dimensions else set()
+    source = dict(stream, path=str(video_path), probe=stream, time_basis="source_pts_seconds",
+                  sampled_frame_count=len(clock))
+    f = [
+        {"sample": r["frame"], "source_frame": r["frame"], "pts": r["pts"], "t": r["seconds"],
+         "time_base": stream["time_base"]}
+        for r in clock
+    ]
+    groups = defaultdict(list)
+    for row in f:
+        window = int(row["t"] // 30)
+        if window in windows:
+            groups[window].append(row)
+
+    counts = Counter()
+    combined = {d: [] for d in dimensions}
+    supported = []
+    observed = [r["pts"] for r in clock if lo <= r["pts"] <= hi]
+    size = (320, max(8, round(stream["height"] * 320 / stream["width"])))
+    analysis_dir = out / "analysis"
+    if keep_analysis:
+        analysis_dir.mkdir(exist_ok=True)
+    for window, frames in groups.items():
+        receipts = {d: storage / "nominations" / f"{window}-{d}.json" for d in dimensions}
+        supported.extend(row["pts"] for row in frames)
+        ordinals = [row["source_frame"] for row in frames]
+        rows = {d: json.loads(path.read_text(encoding="utf-8")) for d, path in receipts.items() if path.is_file()}
+        missing = [d for d in dimensions if d not in rows]
+        visual = bool(set(missing) - {"D6"}) or keep_analysis
+        rasters = {}
+        counts["dimension_windows_reused"] += len(rows)
+        if missing:
+            if visual:
+                rasters, decoded = read_rasters(video_path, size, ordinals, storage / "catalogue-pixels", pix_fmt="rgb24")
+                counts["raster_emitted_by_decoder"] += decoded
+            local = []
+            for frame in frames:
+                if visual:
+                    bgr = cv2.cvtColor(rasters[frame["source_frame"]], cv2.COLOR_RGB2BGR)
+                    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+                    local.append(frame | {"rgb": bgr, "gray": gray} | quality(gray))
+                else:
+                    local.append(frame)
+            nominated, _, _ = nominate(local, source, requested=missing)
+            for d in missing:
+                rows[d] = [reason | {"sample": ordinals[reason["sample"]], "analysis_window": window}
+                           for reason in nominated[d]]
+                write_json(receipts[d], rows[d])
+            counts["dimension_windows_computed"] += len(missing)
+        for d in dimensions:
+            combined[d].extend(reason for reason in rows[d] if lo <= f[reason["sample"]]["pts"] <= hi)
+        if keep_analysis:
+            wanted = sorted({reason["sample"] for records in rows.values() for reason in records
+                             if lo <= f[reason["sample"]]["pts"] <= hi})
+            if not rasters:
+                rasters, decoded = read_rasters(video_path, size, wanted, storage / "catalogue-pixels", pix_fmt="rgb24")
+                counts["raster_emitted_by_decoder"] += decoded
+            for ordinal in wanted:
+                if not cv2.imwrite(str(analysis_dir / f"{ordinal}.png"),
+                                   cv2.cvtColor(rasters[ordinal], cv2.COLOR_RGB2BGR)):
+                    raise OSError(f"Could not persist analysis raster {ordinal}")
+
+    library = merge(f, source, combined)
+    references = {r["frame_id"]: {
+        "source_path": str(video_path), "source_frame": r["source_frame"], "pts": r["pts"],
+        "time_base": stream["time_base"], "width": stream["width"], "height": stream["height"],
+        "materialized": False,
+    } for r in library}
+    catalog = build_catalog(library, source, references, out)
+    present = set(references)
+    manifest = {
+        "video_path": str(video_path), "video_sha256": stream["sha256"], "time_base": stream["time_base"],
+        "start": stream["start"], "end": stream["end"], "probe": stream,
+        "source_frame_count": len(clock), "sampled_frame_count": len(clock), "catalog_frame_count": len(catalog),
+        "pool": [{"pts": r["pts"], "seconds": r["seconds"], "source_frame": r["frame"],
+                  "frame_id": key, "in_catalog": key in present}
+                 for r, key in zip(clock, (frame_id(stream["sha256"], r["frame"], r["pts"], stream["time_base"])
+                                            for r in clock), strict=True)],
+        "catalog_path": str(out / "catalog.json"), "analysis_path": str(analysis_dir) if keep_analysis else None,
+    }
+    if include_wave:
+        wave_fps = 1 / float(np.median(np.diff([r["seconds"] for r in clock]))) if len(clock) > 1 else 5
+        wave = navigation.build(catalog, source, {"sampling": {"fps": wave_fps}})
+        write_json(out / "wave.json", wave)
+    write_json(out / "manifest.json", manifest)
+    return {"coverage": coverage([lo, hi], supported, observed, capabilities=list(dimensions)),
+            "stage_counts": dict(counts), "catalog_frame_count": len(catalog)}

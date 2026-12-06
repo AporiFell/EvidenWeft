@@ -30,11 +30,15 @@ def perform_exact_clock(
     maximum_gap: float,
     *,
     disabled_dimensions: tuple[str, ...] | list[str] = (),
+    measure_dimensions=None,
 ) -> tuple[dict[int, dict], dict, dict]:
     """Run exact-clock D1-D6 nomination with optional max_gap_s gating and explicit None unknowns."""
     if not frames:
         return {}, {d: [] for d in ALL_DIMENSIONS}, {"scope": {}, "operations": {}}
     cfg = engine.RULES["local"]
+    requested = set(ALL_DIMENSIONS if measure_dimensions is None else measure_dimensions)
+    need_foreground = bool(requested & {"D1", "D3", "D5"})
+    need_motion = bool(requested & {"D2", "D4", "D5"})
     keys = [engine.frame_key(source_meta, f) for f in frames]
     at = {id(f["gray"]): f["t"] for f in frames}
     attempts = defaultdict(int)
@@ -49,23 +53,26 @@ def perform_exact_clock(
         return prior_register(left, right, *args)
 
     with patch.object(engine, "register", gated_register):
-        foreground = engine.foreground(frames, keys, cfg | {"maximum_regions_per_frame": frames[0]["gray"].size})
+        foreground = (engine.foreground(frames, keys, cfg | {"maximum_regions_per_frame": frames[0]["gray"].size})
+                      if need_foreground else [{"state": "uncomputed", "candidates": [], "comparisons": []} for _ in frames])
     limited = [row | {"candidates": row["candidates"][: cfg["maximum_regions_per_frame"]]} for row in foreground]
     params = Parameters()
     motion = {
         i: pair_metrics(a["gray"], b["gray"], params)
         for i, (a, b) in enumerate(zip(frames, frames[1:]), 1)
-        if b["t"] - a["t"] <= maximum_gap
+        if need_motion and b["t"] - a["t"] <= maximum_gap
     }
     with patch.object(engine, "foreground", lambda *_: limited), patch.object(engine, "charts", lambda _: motion):
-        standard, _, _ = engine.nominate(frames, source_meta, disabled=tuple(disabled_dimensions))
+        options = {"requested": requested} if measure_dimensions is not None else {}
+        standard, _, _ = engine.nominate(frames, source_meta, disabled=tuple(disabled_dimensions), **options)
 
     possible = defaultdict(list)
-    engine.object_observations(possible, frames, keys, foreground, cfg)
+    if need_foreground:
+        engine.object_observations(possible, frames, keys, foreground, cfg)
     disabled_set = set(disabled_dimensions)
     references = dict(standard)
     for d in ("D1", "D3"):
-        if d not in disabled_set:
+        if d in requested and d not in disabled_set:
             references[d] = [n | {"frame_id": keys[n["sample"]]} for n in possible[d]]
 
     positive = {d: defaultdict(list) for d in ALL_DIMENSIONS}
@@ -114,10 +121,10 @@ def perform_exact_clock(
         deps = [x["frame_id"] for x in spatial[i]["comparisons"]]
         cells = {}
         for d in ALL_DIMENSIONS:
-            if d in disabled_set:
+            if d in disabled_set or d not in requested:
                 cells[d] = {
                     "value": None,
-                    "state": "disabled",
+                    "state": "disabled" if d in disabled_set else "uncomputed",
                     "roots": [],
                     "compare_pts": [],
                     "boxes": [],
@@ -163,7 +170,7 @@ def perform_exact_clock(
             "incoming_gap_seconds": f["t"] - frames[i - 1]["t"] if i else None,
         }
     attempts["pair_computed"] = len(motion)
-    attempts["pair_gap_skipped"] = len(frames) - 1 - len(motion)
+    attempts["pair_gap_skipped"] = len(frames) - 1 - len(motion) if need_motion else 0
     attempts["analysis_frames"] = len(frames)
     return pts_rows, standard, {"scope": scope, "operations": dict(attempts)}
 
@@ -176,10 +183,11 @@ def _engine(runtime_root):
     return nominate
 
 
-def _measure(video, stream, rows, engine, maximum_gap, disabled, *, sparse=False):
+def _measure(video, stream, rows, engine, maximum_gap, disabled, *, sparse=False, decoded=None, dimensions=None):
     size = (320, max(8, round(320 * stream["height"] / stream["width"])))
     ordinals = [r["frame"] for r in rows] if sparse else None
-    decoded = raster_stream(video, size, len(rows), ordinals=ordinals) if rows else ()
+    if decoded is None:
+        decoded = raster_stream(video, size, len(rows), ordinals=ordinals) if rows else ()
     source = {"sha256": stream["sha256"], "time_base": stream["time_base"], "path": str(video)}
     points, nominations, schedules = {}, defaultdict(set), []
     for _, window in groupby(zip(rows, decoded, strict=True), lambda pair: int(pair[0]["seconds"] // 30)):
@@ -191,7 +199,7 @@ def _measure(video, stream, rows, engine, maximum_gap, disabled, *, sparse=False
                 "t": row["seconds"], "time_base": stream["time_base"], "gray": gray, "rgb": bgr,
             } | quality(gray))
         snapshot, standard, schedule = perform_exact_clock(
-            engine, source, frames, maximum_gap, disabled_dimensions=disabled)
+            engine, source, frames, maximum_gap, disabled_dimensions=disabled, measure_dimensions=dimensions)
         points.update(snapshot)
         for d, proposals in standard.items():
             nominations[d].update(_pt(row["frame_id"]) for row in proposals)
@@ -237,6 +245,53 @@ def native_inventory(video_path, *, runtime_root=None, disabled_dimensions=(), c
         finally:
             pending.unlink(missing_ok=True)
     return result, False
+
+
+def demand_inventory(video, source_binding, *, runtime_root, cache_dir, bounds_pts=None,
+                     dimensions=(), disabled_dimensions=(), cache_only=False):
+    """Original-context CR-06 measurements using complete real clock windows."""
+    from .demand import read_rasters, select_bounds, support_windows, write_json
+
+    stream, clock = source_binding
+    bounds = select_bounds(clock, bounds_pts)
+    windows = support_windows(clock, bounds)
+    dimensions = sorted(set(dimensions))
+    storage = Path(cache_dir)
+    points = {row["pts"]: {} for row in clock}
+    nominations = {d: [] for d in ALL_DIMENSIONS}
+    schedules, computed, missing = [], [], []
+    decoded_count = 0
+    size = (320, max(8, round(320 * stream["height"] / stream["width"])))
+    engine = _engine(runtime_root) if dimensions else None
+    for window, window_rows in groupby(clock, lambda r: int(r["seconds"] // 30)):
+        if window not in windows or not dimensions:
+            continue
+        rows = list(window_rows)
+        path = storage / "native" / f"{window}-{'-'.join(dimensions)}.json.gz"
+        if path.is_file():
+            with gzip.open(path, "rt", encoding="utf-8") as reader:
+                snapshot, nominations_here, scopes = json.load(reader)
+        elif cache_only:
+            missing.append(window)
+            continue
+        else:
+            ordinals = [row["frame"] for row in rows]
+            rasters, count = read_rasters(video, size, ordinals, storage / "relation" / "raster")
+            decoded_count += count
+            snapshot, nominations_here, scopes = _measure(
+                video, stream, rows, engine, float("inf"), disabled_dimensions,
+                decoded=(rasters[i] for i in ordinals), dimensions=dimensions,
+            )
+            computed.append(window)
+            write_json(path, [snapshot, nominations_here, scopes])
+        points.update({int(pts): value for pts, value in snapshot.items()})
+        for d in dimensions:
+            nominations[d].extend(nominations_here[d])
+        schedules.extend(scopes)
+    return {"stream": stream, "clock": clock, "points": points, "nominations": nominations,
+            "schedules": schedules}, {"windows_computed": computed, "windows_uncomputed": missing,
+                                       "raster_emitted_by_decoder": decoded_count}
+
 
 
 def attribute_cells(inventory, carriers, attributes, *, bounds_pts=None, roi=None, include_evidence=False):
@@ -324,6 +379,7 @@ def resample_with_context(
     video_path: str | Path, *, runtime_root=None, context_pts=None, bounds_pts=None,
     source_dimension=None, target_dimension="D3", max_gap_s=None, previous_result=None,
     mode="C", roi=None, inventory=None, nominations=None, disabled_dimensions=(),
+    demand_cache_dir=None,
 ) -> dict:
     """A intersects emitted nominations, B keeps native context, C rebuilds sparse context, D searches the native range."""
     if target_dimension not in ALL_DIMENSIONS or source_dimension not in (*ALL_DIMENSIONS, None):
@@ -370,8 +426,16 @@ def resample_with_context(
         gap = Parameters().max_gap_s if max_gap_s is None else max_gap_s
         retained = set(carrier)
         clock = [row for row in inventory["clock"] if row["pts"] in retained]
-        measured, _, schedules = _measure(video, stream, clock, _engine(runtime_root), gap,
-                                          disabled_dimensions, sparse=True)
+        decoded = None
+        if demand_cache_dir is not None:
+            from .demand import read_rasters
+            ordinals = [row["frame"] for row in clock]
+            size = (320, max(8, round(320 * stream["height"] / stream["width"])))
+            pixels, _ = read_rasters(video, size, ordinals, Path(demand_cache_dir) / "relation" / "raster")
+            decoded = (pixels[i] for i in ordinals)
+        measured, _, schedules = _measure(video, stream, clock, _engine(runtime_root), gap, disabled_dimensions,
+                                          sparse=True, decoded=decoded,
+                                          dimensions=[target_dimension] if demand_cache_dir is not None else None)
     else:
         if mode == "D":
             if bounds_pts is None and previous_result is None:
