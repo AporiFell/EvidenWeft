@@ -720,7 +720,7 @@ def index_demand_source(
     video_path, out_dir, *, runtime_root, source_binding, dimensions, bounds_pts=None,
     cache_dir=None, include_wave=False, keep_analysis=False,
     roi=None, ranking_scope="global_filtered", shared_rasters=None, shared_grays=None, motion_cache=None,
-    dual_formats=False,
+    dual_formats=False, feature_storage="off",
 ):
     """Project nominations from complete original windows onto the requested PTS."""
     from .demand import coverage, read_rasters, roi_to_analysis, select_bounds, support_windows, write_json
@@ -775,6 +775,11 @@ def index_demand_source(
     raster_pool = shared_rasters if shared_rasters is not None else {}
     gray_pool = shared_grays if shared_grays is not None else {}
     guard_meta = None
+    if feature_storage not in ("off", "json", "zlib"):
+        raise ValueError("Unknown feature storage format")
+    feature_telemetry = []
+    if feature_storage != "off":
+        from .window_features import WindowFeatures
 
     for window, frames in groups.items():
         receipts = {}
@@ -819,6 +824,9 @@ def index_demand_source(
                     local, source, set(missing), roi_info, storage, window, "roi_local", counts, motion_cache=motion_cache,
                 )
                 guard_meta = gm
+            elif feature_storage != "off" and set(missing) - {"D6"}:
+                resolve_feature = WindowFeatures(storage, window, frames, size, feature_storage, feature_telemetry)
+                nominated, _, _ = nominate(local, source, requested=missing, feature=resolve_feature)
             else:
                 nominated, _, _ = nominate(local, source, requested=missing)
             for d in missing:
@@ -907,5 +915,7 @@ def index_demand_source(
             cov_extra["support_neighborhood_px"] = 0
             cov_extra["global_shared_context"] = ["full_frame_global_computation"]
             cov_extra["outside_roi"] = "computed"
+    if feature_telemetry:
+        write_json(out / "window-features.json", feature_telemetry)
     return {"coverage": coverage([lo, hi], supported, observed, **cov_extra),
             "stage_counts": dict(counts), "catalog_frame_count": len(catalog)}
