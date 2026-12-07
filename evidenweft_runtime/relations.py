@@ -1,5 +1,6 @@
 """Local measurements (R0, R1, R3, R4), discrete relation evolution (E), and Figure 1/2 route links."""
 
+import base64
 from collections import Counter, defaultdict
 import gzip
 from hashlib import sha256
@@ -8,13 +9,15 @@ import json
 from math import atan2, degrees
 from pathlib import Path
 import sys
+from uuid import uuid4
+import zlib
 
 import cv2
 import numpy as np
 
 from p1.core import Parameters, pair_metrics
 from .clock import comparison_plan, digest, frame_id, probe_source, raster_stream
-from .demand import coverage, read_rasters, select_bounds, support_windows, write_json
+from .demand import coverage, read_rasters, roi_to_analysis, select_bounds, support_windows, write_bytes_atomic, write_json
 from .indexing import _attach_runtime_paths, resolve_visureach_runtime
 from .spatial import SpatialStudy, paired_endpoints
 
@@ -22,18 +25,128 @@ COORDINATE_SCOPE = "unrotated 320-wide analysis pixels; native pixel center = (g
 RELATION_OPTIONS = ("R0", "R3", "R4", "E", "spatial")
 CHANGE_STATES = {"approaching", "separating", "direction_changed"}
 ARM_GROUP_MODE = {"R1": "spatial", "R3": "coherent", "R4": "coherent"}
+_BUNDLE_FLUSH_BATCH = 128
+
+
+def _encode_tracks(a: np.ndarray, b: np.ndarray, error: np.ndarray, methods: np.ndarray) -> list[list]:
+    out = []
+    for arr in (a, b, error, methods):
+        c = np.ascontiguousarray(arr)
+        out.append([str(c.dtype), list(c.shape), base64.b64encode(c.tobytes()).decode("ascii")])
+    return out
+
+
+def _decode_tracks(saved: list) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    shapes = ((-1, 2), (-1, 2), (-1,), (-1,))
+    decoded = []
+    for item, fallback_shape in zip(saved, shapes, strict=True):
+        if len(item) == 3 and isinstance(item[2], str):
+            dtype, shape, b64 = item
+            arr = np.frombuffer(base64.b64decode(b64), dtype=np.dtype(dtype)).reshape(shape).copy()
+            decoded.append(arr)
+        else:
+            dtype, value = item
+            decoded.append(np.asarray(value, dtype=dtype).reshape(fallback_shape))
+    return tuple(decoded)
+
+
+class _WindowRelationStore:
+    """Crash-safe batched window persistence for tracks, groups, and R0/R1/R3/R4 results."""
+
+    def __init__(self, root_cache: Path | None, reads: Counter):
+        self.root_cache = Path(root_cache) if root_cache is not None else None
+        self.windows_dir = (self.root_cache / "windows") if self.root_cache is not None else None
+        self.reads = reads
+        self._windows: dict[int, dict[str, dict]] = {}
+        self._seq: dict[int, int] = {}
+        self._seg_counts: dict[int, int] = {}
+
+    def _bundle_path(self, win: int) -> Path:
+        return self.windows_dir / f"win-{win}.bundle.zlib"
+
+    def _seg_paths(self, win: int) -> list[Path]:
+        if self.windows_dir is None or not self.windows_dir.is_dir():
+            return []
+        return sorted(self.windows_dir.glob(f"win-{win}-seg-*.zlib"))
+
+    def _load_zlib_doc(self, path: Path) -> dict | None:
+        try:
+            raw = path.read_bytes()
+            doc = json.loads(zlib.decompress(raw).decode("utf-8"))
+            if not isinstance(doc, dict):
+                raise ValueError("Window bundle must decode to dict")
+            return doc
+        except (OSError, zlib.error, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+            self.reads["corrupt_cache_segments_discarded"] += 1
+            path.unlink(missing_ok=True)
+            return None
+
+    def get_window(self, win: int) -> dict[str, dict]:
+        if win in self._windows:
+            return self._windows[win]
+        store: dict[str, dict] = {}
+        segs = []
+        if self.windows_dir is not None:
+            for stale in self.windows_dir.glob(f".win-{win}*.pending*"):
+                stale.unlink(missing_ok=True)
+            bundle = self._bundle_path(win)
+            if bundle.is_file():
+                doc = self._load_zlib_doc(bundle)
+                if doc is not None:
+                    for k, v in doc.items():
+                        if isinstance(v, dict):
+                            store[k] = v
+            segs = self._seg_paths(win)
+            for seg in segs:
+                doc = self._load_zlib_doc(seg)
+                if doc is not None:
+                    for k, v in doc.items():
+                        if isinstance(v, dict):
+                            store.setdefault(k, {}).update(v)
+        self._windows[win] = store
+        self._seq[win] = len(segs)
+        self._seg_counts[win] = len(segs)
+        return store
+
+    def flush_dirty(self, win: int, dirty: dict[str, dict]) -> None:
+        if not dirty or self.windows_dir is None:
+            return
+        self.windows_dir.mkdir(parents=True, exist_ok=True)
+        store = self.get_window(win)
+        for k, v in dirty.items():
+            store.setdefault(k, {}).update(v)
+        seq = self._seq.get(win, 0)
+        self._seq[win] = seq + 1
+        seg_path = self.windows_dir / f"win-{win}-seg-{seq:04d}-{uuid4().hex[:8]}.zlib"
+        payload = zlib.compress(json.dumps(dirty, separators=(",", ":"), allow_nan=False).encode("utf-8"), level=1)
+        write_bytes_atomic(seg_path, payload)
+        self._seg_counts[win] = self._seg_counts.get(win, 0) + 1
+        self.reads["cache_segments_flushed"] += 1
+        dirty.clear()
+
+    def compact_all(self) -> None:
+        if self.windows_dir is None:
+            return
+        for win, store in self._windows.items():
+            if not store or self._seg_counts.get(win, 0) <= 0:
+                continue
+            segs = self._seg_paths(win)
+            if not segs:
+                continue
+            payload = zlib.compress(json.dumps(store, separators=(",", ":"), allow_nan=False).encode("utf-8"), level=1)
+            write_bytes_atomic(self._bundle_path(win), payload)
+            for seg in segs:
+                seg.unlink(missing_ok=True)
+            self._seg_counts[win] = 0
+            self.reads["cache_bundles_compacted"] += 1
 
 
 def _dump_json(path: Path, value: object) -> None:
-    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8", newline="\n")
+    write_bytes_atomic(path, json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8"))
 
 
 def _dump_gzip(path: Path, value: object) -> None:
-    tmp = path.with_suffix(".pending")
-    with tmp.open("wb") as raw:
-        with gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as gz:
-            gz.write(json.dumps(value, separators=(",", ":"), allow_nan=False).encode("utf-8"))
-    tmp.replace(path)
+    write_json(path, value)
 
 
 def fit_point_support(gray_a: np.ndarray, gray_b: np.ndarray) -> tuple[str, list[dict]]:
@@ -598,12 +711,18 @@ def compute_relations(
     root_cache: Path | None = None,
     enabled_evolution_arms: tuple[str, ...] | None = None,
     include_catalogue_addresses: bool = False,
+    shared_rasters: dict[int, np.ndarray] | None = None,
+    shared_grays: dict[int, np.ndarray] | None = None,
+    roi: list[int] | None = None,
+    relation_spatial_mode: str = "global",
 ) -> dict:
-    """Compute R0/R3/R4 local measurements, E discrete evolution, and routes.json over manifest.json."""
+    """Compute R0/R1/R3/R4 local measurements, E discrete evolution, and routes.json over manifest.json."""
     enabled_set = set(enabled)
     invalid = enabled_set - {*RELATION_OPTIONS, "R1"}
     if invalid:
         raise ValueError(f"Unsupported relation channels: {sorted(invalid)}")
+    if relation_spatial_mode not in ("global", "guarded_roi"):
+        raise ValueError(f"Unsupported relation_spatial_mode: {relation_spatial_mode!r}")
 
     video = Path(video_path).resolve()
     out = Path(out_dir).resolve()
@@ -627,6 +746,28 @@ def compute_relations(
         raise ValueError("Source clock mismatch against manifest.json pool")
 
     size = (320, max(8, round(320 * stream["height"] / stream["width"])))
+    roi_info = roi_to_analysis(roi, stream["width"], stream["height"], size[0]) if roi is not None else None
+    guarded_box = None
+    guarded_pad = 0
+    if roi_info is None:
+        relation_spatial_scope = "full_frame_global"
+    elif {"R4", "E"} & enabled_set:
+        relation_spatial_scope = "full_frame_forced_for_R4_E" if relation_spatial_mode == "guarded_roi" else "full_frame_global"
+    elif relation_spatial_mode == "guarded_roi":
+        guarded_pad = 152 if (enabled_set & {"R1", "R3"}) else 82
+        ax0, ay0, ax1, ay1 = roi_info["roi_analysis_bounds"]
+        gx0 = (max(0, ax0 - guarded_pad) // 24) * 24
+        gy0 = (max(0, ay0 - guarded_pad) // 24) * 24
+        gx1 = min(size[0], ((min(size[0], ax1 + guarded_pad) + 23) // 24) * 24)
+        gy1 = min(size[1], ((min(size[1], ay1 + guarded_pad) + 23) // 24) * 24)
+        if gx0 == 0 and gy0 == 0 and gx1 == size[0] and gy1 == size[1]:
+            relation_spatial_scope = "full_frame_global"
+        else:
+            guarded_box = [gx0, gy0, gx1, gy1]
+            relation_spatial_scope = "guarded_roi_optional"
+    else:
+        relation_spatial_scope = "full_frame_global"
+
     points = [frame_id(source_hash, r["frame"], r["pts"], stream["time_base"]) for r in clock]
     lo, hi = select_bounds(clock, bounds_pts)
     windows = support_windows(clock, [lo, hi])
@@ -660,11 +801,37 @@ def compute_relations(
 
     requested = sorted(ordinals) if scoped else list(range(len(clock)))
     if scoped:
-        rasters, decoded_count = read_rasters(video, size, requested, root_cache / "raster" if root_cache else None)
+        if root_cache is not None:
+            raster_dir = (root_cache.parent / "rasters") if root_cache.name == "relation" else (root_cache / "raster")
+            fallback = (root_cache / "raster", root_cache.parent / "catalogue-pixels")
+        else:
+            raster_dir = None
+            fallback = ()
+        rasters, decoded_count = read_rasters(
+            video, size, requested, raster_dir, pix_fmt="bgr24", shared_pool=shared_rasters, fallback_dirs=fallback,
+        )
     else:
         rasters = dict(enumerate(raster_stream(video, size, len(clock))))
         decoded_count = len(rasters)
-    grays = {i: cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) for i, bgr in rasters.items()}
+
+    grays: dict[int, np.ndarray] = {}
+    for idx, bgr in rasters.items():
+        if shared_grays is not None and idx in shared_grays:
+            grays[idx] = shared_grays[idx]
+        else:
+            g = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+            grays[idx] = g
+            if shared_grays is not None:
+                shared_grays[idx] = g
+
+    if guarded_box is not None:
+        gx0, gy0, gx1, gy1 = guarded_box
+        work_grays = {idx: g[gy0:gy1, gx0:gx1] for idx, g in grays.items()}
+        active_cache_root = (root_cache / f"guarded-{roi_info['roi_digest']}-pad{guarded_pad}") if root_cache is not None else None
+    else:
+        gx0, gy0 = 0, 0
+        work_grays = grays
+        active_cache_root = root_cache
 
     params = Parameters()
 
@@ -673,6 +840,8 @@ def compute_relations(
         return {k: m[k] for k in ("dx", "dy", "registration_valid", "motion_supported", "residual_ratio")}
 
     reads: Counter = Counter()
+    store = _WindowRelationStore(active_cache_root, reads)
+    dirty_by_win: dict[int, dict[str, dict]] = defaultdict(dict)
     cache: dict = {}
     items: list[dict] = []
     e_rows: dict[str, list[dict]] = defaultdict(list)
@@ -688,62 +857,122 @@ def compute_relations(
         witness_arms = evolution_arms if (i, j) in evolution_pairs else set()
         active_arms = outputs | witness_arms
         need_tracks = not scoped or bool(active_arms & {"R1", "R3", "R4"})
+
+        win = int(clock[i]["seconds"] // 30)
+        pair_key = f"{i}-{j}"
+        win_store = store.get_window(win)
+        cached_pair = win_store.get(pair_key, {})
+
         a, b, error, methods = np.empty((0, 2)), np.empty((0, 2)), np.empty(0), np.empty(0, np.uint8)
         counts = {}
         if need_tracks:
-            track_file = root_cache / f"tracks-{i}-{j}.json.gz" if root_cache is not None else None
-            if track_file is not None and track_file.is_file():
-                with gzip.open(track_file, "rt", encoding="utf-8") as handle:
-                    saved, counts = json.load(handle)
-                a, b, error, methods = (
-                    np.asarray(value, dtype=dtype).reshape(shape)
-                    for (dtype, value), shape in zip(saved, ((-1, 2), (-1, 2), (-1,), (-1,)), strict=True)
-                )
+            if "tracks" in cached_pair:
+                saved, counts = cached_pair["tracks"]
+                a, b, error, methods = _decode_tracks(saved)
                 reads["tracks_reused"] += 1
             else:
-                a, b, error, methods, counts = source_tracks(grays, i, j, cache, correspond, dt)
-                if track_file is not None:
-                    arrays = [[str(v.dtype), v.tolist()] for v in (a, b, error, methods)]
-                    write_json(track_file, [arrays, counts])
-                reads["tracks_computed"] += 1
+                legacy_track = active_cache_root / f"tracks-{i}-{j}.json.gz" if active_cache_root is not None else None
+                loaded_legacy = False
+                if legacy_track is not None and legacy_track.is_file():
+                    try:
+                        with gzip.open(legacy_track, "rt", encoding="utf-8") as handle:
+                            saved, counts = json.load(handle)
+                        a, b, error, methods = _decode_tracks(saved)
+                        loaded_legacy = True
+                        reads["tracks_reused"] += 1
+                    except (OSError, gzip.BadGzipFile, json.JSONDecodeError, ValueError):
+                        reads["corrupt_cache_segments_discarded"] += 1
+                if not loaded_legacy:
+                    a, b, error, methods, counts = source_tracks(work_grays, i, j, cache, correspond, dt)
+                    if guarded_box is not None and len(a):
+                        offset = np.array([gx0, gy0], dtype=a.dtype)
+                        a = a + offset
+                        b = b + offset
+                    dirty_by_win[win].setdefault(pair_key, {})["tracks"] = [_encode_tracks(a, b, error, methods), counts]
+                    reads["tracks_computed"] += 1
+
         move = np.linalg.norm(b - a, axis=1)
         active = len(move) > 0 and int(np.count_nonzero(move >= 1.65)) >= 3
-        plain = describe_groups(a, b, error, methods, "spatial") if not scoped or "R1" in active_arms else []
-        coherent = []
-        if {"R3", "R4"} & active_arms:
-            group_file = root_cache / f"groups-{i}-{j}.json.gz" if root_cache is not None else None
-            if group_file is not None and group_file.is_file():
-                with gzip.open(group_file, "rt", encoding="utf-8") as handle:
-                    coherent = json.load(handle)
-                reads["coherent_groups_reused"] += 1
-            else:
-                coherent = describe_groups(a, b, error, methods, "coherent")
-                if group_file is not None:
-                    write_json(group_file, coherent)
-                reads["coherent_groups_computed"] += 1
-        arms = {}
-        if not scoped or "R1" in active_arms:
-            arms["R1"] = relation_rows(plain, a, b, None, None, fit) if active else []
-        ref = {}
-        for arm in ("R3", "R4"):
-            if arm not in active_arms:
-                continue
-            arm_file = root_cache / f"{arm}-{i}-{j}.json.gz" if root_cache is not None else None
-            if arm_file is not None and arm_file.is_file():
-                with gzip.open(arm_file, "rt", encoding="utf-8") as handle:
-                    arms[arm], reference = json.load(handle)
-                reads[f"{arm}_reused"] += 1
-            else:
-                reference, hulls = ({}, None)
+
+        plain: list[dict] = []
+        coherent: list[dict] = []
+        arms: dict[str, list[dict]] = {}
+        ref: dict = {}
+
+        if not active:
+            if need_tracks:
+                reads["inactive_pairs_skipped"] += 1
+            if not scoped or "R1" in active_arms:
+                arms["R1"] = []
+            for arm in ("R3", "R4"):
+                if arm in active_arms:
+                    arms[arm] = []
+                    if arm == "R4":
+                        ref = {"status": "no_measured_motion"}
+        else:
+            if not scoped or "R1" in active_arms:
+                if "spatial_groups" in cached_pair:
+                    plain = cached_pair["spatial_groups"]
+                    reads["spatial_groups_reused"] += 1
+                else:
+                    plain = describe_groups(a, b, error, methods, "spatial")
+                    dirty_by_win[win].setdefault(pair_key, {})["spatial_groups"] = plain
+                    reads["spatial_groups_computed"] += 1
+                if "R1" in cached_pair:
+                    arms["R1"] = cached_pair["R1"]
+                    reads["R1_reused"] += 1
+                else:
+                    arms["R1"] = relation_rows(plain, a, b, None, None, fit)
+                    dirty_by_win[win].setdefault(pair_key, {})["R1"] = arms["R1"]
+                    reads["R1_computed"] += 1
+
+            if {"R3", "R4"} & active_arms:
+                if "coherent" in cached_pair:
+                    coherent = cached_pair["coherent"]
+                    reads["coherent_groups_reused"] += 1
+                else:
+                    legacy_group = active_cache_root / f"groups-{i}-{j}.json.gz" if active_cache_root is not None else None
+                    loaded_legacy_g = False
+                    if legacy_group is not None and legacy_group.is_file():
+                        try:
+                            with gzip.open(legacy_group, "rt", encoding="utf-8") as handle:
+                                coherent = json.load(handle)
+                            loaded_legacy_g = True
+                            reads["coherent_groups_reused"] += 1
+                        except (OSError, gzip.BadGzipFile, json.JSONDecodeError, ValueError):
+                            reads["corrupt_cache_segments_discarded"] += 1
+                    if not loaded_legacy_g:
+                        coherent = describe_groups(a, b, error, methods, "coherent")
+                        dirty_by_win[win].setdefault(pair_key, {})["coherent"] = coherent
+                        reads["coherent_groups_computed"] += 1
+
+            for arm in ("R3", "R4"):
+                if arm not in active_arms:
+                    continue
+                if arm in cached_pair:
+                    arms[arm], reference = cached_pair[arm]
+                    reads[f"{arm}_reused"] += 1
+                else:
+                    legacy_arm = active_cache_root / f"{arm}-{i}-{j}.json.gz" if active_cache_root is not None else None
+                    loaded_legacy_a = False
+                    if legacy_arm is not None and legacy_arm.is_file():
+                        try:
+                            with gzip.open(legacy_arm, "rt", encoding="utf-8") as handle:
+                                arms[arm], reference = json.load(handle)
+                            loaded_legacy_a = True
+                            reads[f"{arm}_reused"] += 1
+                        except (OSError, gzip.BadGzipFile, json.JSONDecodeError, ValueError):
+                            reads["corrupt_cache_segments_discarded"] += 1
+                    if not loaded_legacy_a:
+                        reference, hulls = ({}, None)
+                        if arm == "R4":
+                            reference, hulls = reference_model(a, b, grays[i].shape, grays[i], grays[j], phase_fn)
+                        arms[arm] = relation_rows(coherent, a, b, reference if arm == "R4" else None, hulls, fit)
+                        dirty_by_win[win].setdefault(pair_key, {})[arm] = [arms[arm], reference]
+                        reads[f"{arm}_computed"] += 1
                 if arm == "R4":
-                    reference, hulls = (reference_model(a, b, grays[i].shape, grays[i], grays[j], phase_fn)
-                                        if active else ({"status": "no_measured_motion"}, None))
-                arms[arm] = relation_rows(coherent, a, b, reference if arm == "R4" else None, hulls, fit) if active else []
-                if arm_file is not None:
-                    write_json(arm_file, [arms[arm], reference])
-                reads[f"{arm}_computed"] += 1
-            if arm == "R4":
-                ref = reference
+                    ref = reference
+
         relevant = {k for g in plain + coherent for k in g["points"]}
         item = {
             "pts": [p, q],
@@ -759,9 +988,26 @@ def compute_relations(
             "reference": ref,
         }
         if "R0" in outputs and "near" in modes:
-            status, r0 = fit_point_support(grays[i], grays[j])
+            if "R0" in cached_pair:
+                status, r0 = cached_pair["R0"]
+                reads["R0_reused"] += 1
+            else:
+                status, r0 = fit_point_support(work_grays[i], work_grays[j])
+                if guarded_box is not None and r0:
+                    translated = []
+                    for entry in r0:
+                        copy_row = dict(entry)
+                        copy_row["before"] = [[pt[0] + gx0, pt[1] + gy0] for pt in entry["before"]]
+                        copy_row["after"] = [[pt[0] + gx0, pt[1] + gy0] for pt in entry["after"]]
+                        translated.append(copy_row)
+                    r0 = translated
+                dirty_by_win[win].setdefault(pair_key, {})["R0"] = [status, r0]
+                reads["R0_pair_attempts"] += 1
             item["R0"] = {"state": status, "measurements": r0, "root": "|".join(roots) + ":cr01_point_pair"}
-            reads["R0_pair_attempts"] += 1
+
+        if len(dirty_by_win[win]) >= _BUNDLE_FLUSH_BATCH:
+            store.flush_dirty(win, dirty_by_win[win])
+
         if witness_arms:
             observations = {k: list(item_observations(item, k)) for k in ("R3", "R4") if k in witness_arms and k in arms}
             combined = [o for arm_obs in observations.values() for o in arm_obs]
@@ -775,6 +1021,11 @@ def compute_relations(
             item["arms"] = {k: v for k, v in arms.items() if k in outputs}
         if not scoped or (i, j) in emit:
             items.append(item)
+
+    for win, dirty in dirty_by_win.items():
+        if dirty:
+            store.flush_dirty(win, dirty)
+    store.compact_all()
 
     evol = {k: build_evolution(rows) for k, rows in e_rows.items()}
     domains: list[dict] = []
@@ -878,8 +1129,28 @@ def compute_relations(
         "evolution_records": len(evolution_rows),
     }
     if scoped:
-        receipt["coverage"] = coverage([lo, hi], [clock[i]["pts"] for i in requested],
-                                       [row["pts"] for row in clock if lo <= row["pts"] <= hi],
-                                       capabilities=sorted(enabled_set), comparison_roots=[row["root"] for row in items])
+        cov_extra = {
+            "capabilities": sorted(enabled_set),
+            "comparison_roots": [row["root"] for row in items],
+            "relation_spatial_scope": relation_spatial_scope,
+            "default_replaced": False,
+        }
+        if roi_info is not None:
+            cov_extra["roi_native_xywh"] = roi_info["roi_native_xywh"]
+            cov_extra["roi_analysis_bounds"] = roi_info["roi_analysis_bounds"]
+            if guarded_box is not None:
+                cov_extra["guarded_region_analysis_xywh"] = [guarded_box[0], guarded_box[1], guarded_box[2] - guarded_box[0], guarded_box[3] - guarded_box[1]]
+                cov_extra["support_neighborhood_px"] = guarded_pad
+                cov_extra["local_feature_quota_note"] = "GFTT/SIFT feature quotas are allocated inside the guarded ROI; NOT strictly identical to global R0/R3."
+            else:
+                cov_extra["actual_computed_region_analysis_xywh"] = [0, 0, size[0], size[1]]
+                cov_extra["actual_computed_region_native_xywh"] = [0, 0, stream["width"], stream["height"]]
+                cov_extra["global_shared_context"] = ["full_frame_correspondence", "full_frame_heldout_reference", "full_frame_spatial_study"]
+        receipt["coverage"] = coverage(
+            [lo, hi], [clock[i]["pts"] for i in requested],
+            [row["pts"] for row in clock if lo <= row["pts"] <= hi],
+            **cov_extra,
+        )
+    receipt["relation_spatial_scope"] = relation_spatial_scope
     _dump_json(out / "relations-receipt.json", receipt)
     return receipt

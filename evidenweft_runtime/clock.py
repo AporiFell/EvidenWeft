@@ -84,6 +84,20 @@ def probe_source(video_path: str | Path) -> tuple[dict, list[dict]]:
     return stream_info, clock
 
 
+def _select_expressions(ordinals: list[int]):
+    spans = []
+    for _, group in groupby(enumerate(ordinals), lambda item: item[1] - item[0]):
+        values = [value for _, value in group]
+        spans.append((values[0], values[-1]))
+    for start in range(0, len(spans), 48):
+        chunk = spans[start : start + 48]
+        expression = "+".join(
+            f"eq(n\\,{a})" if a == b else f"between(n\\,{a}\\,{b})" for a, b in chunk
+        )
+        selected_count = sum(b - a + 1 for a, b in chunk)
+        yield expression, selected_count
+
+
 def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count: int, *, pix_fmt: str = "bgr24", ordinals: list[int] | None = None):
     """Yield exact passthrough decoded frames matching the probed source clock count."""
     width, height = size
@@ -118,17 +132,8 @@ def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count:
     if len(ordinals) != expected_count or ordinals != sorted(set(ordinals)) or not ordinals or ordinals[0] < 0:
         raise ValueError("Invalid selection of source raster ordinals")
     # Collapse contiguous ordinals before bounding FFmpeg expression depth.
-    spans = []
-    for _, group in groupby(enumerate(ordinals), lambda item: item[1] - item[0]):
-        values = [value for _, value in group]
-        spans.append((values[0], values[-1]))
-    for start in range(0, len(spans), 48):
-        chunk = spans[start : start + 48]
-        expression = "+".join(
-            f"eq(n\\,{a})" if a == b else f"between(n\\,{a}\\,{b})" for a, b in chunk
-        )
+    for expression, selected_count in _select_expressions(ordinals):
         chunk_filters = f"select={expression},{filters}"
-        selected_count = sum(b - a + 1 for a, b in chunk)
         cmd = [
             "ffmpeg",
             "-v",
@@ -154,6 +159,68 @@ def raster_stream(video_path: str | Path, size: tuple[int, int], expected_count:
             "-",
         ]
         yield from _read_rasters(cmd, selected_count, width, height, length)
+
+
+def dual_raster_stream(video_path: str | Path, size: tuple[int, int], expected_count: int, *, ordinals: list[int] | None = None):
+    """Single compressed video decode pass emitting bit-exact (rgb24, bgr24) frames."""
+    from tempfile import NamedTemporaryFile
+
+    width, height = size
+    length = width * height * 3
+    if ordinals is not None:
+        if len(ordinals) != expected_count or ordinals != sorted(set(ordinals)) or not ordinals or ordinals[0] < 0:
+            raise ValueError("Invalid selection of source raster ordinals")
+        batches = list(_select_expressions(ordinals))
+    else:
+        batches = [(None, expected_count)]
+
+    for expr, count in batches:
+        prefix = f"[0:v:0]select={expr}," if expr is not None else "[0:v:0]"
+        graph = f"{prefix}split=2[s1][s2];[s1]scale={width}:{height},format=rgb24[ro];[s2]scale={width}:{height},format=bgr24[bo]"
+        with NamedTemporaryFile(suffix=".bgr24", delete=False) as tmp:
+            bgr_path = Path(tmp.name)
+        try:
+            cmd = [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-xerror",
+                "-threads",
+                "1",
+                "-filter_threads",
+                "1",
+                "-noautorotate",
+                "-i",
+                str(video_path),
+                "-filter_complex",
+                graph,
+                "-map",
+                "[ro]",
+                "-fps_mode",
+                "passthrough",
+                *(["-frames:v", str(count)] if expr is not None else []),
+                "-f",
+                "rawvideo",
+                "pipe:1",
+                "-map",
+                "[bo]",
+                "-fps_mode",
+                "passthrough",
+                *(["-frames:v", str(count)] if expr is not None else []),
+                "-f",
+                "rawvideo",
+                str(bgr_path),
+            ]
+            rgb_list = list(_read_rasters(cmd, count, width, height, length))
+            bgr_bytes = bgr_path.read_bytes()
+            if len(bgr_bytes) != count * length:
+                raise ValueError(f"Dual BGR stream length mismatch: expected {count * length}, got {len(bgr_bytes)}")
+            for idx, rgb_arr in enumerate(rgb_list):
+                bgr_arr = np.frombuffer(bgr_bytes, dtype=np.uint8, count=length, offset=idx * length).reshape(height, width, 3).copy()
+                yield rgb_arr, bgr_arr
+        finally:
+            bgr_path.unlink(missing_ok=True)
 
 
 def _read_rasters(cmd, expected_count, width, height, length):

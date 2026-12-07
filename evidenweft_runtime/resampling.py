@@ -276,7 +276,10 @@ def demand_inventory(video, source_binding, *, runtime_root, cache_dir, bounds_p
             continue
         else:
             ordinals = [row["frame"] for row in rows]
-            rasters, count = read_rasters(video, size, ordinals, storage / "relation" / "raster")
+            rasters, count = read_rasters(
+                video, size, ordinals, storage / "rasters", pix_fmt="bgr24",
+                fallback_dirs=(storage / "relation" / "raster", storage / "catalogue-pixels"),
+            )
             decoded_count += count
             snapshot, nominations_here, scopes = _measure(
                 video, stream, rows, engine, float("inf"), disabled_dimensions,
