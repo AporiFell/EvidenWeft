@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evidenweft-runtime"
-version = "0.7.0rc2"
+version = "0.7.0rc3"
 description = "Unified visual evidence runtime for VisuReach Integrated Candidate 01"
 readme = "README.md"
 license = {text = "Apache-2.0"}
