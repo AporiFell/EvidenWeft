@@ -8,6 +8,10 @@
 
 EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/dsh-visureach)，实验数据、协议锁与历史研究快照见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
 
+## 最新公开研究结果（非稳定版本声明）
+
+[BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) 记录了 CP04 完整产品在 7 项冻结任务、4 个视频来源上的 63 条正式观察（3 个产品）。VisuReach CP04 在其 21 次运行中均达到冻结事实完整覆盖与语义 CZ 条件，其中 19 次无观测到的工具错误。结果属于完整产品而非 EvidenWeft 单算法消融；不代表通用准确率或全面领先。真实视频仅有一段短片。详细协议、版本锁、局限性及 [Pareto diagnostics](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/PARETO_DIAGNOSTICS.json) 均见实验归档。当前 main 与研究候选保持区分。
+
 ---
 
 ## 核心能力
