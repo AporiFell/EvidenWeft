@@ -1,5 +1,7 @@
 # EvidenWeft
 
+<img align="right" src="assets/brand/logo.svg" width="104" alt="EvidenWeft logo" />
+
 **面向自主视频观察的可溯源视觉证据算法。**
 
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -107,3 +109,5 @@ flowchart LR
 - **引用与许可**：引用时请注明所使用的 [源码 Release / Tag](https://github.com/AporiFell/EvidenWeft/releases) 及对应 [Archive 实验记录](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)。本仓库代码采用 [Apache 2.0](LICENSE) 许可证开源。
 
 [历史研究源码快照 (`research-source-2026-12-01`)](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) · [实验记录与清单 (`records-2026-11-30`)](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [Archive 总索引](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)
+
+[Research branch registry](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/BRANCH_REGISTRY.md) · [Brand assets](assets/brand/)
