@@ -8,6 +8,10 @@
 
 EvidenWeft is an offline video evidence nomination and organization algorithm suite. It investigates which frames or local regions merit re-inspection, how evidence links should be composed across frames, and how every computation traces back to exact original source images. This repository hosts the core algorithm source code; the full DeepSeek Harness plugin lives in [VisuReach](https://github.com/AporiFell/dsh-visureach), and sanitized experimental results, protocol locks, and historical snapshots are archived in [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive).
 
+## Recent research evidence (not a stable release claim)
+
+[BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) records 63 formal observations across seven frozen tasks, four video sources and three complete products. VisuReach CP04 achieved full recorded fact coverage and semantic CZ in 21/21 runs, with zero observed tool errors in 19/21. This evaluates the integrated product, not EvidenWeft in isolation; it does not establish general accuracy or overall superiority. Real-footage coverage is limited to one short clip. See the protocol, version locks, limitations and [Pareto diagnostics](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/PARETO_DIAGNOSTICS.json). The default branch and research candidates remain distinct.
+
 ---
 
 ## Core Capabilities
