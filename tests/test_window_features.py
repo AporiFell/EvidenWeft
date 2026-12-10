@@ -30,6 +30,19 @@ class WindowFeatureReliabilityTests(unittest.TestCase):
             self.assertEqual([row["status"] for row in telemetry],
                              ["miss", "hit", "miss", "miss", "recovered"])
 
+    def test_existing_motion_is_read_only_and_rejects_corruption(self):
+        frames = [{"source_frame": 0, "pts": 100, "time_base": "1/1000"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = WindowFeatures(Path(tmp), 0, frames, (320, 180), "zlib", [])
+            self.assertIsNone(cache.existing_motion())
+            self.assertFalse(cache.prefix.parent.exists())
+            cache("motion", lambda: {1: {"dx": 2.5}})
+            self.assertEqual(cache.existing_motion(), {1: {"dx": 2.5}})
+            path = cache.prefix.with_name(cache.prefix.name + "-motion.zlib")
+            path.write_bytes(b"damaged")
+            self.assertIsNone(cache.existing_motion())
+            self.assertEqual(path.read_bytes(), b"damaged")
+
     def test_feature_cache_write_failure_is_observable(self):
         frames = [{"source_frame": 0, "pts": 0, "time_base": "1/1000"}]
         with tempfile.TemporaryDirectory() as tmp:

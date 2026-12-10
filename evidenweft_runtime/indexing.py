@@ -381,6 +381,7 @@ def _nominate_guarded_roi(
     ranking_scope: str,
     counts: Counter,
     motion_cache: dict | None = None,
+    global_motion: dict | None = None,
 ) -> tuple[dict[str, list], dict]:
     """Run D1-D6 over one window with global registration sharing and guarded ROI D1/D2/D3."""
     from if09_research import subjects
@@ -409,7 +410,10 @@ def _nominate_guarded_roi(
 
     need_motion = bool(requested & {"D2", "D4", "D5"})
     motion: dict[int, dict] = {}
-    if need_motion:
+    if need_motion and global_motion is not None:
+        motion = global_motion
+        counts["registration_cache_hits"] += len(motion)
+    elif need_motion:
         saved_motion = _load_reg_cache(motion_path)
         motion_dirty = False
         params = Parameters()
@@ -820,8 +824,13 @@ def index_demand_source(
                 else:
                     local.append(frame)
             if use_roi_local and (set(missing) & {"D1", "D2", "D3"}):
+                global_motion = None
+                if feature_storage != "off" and {"D2", "D4", "D5"}.intersection(missing):
+                    features = WindowFeatures(storage, window, frames, size, feature_storage, feature_telemetry)
+                    global_motion = features.existing_motion()
                 nominated, gm = _nominate_guarded_roi(
                     local, source, set(missing), roi_info, storage, window, "roi_local", counts, motion_cache=motion_cache,
+                    global_motion=global_motion,
                 )
                 guard_meta = gm
             elif feature_storage != "off" and set(missing) - {"D6"}:

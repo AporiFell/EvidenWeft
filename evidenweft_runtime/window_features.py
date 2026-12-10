@@ -17,8 +17,18 @@ class WindowFeatures:
         self.encoding = encoding
         self.telemetry = telemetry
 
+    def _path(self, name):
+        return self.prefix.with_name(f"{self.prefix.name}-{name}.{self.encoding}")
+
+    def existing_motion(self):
+        """Read global registration when present, otherwise let the ROI cache serve it."""
+        try:
+            return self.read(self._path("motion"), "motion", perf_counter_ns())
+        except (OSError, ValueError, zlib.error):
+            return None
+
     def __call__(self, name, compute):
-        path = self.prefix.with_name(f"{self.prefix.name}-{name}.{self.encoding}")
+        path = self._path(name)
         started = perf_counter_ns()
         try:
             return self.read(path, name, started)
