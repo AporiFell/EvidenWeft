@@ -1,5 +1,7 @@
 # EvidenWeft
 
+<img align="right" src="assets/brand/logo.svg" width="104" alt="EvidenWeft logo" />
+
 **A source-grounded video evidence engine for autonomous observation.**
 
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -107,3 +109,5 @@ Nominations capture verifiable observation rationales; geometric fitting and loc
 - **Citation & license**: When citing EvidenWeft, specify the [source Release / Tag](https://github.com/AporiFell/EvidenWeft/releases) and corresponding [Archive record](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md). Licensed under the [Apache License 2.0](LICENSE).
 
 [Historical Research Source Snapshot (`research-source-2026-12-01`)](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01) · [Experiment Records (`records-2026-11-30`)](https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30) · [Archive Index](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/INDEX.md)
+
+[Research branch registry](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/BRANCH_REGISTRY.md) · [Brand assets](assets/brand/)
