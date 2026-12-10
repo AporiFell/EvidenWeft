@@ -1,14 +1,22 @@
 # EvidenWeft
 
+**面向自主视频观察的可溯源视觉证据算法。**
+
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Stage 8](https://img.shields.io/badge/research-stage%208-5865F2)](https://github.com/AporiFell/EvidenWeft/releases/tag/modules-stage8)
 [![Archive](https://img.shields.io/badge/data-EvidenWeft%20Archive-2b7a4b)](https://github.com/AporiFell/EvidenWeft-Archive)
 
 [English](README_en.md) · [开发规则](AGENTS.md) · [工作流程](WORKFLOW.md) · [B0 基准配置](benchmark/B0.json) · [测试](tests/test_algorithm_surface.py)
 
 EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/dsh-visureach)，实验数据、协议锁与历史研究快照见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
 
----
+
+## 为什么需要 EvidenWeft？
+
+单纯挑选代表帧并不能证明一个事件发生过，更不能证明未观察到的事件一定没有发生。EvidenWeft 保留候选证据、提名理由及回源路径，服务于后续可核查的观察，而不是以计算结果取代真实观察。
+
+- **输入：** 视频源帧及其可追溯标识。
+- **输出：** 候选证据、比较依据、可检索关系及待查区间。
+- **使用方：** [VisuReach](https://github.com/AporiFell/dsh-visureach) 等观察系统，按需回源并继续核验。
 
 ## 核心能力
 
@@ -44,6 +52,11 @@ python -m p224_research.mcp_server --packet prepared.json --log calls.jsonl --wa
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"catalog_search","arguments":{"start":0,"end":5,"page_size":6}}}
 ```
 
+## 最新公开研究结果（非稳定版本声明）
+
+[BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) 记录了 CP04 完整产品在 7 项冻结任务、4 个视频来源上的 63 条正式观察（3 个产品）。VisuReach CP04 在其 21 次运行中均达到冻结事实完整覆盖与语义 CZ 条件，其中 19 次无观测到的工具错误。结果属于完整产品而非 EvidenWeft 单算法消融；不代表通用准确率或全面领先。真实视频仅有一段短片。详细协议、版本锁、局限性及 [Pareto diagnostics](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/PARETO_DIAGNOSTICS.json) 均见实验归档。当前 main 与研究候选保持区分。
+
+
 ## 架构与设计
 
 ```mermaid
@@ -60,7 +73,10 @@ flowchart LR
 
 提名表达可核查的观察理由，几何拟合与局部残差各自保留测量域和边界。波形与过渡括号用于导航，计算停止后仍可独立回溯源帧。共同局部结构、场景区分与物理对象身份分别需要独立证据，未知部分显式保留为未知。
 
-## 仓库目录
+## 源码目录（开发者参考）
+
+<details>
+<summary>展开完整模块地图</summary>
 
 | 路径 | 内容 |
 |---|---|
@@ -74,6 +90,8 @@ flowchart LR
 | [video_observer_offline060/](video_observer_offline060/) | 离线插件运行时锚点与 Vendored `P2_24` 对照；完整插件包由 VisuReach 维护 |
 | [benchmark/](benchmark/) · [tests/](tests/) | 通用 B0 验证器（[B0.json](benchmark/B0.json)）、素材清单脚本与公共算法接口单测 |
 | [AGENTS.md](AGENTS.md) · [WORKFLOW.md](WORKFLOW.md) · [requirements.txt](requirements.txt) | 仓库开发规范、离线评测与归档流程、Python 依赖锁定 |
+
+</details>
 
 ## 分支与归档关系
 

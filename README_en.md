@@ -1,14 +1,22 @@
 # EvidenWeft
 
+**A source-grounded video evidence engine for autonomous observation.**
+
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Stage 8](https://img.shields.io/badge/research-stage%208-5865F2)](https://github.com/AporiFell/EvidenWeft/releases/tag/modules-stage8)
 [![Archive](https://img.shields.io/badge/data-EvidenWeft%20Archive-2b7a4b)](https://github.com/AporiFell/EvidenWeft-Archive)
 
 [中文](README.md) · [Development Rules (AGENTS)](AGENTS.md) · [Workflow](WORKFLOW.md) · [B0 Config](benchmark/B0.json) · [Tests](tests/test_algorithm_surface.py)
 
 EvidenWeft is an offline video evidence nomination and organization algorithm suite. It investigates which frames or local regions merit re-inspection, how evidence links should be composed across frames, and how every computation traces back to exact original source images. This repository hosts the core algorithm source code; the full DeepSeek Harness plugin lives in [VisuReach](https://github.com/AporiFell/dsh-visureach), and sanitized experimental results, protocol locks, and historical snapshots are archived in [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive).
 
----
+
+## Why EvidenWeft?
+
+A frame selector alone cannot establish that an event occurred or that an apparently absent event did not occur. EvidenWeft organizes candidate evidence, records why each observation is relevant, and preserves a route back to the source. It is designed for subsequent inspection rather than replacing observation with an unverified summary.
+
+- **Input:** decoded video frames and their source identifiers.
+- **Output:** evidence candidates, comparison rationale, searchable relations and intervals for further investigation.
+- **Consumer:** an observation system such as [VisuReach](https://github.com/AporiFell/dsh-visureach), which decides when to retrieve original evidence.
 
 ## Core Capabilities
 
@@ -44,6 +52,11 @@ A client can send single-line JSON-RPC requests for candidate metadata within th
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"catalog_search","arguments":{"start":0,"end":5,"page_size":6}}}
 ```
 
+## Recent research evidence (not a stable release claim)
+
+[BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) records 63 formal observations across seven frozen tasks, four video sources and three complete products. VisuReach CP04 achieved full recorded fact coverage and semantic CZ in 21/21 runs, with zero observed tool errors in 19/21. This evaluates the integrated product, not EvidenWeft in isolation; it does not establish general accuracy or overall superiority. Real-footage coverage is limited to one short clip. See the protocol, version locks, limitations and [Pareto diagnostics](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/PARETO_DIAGNOSTICS.json). The default branch and research candidates remain distinct.
+
+
 ## Architecture
 
 ```mermaid
@@ -60,7 +73,10 @@ flowchart LR
 
 Nominations capture verifiable observation rationales; geometric fitting and local residuals maintain their own measurement domains and scope limits. Waveforms and transitional brackets guide navigation without preventing independent source re-reads after computation stops. Shared local structure, scene distinctions, and physical object identity each require separate evidence, with unverified spans kept explicitly unknown.
 
-## Repository Structure
+## Source layout (developer reference)
+
+<details>
+<summary>Expand detailed module map</summary>
 
 | Path | Contents |
 |---|---|
@@ -74,6 +90,8 @@ Nominations capture verifiable observation rationales; geometric fitting and loc
 | [video_observer_offline060/](video_observer_offline060/) | Offline plugin runtime anchors and vendored `P2_24` reference; full installable bundle lives in VisuReach |
 | [benchmark/](benchmark/) · [tests/](tests/) | General B0 verifier ([B0.json](benchmark/B0.json)), vault/inventory scripts, and public surface tests |
 | [AGENTS.md](AGENTS.md) · [WORKFLOW.md](WORKFLOW.md) · [requirements.txt](requirements.txt) | Development rules, offline evaluation/archiving workflow, and pinned Python dependencies |
+
+</details>
 
 ## Branches & Archive
 
