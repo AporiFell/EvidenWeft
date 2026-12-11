@@ -59,6 +59,8 @@ python -m p224_research.mcp_server --packet prepared.json --log calls.jsonl --wa
 [BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) 记录了 CP04 完整产品在 7 项冻结任务、4 个视频来源上的 63 条正式观察（3 个产品）。VisuReach CP04 在其 21 次运行中均达到冻结事实完整覆盖与语义 CZ 条件，其中 19 次无观测到的工具错误。结果属于完整产品而非 EvidenWeft 单算法消融；不代表通用准确率或全面领先。真实视频仅有一段短片。详细协议、版本锁、局限性及 [Pareto diagnostics](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/PARETO_DIAGNOSTICS.json) 均见实验归档。当前 main 与研究候选保持区分。
 
 
+**复现边界：** BM02 除工具耗时外的耗时受网络波动及服务端、宿主等因素影响，仅供参考；工具耗时单独计量，但仍受负载与硬件影响。性能数据仅代表记录条件下的相对表现，不保证模型侧与硬件侧复现或跨环境排序一致。算法侧在输入、版本、依赖、配置及状态匹配的已记录确定性回归与固定请求重放范围内支持复跑验证，不保证跨环境逐位一致。[完整复现与解读说明](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/REPRODUCIBILITY.md#中文)。
+
 ## 架构与设计
 
 ```mermaid
