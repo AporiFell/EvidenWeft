@@ -18,6 +18,7 @@ import numpy as np
 
 from p1.core import Parameters
 from .clock import frame_id, probe_source, raster_stream
+from .window_admission import d5_parallel_admission
 from .window_budget import cgroup_memory_headroom, d5_parallel_budget
 
 ALL_DIMENSIONS = ("D1", "D2", "D3", "D4", "D5", "D6")
@@ -842,10 +843,7 @@ def index_demand_source(
             and not WindowFeatures(storage, window, frames, size, feature_storage, []).path("foreground").exists()
             for window, frames in groups.items()
         )
-    if parallel:
-        # Decide before preparing work or constructing the two-worker pool.
-        available = cgroup_memory_headroom()
-        parallel = available is not None and available >= d5_parallel_budget(groups, size, dual_formats)
+    required = d5_parallel_budget(groups, size, dual_formats) if parallel else None
 
     def plans():
         for window, frames in groups.items():
@@ -905,7 +903,10 @@ def index_demand_source(
     def if_missing(plan):
         return analyze(plan) if plan.missing else ({}, None, None)
 
-    with closing(_ordered_window_results(plans(), if_missing, parallel)) as ordered:
+    # Hold the speculative lease until ordered workers have joined, including on
+    # failure. Raster retention and catalogue assembly are common to serial work.
+    with (d5_parallel_admission(required, cgroup_memory_headroom) as parallel,
+          closing(_ordered_window_results(plans(), if_missing, parallel)) as ordered):
         for plan, (nominated, meta, deferred) in ordered:
             if deferred is not None:
                 deferred.publish()
