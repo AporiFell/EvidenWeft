@@ -8,7 +8,7 @@ from .demand import write_bytes_atomic
 
 
 class WindowFeatures:
-    def __init__(self, storage, window, frames, size, encoding, telemetry):
+    def __init__(self, storage, window, frames, size, encoding, telemetry, *, defer_writes=False):
         # The parent cache is already bound to source, runtime and decoder identity.
         # The exact supporting clock still matters: local sample indices address this window.
         addresses = [(r["source_frame"], r["pts"], r["time_base"]) for r in frames]
@@ -16,9 +16,13 @@ class WindowFeatures:
         self.prefix = storage / "features" / f"{window}-{support}"
         self.encoding = encoding
         self.telemetry = telemetry
+        self.pending = [] if defer_writes else None
+
+    def path(self, name):
+        return self.prefix.with_name(f"{self.prefix.name}-{name}.{self.encoding}")
 
     def __call__(self, name, compute):
-        path = self.prefix.with_name(f"{self.prefix.name}-{name}.{self.encoding}")
+        path = self.path(name)
         started = perf_counter_ns()
         try:
             return self.read(path, name, started)
@@ -31,13 +35,25 @@ class WindowFeatures:
         after_compute = perf_counter_ns()
         body = json.dumps(value, separators=(",", ":"), allow_nan=False).encode()
         raw = zlib.compress(body, 1) if self.encoding == "zlib" else body
-        write_bytes_atomic(path, sha256(raw).digest() + raw)
-        self.telemetry.append({"feature": name, "status": state,
-                               "read_ns": before_compute - started,
-                               "compute_ns": after_compute - before_compute,
-                               "encode_write_ns": perf_counter_ns() - after_compute,
-                               "bytes": len(raw) + 32})
+        payload = sha256(raw).digest() + raw
+        record = {"feature": name, "status": state,
+                  "read_ns": before_compute - started,
+                  "compute_ns": after_compute - before_compute,
+                  "encode_write_ns": 0, "bytes": len(payload)}
+        if self.pending is None:
+            write_bytes_atomic(path, payload)
+        else:
+            self.pending.append((path, payload, record))
+        record["encode_write_ns"] = perf_counter_ns() - after_compute
+        self.telemetry.append(record)
         return value
+
+    def publish(self):
+        for path, payload, record in self.pending:
+            started = perf_counter_ns()
+            write_bytes_atomic(path, payload)
+            record["encode_write_ns"] += perf_counter_ns() - started
+        self.pending.clear()
 
     def read(self, path, name, started):
         data = path.read_bytes()

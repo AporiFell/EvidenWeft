@@ -1,6 +1,8 @@
 """Full-source and sampled D1-D6 indexing with real source clocks and independent dimension control."""
 
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 import json
 import math
 import os
@@ -8,6 +10,7 @@ from pathlib import Path
 from shutil import copyfile
 import sys
 from time import perf_counter
+from typing import NamedTuple
 from unittest.mock import patch
 
 import cv2
@@ -716,6 +719,50 @@ def _nominate_guarded_roi(
     return out_dict, {"guard_analysis_xywh": guard_xywh, "support_neighborhood_px": max_pad, "closure_expansions": closure_expansions}
 
 
+class _DemandWindow(NamedTuple):
+    window: int
+    frames: list
+    ordinals: list
+    receipts: dict
+    rows: dict
+    missing: list
+    rasters: dict
+    visual: bool
+
+
+def _ordered_window_results(plans, analyze, parallel):
+    if not parallel:
+        for plan in plans:
+            yield plan, analyze(plan)
+        return
+
+    pending = deque()
+    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="d5-window") as executor:
+        def take():
+            plan, future = pending.popleft()
+            return plan, future.result()
+
+        try:
+            while True:
+                if len(pending) == 2:
+                    yield take()
+                try:
+                    plan = next(plans)
+                except StopIteration:
+                    break
+                except Exception:
+                    # Earlier results and failures retain their serial order.
+                    while pending:
+                        yield take()
+                    raise
+                pending.append((plan, executor.submit(analyze, plan)))
+            while pending:
+                yield take()
+        finally:
+            for _, future in pending:
+                future.cancel()
+
+
 def index_demand_source(
     video_path, out_dir, *, runtime_root, source_binding, dimensions, bounds_pts=None,
     cache_dir=None, include_wave=False, keep_analysis=False,
@@ -781,73 +828,106 @@ def index_demand_source(
     if feature_storage != "off":
         from .window_features import WindowFeatures
 
-    for window, frames in groups.items():
-        receipts = {}
-        for d in dimensions:
-            if use_roi_local and d in ("D1", "D2", "D3"):
-                receipts[d] = storage / "nominations" / f"roi-{roi_info['roi_digest']}-{window}-{d}.json"
-            else:
-                receipts[d] = storage / "nominations" / f"{window}-{d}.json"
-        supported.extend(row["pts"] for row in frames)
-        ordinals = [row["source_frame"] for row in frames]
-        rows = {}
-        for d, path in receipts.items():
-            if path.is_file():
-                try:
-                    rows[d] = json.loads(path.read_text(encoding="utf-8"))
-                except (OSError, json.JSONDecodeError, ValueError):
-                    counts["corrupt_nomination_files_discarded"] += 1
-                    path.unlink(missing_ok=True)
-        missing = [d for d in dimensions if d not in rows]
-        visual = bool(set(missing) - {"D6"}) or keep_analysis
-        rasters = {}
-        counts["dimension_windows_reused"] += len(rows)
-        if missing:
-            if visual:
+    # Research mode is opt-in. Hot, mixed, ROI and oversized windows use the
+    # original serial path. The bound controls concurrent work, not support.
+    parallel = (os.environ.get("EVIDENWEFT_D5_WINDOW_WORKERS") == "2"
+                and dimensions == ("D5",) and roi is None and not keep_analysis
+                and feature_storage != "off" and len(groups) > 1
+                and all(len(frames) * size[0] * size[1] <= 20_000_000
+                        for frames in groups.values()))
+    if parallel:
+        parallel = all(
+            not (storage / "nominations" / f"{window}-D5.json").exists()
+            and not WindowFeatures(storage, window, frames, size, feature_storage, []).path("foreground").exists()
+            for window, frames in groups.items()
+        )
+
+    def plans():
+        for window, frames in groups.items():
+            receipts = {}
+            for d in dimensions:
+                if use_roi_local and d in ("D1", "D2", "D3"):
+                    receipts[d] = storage / "nominations" / f"roi-{roi_info['roi_digest']}-{window}-{d}.json"
+                else:
+                    receipts[d] = storage / "nominations" / f"{window}-{d}.json"
+            supported.extend(row["pts"] for row in frames)
+            ordinals = [row["source_frame"] for row in frames]
+            rows = {}
+            for d, path in receipts.items():
+                if path.is_file():
+                    try:
+                        rows[d] = json.loads(path.read_text(encoding="utf-8"))
+                    except (OSError, json.JSONDecodeError, ValueError):
+                        counts["corrupt_nomination_files_discarded"] += 1
+                        path.unlink(missing_ok=True)
+            missing = [d for d in dimensions if d not in rows]
+            visual = bool(set(missing) - {"D6"}) or keep_analysis
+            rasters = {}
+            counts["dimension_windows_reused"] += len(rows)
+            if missing and visual:
                 rasters, decoded = read_rasters(
                     video_path, size, ordinals, storage / "rasters", pix_fmt="rgb24",
                     shared_pool=raster_pool, fallback_dirs=(storage / "catalogue-pixels", storage / "relation" / "raster"),
                     dual_formats=dual_formats,
                 )
                 counts["raster_emitted_by_decoder"] += decoded
-            local = []
-            for frame in frames:
-                if visual:
-                    sf = frame["source_frame"]
-                    bgr = cv2.cvtColor(rasters[sf], cv2.COLOR_RGB2BGR)
-                    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-                    local.append(frame | {"rgb": bgr, "gray": gray} | quality(gray))
-                else:
-                    local.append(frame)
-            if use_roi_local and (set(missing) & {"D1", "D2", "D3"}):
-                nominated, gm = _nominate_guarded_roi(
-                    local, source, set(missing), roi_info, storage, window, "roi_local", counts, motion_cache=motion_cache,
-                )
-                guard_meta = gm
-            elif feature_storage != "off" and set(missing) - {"D6"}:
-                resolve_feature = WindowFeatures(storage, window, frames, size, feature_storage, feature_telemetry)
-                nominated, _, _ = nominate(local, source, requested=missing, feature=resolve_feature)
+            yield _DemandWindow(window, frames, ordinals, receipts, rows, missing, rasters, visual)
+
+    def analyze(plan):
+        local = []
+        for frame in plan.frames:
+            if plan.visual:
+                sf = frame["source_frame"]
+                bgr = cv2.cvtColor(plan.rasters[sf], cv2.COLOR_RGB2BGR)
+                gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+                local.append(frame | {"rgb": bgr, "gray": gray} | quality(gray))
             else:
-                nominated, _, _ = nominate(local, source, requested=missing)
-            for d in missing:
-                rows[d] = [reason | {"sample": ordinals[reason["sample"]], "analysis_window": window}
+                local.append(frame)
+        if use_roi_local and (set(plan.missing) & {"D1", "D2", "D3"}):
+            nominated, meta = _nominate_guarded_roi(
+                local, source, set(plan.missing), roi_info, storage, plan.window,
+                "roi_local", counts, motion_cache=motion_cache,
+            )
+            return nominated, meta, None
+        if feature_storage != "off" and set(plan.missing) - {"D6"}:
+            resolver = WindowFeatures(storage, plan.window, plan.frames, size, feature_storage,
+                                      [] if parallel else feature_telemetry, defer_writes=parallel)
+            nominated, _, _ = nominate(local, source, requested=plan.missing, feature=resolver)
+            return nominated, None, resolver if parallel else None
+        nominated, _, _ = nominate(local, source, requested=plan.missing)
+        return nominated, None, None
+
+    def if_missing(plan):
+        return analyze(plan) if plan.missing else ({}, None, None)
+
+    with closing(_ordered_window_results(plans(), if_missing, parallel)) as ordered:
+        for plan, (nominated, meta, deferred) in ordered:
+            if deferred is not None:
+                deferred.publish()
+                feature_telemetry.extend(deferred.telemetry)
+            if meta is not None:
+                guard_meta = meta
+            rows, rasters = plan.rows, plan.rasters
+            for d in plan.missing:
+                rows[d] = [reason | {"sample": plan.ordinals[reason["sample"]], "analysis_window": plan.window}
                            for reason in nominated[d]]
-                write_json(receipts[d], rows[d])
-            counts["dimension_windows_computed"] += len(missing)
-        for d in dimensions:
-            combined[d].extend(reason for reason in rows[d] if lo <= f[reason["sample"]]["pts"] <= hi)
-        if keep_analysis:
-            wanted = sorted({reason["sample"] for records in rows.values() for reason in records
-                             if lo <= f[reason["sample"]]["pts"] <= hi})
-            if not rasters:
-                rasters, decoded = read_rasters(
-                    video_path, size, wanted, storage / "rasters", pix_fmt="rgb24",
-                    shared_pool=raster_pool, fallback_dirs=(storage / "catalogue-pixels", storage / "relation" / "raster"),
-                )
-                counts["raster_emitted_by_decoder"] += decoded
-            for ordinal in wanted:
-                if not cv2.imwrite(str(analysis_dir / f"{ordinal}.png"), cv2.cvtColor(rasters[ordinal], cv2.COLOR_RGB2BGR)):
-                    raise OSError(f"Could not persist analysis raster {ordinal}")
+                write_json(plan.receipts[d], rows[d])
+            if plan.missing:
+                counts["dimension_windows_computed"] += len(plan.missing)
+            for d in dimensions:
+                combined[d].extend(reason for reason in rows[d] if lo <= f[reason["sample"]]["pts"] <= hi)
+            if keep_analysis:
+                wanted = sorted({reason["sample"] for records in rows.values() for reason in records
+                                 if lo <= f[reason["sample"]]["pts"] <= hi})
+                if not rasters:
+                    rasters, decoded = read_rasters(
+                        video_path, size, wanted, storage / "rasters", pix_fmt="rgb24",
+                        shared_pool=raster_pool, fallback_dirs=(storage / "catalogue-pixels", storage / "relation" / "raster"),
+                    )
+                    counts["raster_emitted_by_decoder"] += decoded
+                for ordinal in wanted:
+                    if not cv2.imwrite(str(analysis_dir / f"{ordinal}.png"), cv2.cvtColor(rasters[ordinal], cv2.COLOR_RGB2BGR)):
+                        raise OSError(f"Could not persist analysis raster {ordinal}")
 
     library = merge(f, source, combined)
     references = {r["frame_id"]: {
