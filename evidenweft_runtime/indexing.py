@@ -18,6 +18,7 @@ import numpy as np
 
 from p1.core import Parameters
 from .clock import frame_id, probe_source, raster_stream
+from .window_budget import cgroup_memory_headroom, d5_parallel_budget
 
 ALL_DIMENSIONS = ("D1", "D2", "D3", "D4", "D5", "D6")
 
@@ -841,6 +842,10 @@ def index_demand_source(
             and not WindowFeatures(storage, window, frames, size, feature_storage, []).path("foreground").exists()
             for window, frames in groups.items()
         )
+    if parallel:
+        # Decide before preparing work or constructing the two-worker pool.
+        available = cgroup_memory_headroom()
+        parallel = available is not None and available >= d5_parallel_budget(groups, size, dual_formats)
 
     def plans():
         for window, frames in groups.items():
