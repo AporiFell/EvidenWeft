@@ -803,29 +803,55 @@ def index_demand_source(
         rasters = {}
         counts["dimension_windows_reused"] += len(rows)
         if missing:
-            if visual:
+            from . import registered_support
+            from if16_research import nominate as engine
+            from if16_research.common import RULES, frame_key
+
+            global_fg = (feature_storage != "off" and not use_roi_local
+                         and bool(set(missing) & {"D1", "D3", "D5"})
+                         and registered_support.compatible(engine.__file__))
+            defer_pixels = (global_fg and not keep_analysis
+                            and set(missing) <= {"D1", "D3", "D6"})
+
+            def pixels():
+                nonlocal rasters
                 rasters, decoded = read_rasters(
                     video_path, size, ordinals, storage / "rasters", pix_fmt="rgb24",
                     shared_pool=raster_pool, fallback_dirs=(storage / "catalogue-pixels", storage / "relation" / "raster"),
                     dual_formats=dual_formats,
                 )
                 counts["raster_emitted_by_decoder"] += decoded
-            local = []
-            for frame in frames:
-                if visual:
-                    sf = frame["source_frame"]
-                    bgr = cv2.cvtColor(rasters[sf], cv2.COLOR_RGB2BGR)
+                result = []
+                for frame in frames:
+                    bgr = cv2.cvtColor(rasters[frame["source_frame"]], cv2.COLOR_RGB2BGR)
                     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-                    local.append(frame | {"rgb": bgr, "gray": gray} | quality(gray))
-                else:
-                    local.append(frame)
+                    result.append(frame | {"rgb": bgr, "gray": gray} | quality(gray))
+                return result
+
+            local = pixels() if visual and not defer_pixels else frames
             if use_roi_local and (set(missing) & {"D1", "D2", "D3"}):
                 nominated, gm = _nominate_guarded_roi(
                     local, source, set(missing), roi_info, storage, window, "roi_local", counts, motion_cache=motion_cache,
                 )
                 guard_meta = gm
             elif feature_storage != "off" and set(missing) - {"D6"}:
-                resolve_feature = WindowFeatures(storage, window, frames, size, feature_storage, feature_telemetry)
+                cache = WindowFeatures(storage, window, frames, size, feature_storage, feature_telemetry)
+
+                def resolve_feature(name, compute):
+                    if name != "foreground" or not global_fg:
+                        return cache(name, compute)
+                    stats = Counter()
+
+                    def produce():
+                        keys = [frame_key(source, f) for f in frames]
+                        return registered_support.foreground(
+                            pixels() if defer_pixels else local, keys, RULES["local"], stats)
+
+                    value = cache(name, produce)
+                    feature_telemetry[-1]["support_work"] = dict(stats)
+                    feature_telemetry[-1]["raster_nodes"] = len(frames) if rasters else 0
+                    return value
+
                 nominated, _, _ = nominate(local, source, requested=missing, feature=resolve_feature)
             else:
                 nominated, _, _ = nominate(local, source, requested=missing)

@@ -88,3 +88,9 @@ M5 研究链可在公共真实 PTS 衔接两个或三个已有比较根，验证
 ## CR-08 需求计算候选
 
 `demand.bind_source` 提供真实帧时钟和完整源地址池。原窗口 D1–D6 投影、CL 字段与关系计算按明确请求生成。作用域裁剪沿用原时钟和原窗口。R3/R4 共享同一端点跟踪与位移组缓存。CR-06 稀疏重算与原始上下文测量保留独立语义。全量参考入口仍可显式执行。VisuReach 的 `docs/cr08` 保存运行绑定、依赖及验收说明。
+
+## VR-ARCH-001 · CP04 全局窗研究分支
+
+由 323df669 分出。VisuReach 6466eebe 仍拥有源绑定、工具、目录和原图交付。开启 json 或 zlib 窗特征时，EvidenWeft 在固定提名模块摘要、OpenCV 5.0.0 与 NumPy 2.5.5 下采用新的全局前景执行图。颜色按最后一个可能消费者释放，配准接受集合决定有效域，两组排序后的反向配对产生精确中心两秩。只需要 D1/D3 和可选的 D6 时，时钟和已有特征足够提名，像素按缺失情况再读。保留完整比较序列、弃权、边缘参照和像素回源。局部排名、全源离线入口、原始上下文权重与关系路径继续独立。研究实现不引入窗口并行，不改变 CP04 或 B0 冻结版本。
+
+VR-ARCH-001 的设计、完整产品重放与限制见 EvidenWeft-Archive 同名研究分支的 bm02/research/architecture/VR-ARCH-001。先设置 EVIDENWEFT_VISUREACH_RUNTIME 指向冻结产品的 video_observer_offline060，再运行 python -m unittest discover -s tests -v。
