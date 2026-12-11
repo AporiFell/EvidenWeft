@@ -59,6 +59,8 @@ A client can send single-line JSON-RPC requests for candidate metadata within th
 [BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) records 63 formal observations across seven frozen tasks, four video sources and three complete products. VisuReach CP04 achieved full recorded fact coverage and semantic CZ in 21/21 runs, with zero observed tool errors in 19/21. This evaluates the integrated product, not EvidenWeft in isolation; it does not establish general accuracy or overall superiority. Real-footage coverage is limited to one short clip. See the protocol, version locks, limitations and [Pareto diagnostics](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/PARETO_DIAGNOSTICS.json). The default branch and research candidates remain distinct.
 
 
+**Reproducibility boundary:** BM02 non-tool elapsed times are reference-only because of network fluctuations and provider/host effects; tool wall time is separately measured but workload- and hardware-dependent. Performance metrics describe relative results under recorded conditions only. Model-side and hardware-side reproducibility, including cross-environment rankings, are not guaranteed. Algorithm-side reproducibility is supported for documented deterministic regression and fixed-request replay with matched inputs, versions, dependencies, configuration and state; this does not guarantee bitwise equivalence across environments. [Full reproducibility policy](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/REPRODUCIBILITY.md).
+
 ## Architecture
 
 ```mermaid
