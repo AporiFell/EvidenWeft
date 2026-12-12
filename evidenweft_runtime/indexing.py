@@ -722,7 +722,7 @@ def index_demand_source(
     roi=None, ranking_scope="global_filtered", shared_rasters=None, shared_grays=None, motion_cache=None,
     dual_formats=False, feature_storage="off",
 ):
-    """Project nominations from complete original windows onto the requested PTS."""
+    """Project sufficiently supported nominations from original window clocks onto the requested PTS."""
     from .demand import coverage, read_rasters, roi_to_analysis, select_bounds, support_windows, write_json
     from .clock import frame_id
     from p1.core import quality
@@ -778,6 +778,7 @@ def index_demand_source(
     if feature_storage not in ("off", "json", "zlib"):
         raise ValueError("Unknown feature storage format")
     feature_telemetry = []
+    projections = []
     if feature_storage != "off":
         from .window_features import WindowFeatures
 
@@ -788,7 +789,7 @@ def index_demand_source(
                 receipts[d] = storage / "nominations" / f"roi-{roi_info['roi_digest']}-{window}-{d}.json"
             else:
                 receipts[d] = storage / "nominations" / f"{window}-{d}.json"
-        supported.extend(row["pts"] for row in frames)
+        projection = None
         ordinals = [row["source_frame"] for row in frames]
         rows = {}
         for d, path in receipts.items():
@@ -828,8 +829,19 @@ def index_demand_source(
                     result.append(frame | {"rgb": bgr, "gray": gray} | quality(gray))
                 return result
 
-            local = pixels() if visual and not defer_pixels else frames
-            if use_roi_local and (set(missing) & {"D1", "D2", "D3"}):
+            if (global_fg and not keep_analysis and not dual_formats
+                    and set(missing) <= {"D1", "D3", "D5"}):
+                from . import partial_support
+                projection = partial_support.project(
+                    video_path, source, frames, window, (lo, hi), missing, storage, size,
+                    raster_pool, feature_storage, feature_telemetry)
+            local = pixels() if visual and not defer_pixels and projection is None else frames
+            if projection is not None:
+                nominated, trace = projection
+                trace["full_dimensions"] = sorted(rows)
+                projections.append(trace)
+                counts["raster_emitted_by_decoder"] += trace["emitted"]
+            elif use_roi_local and (set(missing) & {"D1", "D2", "D3"}):
                 nominated, gm = _nominate_guarded_roi(
                     local, source, set(missing), roi_info, storage, window, "roi_local", counts, motion_cache=motion_cache,
                 )
@@ -858,8 +870,13 @@ def index_demand_source(
             for d in missing:
                 rows[d] = [reason | {"sample": ordinals[reason["sample"]], "analysis_window": window}
                            for reason in nominated[d]]
-                write_json(receipts[d], rows[d])
-            counts["dimension_windows_computed"] += len(missing)
+                if projection is None:
+                    write_json(receipts[d], rows[d])
+            counts["dimension_windows_computed" if projection is None else "dimension_projections"] += len(missing)
+        if projection is None or projection[1]["full_dimensions"]:
+            supported.extend(row["pts"] for row in frames)
+        else:
+            supported.extend(frames[i]["pts"] for i in projection[1]["support"])
         for d in dimensions:
             combined[d].extend(reason for reason in rows[d] if lo <= f[reason["sample"]]["pts"] <= hi)
         if keep_analysis:
@@ -941,6 +958,13 @@ def index_demand_source(
             cov_extra["support_neighborhood_px"] = 0
             cov_extra["global_shared_context"] = ["full_frame_global_computation"]
             cov_extra["outside_roi"] = "computed"
+    if projections:
+        receipt = dict(schema="partial-v1", source_sha256=stream["sha256"], time_base=stream["time_base"],
+                       requested_pts=[lo, hi], sufficient_pts=observed, windows=projections,
+                       reason_digest=partial_support.digest(combined), outside_output="uncomputed")
+        write_json(out / "partial-support.json", receipt)
+        cov_extra["partial_support"] = dict(schema="partial-v1", projections=len(projections),
+                                            digest=partial_support.digest(receipt))
     if feature_telemetry:
         write_json(out / "window-features.json", feature_telemetry)
     return {"coverage": coverage([lo, hi], supported, observed, **cov_extra),

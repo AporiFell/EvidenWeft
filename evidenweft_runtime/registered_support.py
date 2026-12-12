@@ -84,10 +84,10 @@ def _context(bg, candidates, pad):
                          context_image_distance=float(ds[nearest]))
 
 
-def foreground(fs, keys, cfg, stats):
+def foreground(fs, keys, cfg, stats, *, centers=None):
     from if16_research.nominate import register, regions
 
-    h, w = fs[0]["gray"].shape
+    h, w = fs[0 if centers is None else min(centers)]["gray"].shape
     taper = cv2.createHanningWindow((w, h), cv2.CV_32F)
     radius = cfg["neighbor_offset"]
     colors = {}
@@ -102,6 +102,8 @@ def foreground(fs, keys, cfg, stats):
     out = []
     for i, f in enumerate(fs):
         colors.pop(i-radius-1, None)
+        if centers is not None and i not in centers:
+            continue
         row = {"i": i, "state": "quality_abstention", "candidates": [], "comparisons": []}
         if f["sharpness"] < 8:
             out.append(row)

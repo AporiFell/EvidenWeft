@@ -94,3 +94,7 @@ M5 研究链可在公共真实 PTS 衔接两个或三个已有比较根，验证
 由 323df669 分出。VisuReach 6466eebe 仍拥有源绑定、工具、目录和原图交付。开启 json 或 zlib 窗特征时，EvidenWeft 在固定提名模块摘要、OpenCV 5.0.0 与 NumPy 2.5.5 下采用新的全局前景执行图。颜色按最后一个可能消费者释放，配准接受集合决定有效域，两组排序后的反向配对产生精确中心两秩。只需要 D1/D3 和可选的 D6 时，时钟和已有特征足够提名，像素按缺失情况再读。保留完整比较序列、弃权、边缘参照和像素回源。局部排名、全源离线入口、原始上下文权重与关系路径继续独立。研究实现不引入窗口并行，不改变 CP04 或 B0 冻结版本。
 
 VR-ARCH-001 的设计、完整产品重放与限制见 EvidenWeft-Archive 同名研究分支的 bm02/research/architecture/VR-ARCH-001。先设置 EVIDENWEFT_VISUREACH_RUNTIME 指向冻结产品的 video_observer_offline060，再运行 python -m unittest discover -s tests -v。
+
+## VR-ARCH-002 · 需求闭包与节点快照
+
+研究分支从 63710d57 的前景图出发。冻结 VisuReach 6466eebe 的全局 D1、D3、D5 需求在开启窗口特征的场景下可走 partial_support。先基于完整原时钟取排序上下文、间隙双端与内部、入向运动和配准支持，再按相同源与运行域补算缺失行。partial-v1 与旧维度完成记录隔离，只发布精确请求目录。显式设置 EVIDENWEFT_PARTIAL_REUSE=0 可在独立空缓存中消融跨请求的部分节点读写。保留原完整窗、局部排名、原生权重和直接回源路径。完整协议、固定回放、费用边界与负例见 EvidenWeft-Archive 的研究分支 research/vr-arch-002 下 bm02/research/architecture/VR-ARCH-002。沿用上一节的测试环境。没有升级冻结的正式版本。

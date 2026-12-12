@@ -185,8 +185,11 @@ def read_rasters(
     shared_pool: dict | None = None,
     fallback_dirs: tuple[str | Path, ...] = (),
     dual_formats: bool = False,
+    audit: dict | None = None,
 ):
     """Return exact analysis pixels from shared memory/batched-pak pool, decoding missing ordinals in a single FFmpeg pass."""
+    if audit is not None:
+        audit.update(memory=[], disk=[], decoder_output=[])
     if not ordinals:
         return {}, 0
     if pix_fmt not in ("bgr24", "rgb24"):
@@ -204,6 +207,8 @@ def read_rasters(
 
     if directory is None and not fallback_dirs:
         missing = [i for i in ordinals if _pool_get(pix_fmt, i) is None]
+        if audit is not None:
+            audit.update(memory=sorted(set(ordinals)-set(missing)), decoder_output=missing)
         if missing:
             if dual_formats:
                 for i, (rgb_arr, bgr_arr) in zip(missing, dual_raster_stream(video, size, len(missing), ordinals=missing), strict=True):
@@ -219,6 +224,8 @@ def read_rasters(
 
     # Check exact format on memory & disk first (legacy .raw + batched .pak)
     need_from_disk = {i for i in ordinals if _pool_get(pix_fmt, i) is None}
+    if audit is not None:
+        audit["memory"] = sorted(set(ordinals)-need_from_disk)
     for root in candidate_roots:
         if not need_from_disk:
             break
@@ -235,6 +242,8 @@ def read_rasters(
                     need_from_disk.discard(i)
 
     missing = sorted(need_from_disk)
+    if audit is not None:
+        audit.update(disk=sorted(set(ordinals)-need_from_disk-set(audit["memory"])), decoder_output=missing)
     if missing:
         if dual_formats and directory is not None:
             new_rgb: dict[int, np.ndarray] = {}
