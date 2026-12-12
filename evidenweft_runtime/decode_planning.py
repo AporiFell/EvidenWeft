@@ -102,7 +102,7 @@ def seek(video, size, index, key, indices, event):
     started = now()
     if not rgb_ok:
         raise ValueError("rgb")
-    if index.get("version") not in info.splitlines()[:3]:
+    if [line for line in info.splitlines() if line.startswith("ffmpeg version ")] != [index["version"]]:
         raise ValueError("version")
     stamps = [int(x) for x in re.findall(r" n:\s*\d+ pts:\s*(-?\d+)", info)]
     if re.findall(r"config in time_base: (\d+/\d+)", info) != [tb] or stamps != [pts[i] for i in indices]:
