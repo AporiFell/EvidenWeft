@@ -69,6 +69,35 @@ def _save(path, identity, fg, edges, trace):
     trace.update(memo_write_ns=now()-started, memo_bytes_written=len(body)+32)
 
 
+def _namespace(storage, window, keys, times, cfg, components, size):
+    identity = digest(["partial-v1", "global-rgb24", window, keys, times, cfg, components, size])
+    path = storage / "partial-v1" / (identity+".bin") if os.environ.get("EVIDENWEFT_PARTIAL_REUSE") != "0" else None
+    return identity, path
+
+
+def complete_motion(storage, window, source, local, size, compute, counts):
+    """Full motion feature miss only. Construct every edge in the vendor's order."""
+    from if16_research import nominate as engine
+
+    if not (storage/"partial-v1").is_dir() or not registered_support.compatible(engine.__file__):
+        return compute()
+    identity, path = _namespace(storage, window, [engine.frame_key(source, f) for f in local],
+                                [f["t"] for f in local], engine.RULES["local"], engine.COMPONENTS, size)
+    _, edges = _load(path, identity, {})
+    if not edges:
+        return compute()
+    metrics = {}
+    params = engine.Parameters()
+    for i in range(1, len(local)):
+        if i in edges:
+            metrics[i] = edges[i][2]
+            counts["motion_edges_reused_on_full_miss"] += 1
+        else:
+            metrics[i] = engine.pair_metrics(local[i-1]["gray"], local[i]["gray"], params)
+            counts["motion_edges_completed_on_full_miss"] += 1
+    return metrics
+
+
 def project(video, source, frames, window, bounds, dimensions, storage, size, pool, encoding, telemetry):
     """Return only the requested slice, or None to retain the complete feature path."""
     from if16_research import nominate as engine
@@ -83,8 +112,7 @@ def project(video, source, frames, window, bounds, dimensions, storage, size, po
     centers, pairs, support = closure(times, targets, dimensions, cfg)
     planned = now()
     # The enclosing product cache already includes runtime, vendor and decoder hashes.
-    identity = digest(["partial-v1", "global-rgb24", window, keys, times, cfg, engine.COMPONENTS, size])
-    path = storage / "partial-v1" / (identity+".bin") if os.environ.get("EVIDENWEFT_PARTIAL_REUSE") != "0" else None
+    identity, path = _namespace(storage, window, keys, times, cfg, engine.COMPONENTS, size)
     if len(targets) == n and (path is None or not path.exists()):
         return None
 
@@ -122,7 +150,7 @@ def project(video, source, frames, window, bounds, dimensions, storage, size, po
     rasters, emitted = read_rasters(video, size, ordinals, storage/"rasters", pix_fmt="rgb24",
                                     shared_pool=pool, audit=trace["source_ordinals"],
                                     fallback_dirs=(storage/"catalogue-pixels",
-                                                                    storage/"relation"/"raster"))
+                                                   storage/"relation"/"raster"))
     trace["emitted"] = emitted
     local = [dict(f) for f in frames]
     for i in reads:

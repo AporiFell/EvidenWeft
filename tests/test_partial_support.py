@@ -59,3 +59,27 @@ class PartialTests(TestCase):
             trace = {}
             self.assertEqual(_load(path, "a", trace), ({}, {}))
             self.assertTrue(trace["invalid_memo"])
+
+    def test_full_motion_completion(self):
+        from collections import Counter
+        from unittest.mock import patch
+        from evidenweft_runtime.partial_support import _namespace, complete_motion
+        _attach_runtime_paths(resolve_visureach_runtime())
+        from if16_research import nominate as engine
+
+        local = [dict(t=i/10, pts=i, time_base="1/10", source_frame=i, gray=i) for i in range(5)]
+        source = dict(sha256="f"*64)
+        size = (320, 180)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            key, path = _namespace(root, 0, [engine.frame_key(source, f) for f in local],
+                                   [f["t"] for f in local], engine.RULES["local"], engine.COMPONENTS, size)
+            _save(path, key, {}, {3: [20, 20, 3], 1: [20, 20, 1]}, {})
+            counts = Counter()
+            with patch("evidenweft_runtime.registered_support.compatible", return_value=True), patch.object(
+                    engine, "pair_metrics", side_effect=lambda a, b, p: b) as pair:
+                got = complete_motion(root, 0, source, local, size, lambda: None, counts)
+                self.assertEqual(list(got.items()), [(i, i) for i in range(1, 5)])
+                self.assertEqual([call.args[1] for call in pair.call_args_list], [2, 4])
+                self.assertIsNone(complete_motion(root, 1, source, local, size, lambda: None, counts))
+                self.assertEqual(counts["motion_edges_reused_on_full_miss"], 2)

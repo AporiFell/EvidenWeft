@@ -850,6 +850,9 @@ def index_demand_source(
                 cache = WindowFeatures(storage, window, frames, size, feature_storage, feature_telemetry)
 
                 def resolve_feature(name, compute):
+                    if name == "motion" and not use_roi_local and not dual_formats and not keep_analysis:
+                        from .partial_support import complete_motion
+                        return cache(name, lambda: complete_motion(storage, window, source, local, size, compute, counts))
                     if name != "foreground" or not global_fg:
                         return cache(name, compute)
                     stats = Counter()
