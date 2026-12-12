@@ -55,6 +55,35 @@ def partition(index, targets, mode):
     return groups
 
 
+def adaptive(index, targets):
+    """Shortest path on ordered misses. Costs are in equivalent decoded frames."""
+    if not targets:
+        return [], 0
+    n = len(targets)
+    keys = [predecessor(index, i) for i in targets]
+    costs = [0.0] + [float("inf")]*n
+    links = [None]*(n+1)
+    for stop, end in enumerate(targets, 1):
+        # Canonical ordinal prefix, including a dense group too large to buffer.
+        costs[stop] = 148 + end + 1
+        links[stop] = (0, 0)
+        for start in range(max(0, stop-256), stop):
+            key = keys[start]
+            if not key or index["pts"][key] <= 0:
+                continue
+            score = costs[start] + 148 + end-key+1 + 37 + 0.3*(stop-start)
+            if score < costs[stop]:
+                costs[stop] = score
+                links[stop] = (start, key)
+    plan = []
+    stop = n
+    while stop:
+        start, key = links[stop]
+        plan.append((key, targets[start:stop]))
+        stop = start
+    return plan[::-1], costs[n]
+
+
 def expression(pts, indices):
     pieces = []
     first = last = indices[0]
@@ -127,10 +156,14 @@ class Physical:
                 index = load_index(self.source, self.clock, size, os.getenv("EW_RGB_INDEX", ""))
             except (ValueError, OSError, KeyError, TypeError, IndexError):
                 trace["index_fallback"] = "missing_invalid_or_incompatible"
-        groups = [ordinals] if index is None else partition(index, ordinals, trace["mode"])
+        if index is None:
+            groups = [(0, ordinals)]
+        elif trace["mode"] == "E":
+            groups, trace["score"] = adaptive(index, ordinals)
+        else:
+            groups = [(predecessor(index, g[0]), g) for g in partition(index, ordinals, trace["mode"])]
         trace["planning_ns"] = now()-start
-        for group in groups:
-            key = predecessor(index, group[0]) if index else 0
+        for key, group in groups:
             event = dict(targets=group, key=key, verify_ns=0, route="ordinal")
             trace["segments"].append(event)
             if key and index["pts"][key] > 0:
