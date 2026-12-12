@@ -98,3 +98,7 @@ VR-ARCH-001 的设计、完整产品重放与限制见 EvidenWeft-Archive 同名
 ## VR-ARCH-002 · 需求闭包与节点快照
 
 研究分支从 63710d57 的前景图出发。冻结 VisuReach 6466eebe 的全局 D1、D3、D5 需求在开启窗口特征的场景下可走 partial_support。先基于完整原时钟取排序上下文、间隙双端与内部、入向运动和配准支持，再按相同源与运行域补算缺失行。partial-v1 与旧维度完成记录隔离，只发布精确请求目录。显式设置 EVIDENWEFT_PARTIAL_REUSE=0 可在独立空缓存中消融跨请求的部分节点读写。保留原完整窗、局部排名、原生权重和直接回源路径。完整协议、固定回放、费用边界与负例见 EvidenWeft-Archive 的研究分支 research/vr-arch-002 下 bm02/research/architecture/VR-ARCH-002。沿用上一节的测试环境。没有升级冻结的正式版本。
+
+## VR-ARCH-003 · 按授权需求规划物理解码
+
+独立研究分支 research/vr-arch-003-demand-aware-decode 从 78c21166（I）分出，不含 J。仅在原本已允许 partial-v1 的需求中批量准备窗口依赖，跨窗合并物理地址并在读取后分发。全局完整回退、原生属性与回源保持独立。默认 C 沿用原始顺序序号选择。研究开关 EW_DECODE_PLAN 的 D、G、E 需要 EW_RGB_INDEX 指向来自可信独立规范顺序解码的完整校验索引，生成器为同名 Archive 分支 bm02/research/architecture/VR-ARCH-003/reference.py。无索引保留顺序路径。索引不包含原图、提名或计划，只对锁定工具链有效。原始展示 PTS、时基与每个分析 RGB 的 SHA-256 均需验证后才能用定位结果，失败丢弃整段再按原序号读取。只接受同源产品隔离缓存。不能以定位成功、栅格存在或部分特征存在推断整窗完成。该研究未变更发布基准。测试环境沿用 ARCH-001。
