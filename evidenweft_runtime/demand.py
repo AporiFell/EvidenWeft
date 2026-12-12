@@ -114,7 +114,7 @@ def coverage(requested, supported, observed, **extra):
     }
 
 
-def _load_pak_ordinals(fmt_dir: Path, wanted_set: set[int], h: int, w: int, nbytes: int) -> dict[int, np.ndarray]:
+def _load_pak_ordinals(fmt_dir: Path, wanted_set: set[int], h: int, w: int, nbytes: int, *, checked=False) -> dict[int, np.ndarray]:
     found: dict[int, np.ndarray] = {}
     if not wanted_set or not fmt_dir.is_dir():
         return found
@@ -137,6 +137,8 @@ def _load_pak_ordinals(fmt_dir: Path, wanted_set: set[int], h: int, w: int, nbyt
                     raw = fh.read(nbytes)
                     if len(raw) != nbytes:
                         raise OSError("Truncated pak slice")
+                    if checked and idx_doc.get("sha256", {}).get(str(ordinal)) != sha256(raw).hexdigest():
+                        continue
                     found[ordinal] = np.frombuffer(raw, dtype=np.uint8).reshape(h, w, 3).copy()
                     wanted_set.discard(ordinal)
         except (OSError, json.JSONDecodeError, ValueError, KeyError, TypeError):
@@ -153,7 +155,7 @@ def _save_pak_batch(fmt_dir: Path, arrays_by_ordinal: dict[int, np.ndarray], nby
     pak_name = f"batch-{tag}.pak"
     pak_path = fmt_dir / pak_name
     tmp_pak = fmt_dir / f".{pak_name}.pending"
-    offsets = {}
+    offsets, hashes = {}, {}
     cursor = 0
     try:
         with tmp_pak.open("wb") as fh:
@@ -163,6 +165,7 @@ def _save_pak_batch(fmt_dir: Path, arrays_by_ordinal: dict[int, np.ndarray], nby
                     raise OSError("Unexpected frame byte count")
                 fh.write(raw)
                 offsets[str(ordinal)] = cursor
+                hashes[str(ordinal)] = sha256(raw).hexdigest()
                 cursor += nbytes
             fh.flush()
             os.fsync(fh.fileno())
@@ -171,7 +174,7 @@ def _save_pak_batch(fmt_dir: Path, arrays_by_ordinal: dict[int, np.ndarray], nby
         tmp_pak.unlink(missing_ok=True)
     write_bytes_atomic(
         fmt_dir / f"batch-{tag}.idx.json",
-        json.dumps({"pak": pak_name, "frame_bytes": nbytes, "offsets": offsets}, separators=(",", ":")).encode("utf-8"),
+        json.dumps({"pak": pak_name, "frame_bytes": nbytes, "offsets": offsets, "sha256": hashes}, separators=(",", ":")).encode("utf-8"),
     )
 
 
@@ -186,6 +189,7 @@ def read_rasters(
     fallback_dirs: tuple[str | Path, ...] = (),
     dual_formats: bool = False,
     audit: dict | None = None,
+    decoder=None,
 ):
     """Return exact analysis pixels from shared memory/batched-pak pool, decoding missing ordinals in a single FFmpeg pass."""
     if audit is not None:
@@ -231,10 +235,10 @@ def read_rasters(
             break
         fmt_dir = root / pix_fmt
         # 1) Batched pak lookup
-        for k, arr in _load_pak_ordinals(fmt_dir, need_from_disk, h, w, nbytes).items():
+        for k, arr in _load_pak_ordinals(fmt_dir, need_from_disk, h, w, nbytes, checked=decoder is not None).items():
             _pool_set(pix_fmt, k, arr)
         # 2) Legacy per-frame .raw lookup
-        if need_from_disk and fmt_dir.is_dir():
+        if decoder is None and need_from_disk and fmt_dir.is_dir():
             for i in list(need_from_disk):
                 raw_file = fmt_dir / f"{i}.raw"
                 if raw_file.is_file():
@@ -257,7 +261,7 @@ def read_rasters(
             _save_pak_batch(Path(directory) / "bgr24", new_bgr, nbytes)
         elif directory is not None:
             new_fmt: dict[int, np.ndarray] = {}
-            for i, img in zip(missing, raster_stream(video, size, len(missing), pix_fmt=pix_fmt, ordinals=missing), strict=True):
+            for i, img in zip(missing, (decoder or raster_stream)(video, size, len(missing), pix_fmt=pix_fmt, ordinals=missing), strict=True):
                 _pool_set(pix_fmt, i, img)
                 new_fmt[i] = img
             _save_pak_batch(Path(directory) / pix_fmt, new_fmt, nbytes)

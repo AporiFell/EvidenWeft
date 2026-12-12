@@ -10,7 +10,7 @@ import zlib
 import cv2
 
 from . import registered_support
-from .demand import read_rasters, write_bytes_atomic
+from .demand import write_bytes_atomic
 from .window_features import WindowFeatures
 
 
@@ -69,8 +69,8 @@ def _save(path, identity, fg, edges, trace):
     trace.update(memo_write_ns=now()-started, memo_bytes_written=len(body)+32)
 
 
-def project(video, source, frames, window, bounds, dimensions, storage, size, pool, encoding, telemetry):
-    """Return only the requested slice, or None to retain the complete feature path."""
+def prepare(source, frames, window, bounds, dimensions, storage, size, encoding, telemetry):
+    """Freeze the window-local closure before any physical read. None retains full execution."""
     from if16_research import nominate as engine
     from p1.core import quality
 
@@ -118,46 +118,48 @@ def project(video, source, frames, window, bounds, dimensions, storage, size, po
                  full_metric_hits=len(need_edges) if motion is not None else 0,
                  reads=sorted(reads), plan_ns=now()-start)
     ordinals = [frames[i]["source_frame"] for i in sorted(reads)]
-    trace["source_ordinals"] = {}
-    rasters, emitted = read_rasters(video, size, ordinals, storage/"rasters", pix_fmt="rgb24",
-                                    shared_pool=pool, audit=trace["source_ordinals"],
-                                    fallback_dirs=(storage/"catalogue-pixels",
-                                                                    storage/"relation"/"raster"))
-    trace["emitted"] = emitted
-    local = [dict(f) for f in frames]
-    for i in reads:
-        bgr = cv2.cvtColor(rasters[frames[i]["source_frame"]], cv2.COLOR_RGB2BGR)
-        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-        local[i].update(rgb=bgr, gray=gray, **quality(gray))
 
-    stats = Counter()
-    if missing:
-        for row in registered_support.foreground(local, keys, cfg, stats, centers=missing):
-            fg[row["i"]] = row
-    params = engine.Parameters()
-    for i in sorted(need_edges):
-        a, b = local[i-1:i+1]
-        metric = motion[i] if motion is not None else engine.pair_metrics(a["gray"], b["gray"], params)
-        edges[i] = [a["sharpness"], b["sharpness"], metric]
-    if path is not None and (missing or need_edges):
-        _save(path, identity, fg, edges, trace)
+    def finish(rasters, audit, timings):
+        trace["source_ordinals"] = audit
+        trace["emitted"] = len(audit["decoder_output"])
+        tick = now()
+        local = [dict(f) for f in frames]
+        for i in reads:
+            bgr = cv2.cvtColor(rasters[frames[i]["source_frame"]], cv2.COLOR_RGB2BGR)
+            gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+            local[i].update(rgb=bgr, gray=gray, **quality(gray))
 
-    # Keep original indices. Missing positions cannot participate in a retained reason.
-    rows = [{"i": i, "candidates": [], "comparisons": []} for i in range(n)]
-    for i in centers:
-        rows[i] = fg[i] if i in fg else inherited[i]
-    metrics = {}
-    for i in sorted(pairs):
-        left, right, metrics[i] = edges[i]
-        local[i-1]["sharpness"], local[i]["sharpness"] = left, right
-    # The pinned pair consumer reads only shape here. No invented image pixels.
-    local[0].setdefault("gray", SimpleNamespace(shape=(size[1], size[0])))
-    features = {"foreground": rows, "motion": metrics}
-    values, _, _ = engine.nominate(local, source, requested=dimensions,
-                                    feature=lambda name, compute: features[name])
-    reasons = {d: [r for r in values[d] if r["sample"] in targets] for d in dimensions}
-    trace.update(work=dict(stats), center_states=[rows[i]["state"] for i in sorted(centers)],
-                 states=dict(Counter(rows[i]["state"] for i in centers)),
-                 node_digest=digest([[rows[i] for i in sorted(centers)], [edges[i] for i in sorted(pairs)]]),
-                 roots=sorted({root for v in reasons.values() for r in v for root in r["evidence_root_ids"]}))
-    return reasons, trace
+        timings["conversion_ns"] += now()-tick
+        stats = Counter()
+        if missing:
+            for row in registered_support.foreground(local, keys, cfg, stats, centers=missing):
+                fg[row["i"]] = row
+        params = engine.Parameters()
+        for i in sorted(need_edges):
+            a, b = local[i-1:i+1]
+            metric = motion[i] if motion is not None else engine.pair_metrics(a["gray"], b["gray"], params)
+            edges[i] = [a["sharpness"], b["sharpness"], metric]
+        if path is not None and (missing or need_edges):
+            _save(path, identity, fg, edges, trace)
+
+        # Keep original indices. Missing positions cannot participate in a retained reason.
+        rows = [{"i": i, "candidates": [], "comparisons": []} for i in range(n)]
+        for i in centers:
+            rows[i] = fg[i] if i in fg else inherited[i]
+        metrics = {}
+        for i in sorted(pairs):
+            left, right, metrics[i] = edges[i]
+            local[i-1]["sharpness"], local[i]["sharpness"] = left, right
+        # The pinned pair consumer reads only shape here. No invented image pixels.
+        local[0].setdefault("gray", SimpleNamespace(shape=(size[1], size[0])))
+        features = {"foreground": rows, "motion": metrics}
+        values, _, _ = engine.nominate(local, source, requested=dimensions,
+                                        feature=lambda name, compute: features[name])
+        reasons = {d: [r for r in values[d] if r["sample"] in targets] for d in dimensions}
+        trace.update(work=dict(stats), center_states=[rows[i]["state"] for i in sorted(centers)],
+                     states=dict(Counter(rows[i]["state"] for i in centers)),
+                     node_digest=digest([[rows[i] for i in sorted(centers)], [edges[i] for i in sorted(pairs)]]),
+                     roots=sorted({root for v in reasons.values() for r in v for root in r["evidence_root_ids"]}))
+        return reasons, trace
+
+    return ordinals, finish

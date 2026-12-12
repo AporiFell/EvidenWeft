@@ -782,6 +782,11 @@ def index_demand_source(
     if feature_storage != "off":
         from .window_features import WindowFeatures
 
+    from . import decode_planning, partial_support, registered_support
+    from if16_research import nominate as engine
+
+    batch = {}
+    jobs = {}
     for window, frames in groups.items():
         receipts = {}
         for d in dimensions:
@@ -789,8 +794,6 @@ def index_demand_source(
                 receipts[d] = storage / "nominations" / f"roi-{roi_info['roi_digest']}-{window}-{d}.json"
             else:
                 receipts[d] = storage / "nominations" / f"{window}-{d}.json"
-        projection = None
-        ordinals = [row["source_frame"] for row in frames]
         rows = {}
         for d, path in receipts.items():
             if path.is_file():
@@ -800,12 +803,26 @@ def index_demand_source(
                     counts["corrupt_nomination_files_discarded"] += 1
                     path.unlink(missing_ok=True)
         missing = [d for d in dimensions if d not in rows]
+        jobs[window] = receipts, rows, missing
+        if (missing and feature_storage != "off" and not use_roi_local and not keep_analysis
+                and not dual_formats and set(missing) <= {"D1", "D3", "D5"}
+                and registered_support.compatible(engine.__file__)):
+            job = partial_support.prepare(source, frames, window, (lo, hi), missing, storage, size,
+                                          feature_storage, feature_telemetry)
+            if job is not None:
+                batch[window] = job
+
+    if batch:
+        physical = decode_planning.dispatch(video_path, source, clock, size, storage, raster_pool, batch)
+
+    for window, frames in groups.items():
+        receipts, rows, missing = jobs[window]
+        ordinals = [row["source_frame"] for row in frames]
+        projection = None
         visual = bool(set(missing) - {"D6"}) or keep_analysis
         rasters = {}
         counts["dimension_windows_reused"] += len(rows)
         if missing:
-            from . import registered_support
-            from if16_research import nominate as engine
             from if16_research.common import RULES, frame_key
 
             global_fg = (feature_storage != "off" and not use_roi_local
@@ -829,12 +846,8 @@ def index_demand_source(
                     result.append(frame | {"rgb": bgr, "gray": gray} | quality(gray))
                 return result
 
-            if (global_fg and not keep_analysis and not dual_formats
-                    and set(missing) <= {"D1", "D3", "D5"}):
-                from . import partial_support
-                projection = partial_support.project(
-                    video_path, source, frames, window, (lo, hi), missing, storage, size,
-                    raster_pool, feature_storage, feature_telemetry)
+            if window in batch:
+                projection = physical.finish(window, *batch.pop(window))
             local = pixels() if visual and not defer_pixels and projection is None else frames
             if projection is not None:
                 nominated, trace = projection
@@ -959,6 +972,7 @@ def index_demand_source(
             cov_extra["global_shared_context"] = ["full_frame_global_computation"]
             cov_extra["outside_roi"] = "computed"
     if projections:
+        write_json(out / "decode-plan.json", physical.trace)
         receipt = dict(schema="partial-v1", source_sha256=stream["sha256"], time_base=stream["time_base"],
                        requested_pts=[lo, hi], sufficient_pts=observed, windows=projections,
                        reason_digest=partial_support.digest(combined), outside_output="uncomputed")
