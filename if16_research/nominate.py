@@ -106,8 +106,8 @@ def foreground(fs, keys, cfg):
     return out
 
 
-def object_observations(out, fs, keys, fg, cfg):
-    for row in fg:
+def object_observations(out, fs, keys, fg, cfg, requested=("D1", "D3", "D5")):
+    for row in fg if {"D1", "D3"}.intersection(requested) else ():
         i=row["i"]
         for c in row["candidates"]:
             near=[q["i"] for q in fg[max(0,i-8):i+9] if q["i"]!=i and
@@ -115,15 +115,18 @@ def object_observations(out, fs, keys, fg, cfg):
                   any(subjects.dist_box(c["bbox"],other["bbox"])>=.35 for other in q["candidates"])]
             rank=c["local_strength"]/sqrt(1+len(near))
             support=[r["frame_id"] for r in row["comparisons"]]
-            out["D1"].append(proposal("D1","localized_visible_residual",i,[row["root"]],"registered_neighborhood",
+            if "D1" in requested:
+                out["D1"].append(proposal("D1","localized_visible_residual",i,[row["root"]],"registered_neighborhood",
                           support,rank,c["bbox"],nearby_overlap_samples=near,component=c,
                           identity=None,explanation="Image-space component measured against a registered temporal median."))
-            if "context_edge_xy" in c:
+            if "D3" in requested and "context_edge_xy" in c:
                 out["D3"].append(proposal("D3","component_near_repeatable_edge",i,[row["root"]],
                               "registered_neighborhood",support,rank/(1+c["context_image_distance"]/28),
                               c["bbox"],context_edge_xy=c["context_edge_xy"],
                               distance_px=c["context_image_distance"],physical_relation=None))
     # Visibility gaps are proposals with directly visible endpoints and explicit abstention.
+    if "D5" not in requested:
+        return
     qualifying=[r for r in fg if r["candidates"]]
     for left,right in zip(qualifying,qualifying[1:]):
         i,j=left["i"],right["i"]
@@ -146,7 +149,7 @@ def object_observations(out, fs, keys, fg, cfg):
                 gap_source_frame_ids=[keys[r["i"]] for r in valid], physical_identity=None))
 
 
-def pair_observations(out,fs,keys,old,motion,cfg):
+def pair_observations(out,fs,keys,old,motion,cfg,requested=("D2", "D4", "D5")):
     h,w=fs[0]["gray"].shape
     for i,m in motion.items():
         a,b=fs[i-1:i+1]
@@ -159,7 +162,7 @@ def pair_observations(out,fs,keys,old,motion,cfg):
         shift=hypot(m["dx"],m["dy"])
         if row.get("brightness",{}).get("supported"):
             continue
-        if m["registration_valid"] and shift<=cfg["max_registration_px"]:
+        if "D2" in requested and m["registration_valid"] and shift<=cfg["max_registration_px"]:
             H=np.float32([[1,0,m["dx"]],[0,1,m["dy"]]])
             for x,y,M,dest,role in [(a,b,H,i,"local_state_comparison_later"),
                                   (b,a,cv2.invertAffineTransform(H),i-1,"local_state_comparison_earlier")]:
@@ -173,23 +176,31 @@ def pair_observations(out,fs,keys,old,motion,cfg):
                     out["D2"].append(proposal("D2",role,dest,[root],"registered_pair",related,
                                       c["local_strength"],c["bbox"],bbox_side="destination",
                                       warning="Difference footprint; the component need not belong to a single object."))
-        if m["motion_supported"] or (prior.get("state")=="specific_difference" and shift>0):
+        if "D4" in requested and (m["motion_supported"] or (prior.get("state")=="specific_difference" and shift>0)):
             out["D4"].append(proposal("D4","registered_view_shift",i,[root],"registered_pair",related,
                           shift, image_shift_xy=[m["dx"],m["dy"]], world_pose=None))
-        if m["raw_mad"]>=.065 and not m["registration_valid"]:
+        if "D5" in requested and m["raw_mad"]>=.065 and not m["registration_valid"]:
             out["D5"].append(proposal("D5","wide_change_unregistered",i,[root],"registered_pair",related,
                               m["raw_mad"], alternative_explanations=["camera or parallax","photometry","edit or local change"]))
 
 
-def nominate(fs,src,old=None,disabled=()):
+def nominate(fs,src,old=None,disabled=(), *, requested=None, feature=None):
     keys=[frame_key(src,f) for f in fs]
     cfg=RULES["local"]
     proposals=defaultdict(list)
-    fg=foreground(fs,keys,cfg)
-    motion=charts(fs)
-    object_observations(proposals,fs,keys,fg,cfg)
-    pair_observations(proposals,fs,keys,old or {},motion,cfg)
-    for i in sorted({round(q*(len(fs)-1)/7) for q in range(8)}):
+    active = set(RULES["modules"] if requested is None else requested)
+    needs_fg = bool(active & {"D1", "D3", "D5"})
+    needs_motion = bool(active & {"D2", "D4", "D5"})
+    def resolve(name, compute):
+        return compute() if feature is None else feature(name, compute)
+    fg = resolve("foreground", lambda: foreground(fs, keys, cfg)) if needs_fg else []
+    motion = resolve("motion", lambda: charts(fs)) if needs_motion else {}
+    if needs_fg:
+        object_observations(proposals,fs,keys,fg,cfg,requested=active)
+    if needs_motion:
+        pair_observations(proposals,fs,keys,old or {},motion,cfg,requested=active)
+    anchors = {round(q*(len(fs)-1)/7) for q in range(8)} if "D6" in active else set()
+    for i in sorted(anchors):
         part="endpoint" if i in (0,len(fs)-1) else "coverage_anchor"
         proposals["D6"].append(proposal("D6",part,i,[keys[i]],"source_time",[keys[i]],0.,
                              bounded_scope="current analysis span"))
@@ -197,3 +208,4 @@ def nominate(fs,src,old=None,disabled=()):
         for r in values:
             r["frame_id"]=keys[r["sample"]]
     return {d:proposals.get(d,[]) if d not in disabled else [] for d in RULES["modules"]},fg,motion
+

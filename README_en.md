@@ -9,8 +9,9 @@
 
 [中文](README.md) · [Development Rules (AGENTS)](AGENTS.md) · [Workflow](WORKFLOW.md) · [B0 Config](benchmark/B0.json) · [Tests](tests/test_algorithm_surface.py)
 
-EvidenWeft is an offline video evidence nomination and organization algorithm suite. It investigates which frames or local regions merit re-inspection, how evidence links should be composed across frames, and how every computation traces back to exact original source images. This repository hosts the core algorithm source code; the full DeepSeek Harness plugin lives in [VisuReach](https://github.com/AporiFell/dsh-visureach), and sanitized experimental results, protocol locks, and historical snapshots are archived in [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive).
+EvidenWeft is an offline video evidence nomination and organization algorithm suite. It investigates which frames or local regions merit re-inspection, how evidence links should be composed across frames, and how every computation traces back to exact original source images. This repository hosts the core algorithm source code; the full DeepSeek Harness plugin lives in [VisuReach](https://github.com/AporiFell/VisuReach), and sanitized experimental results, protocol locks, and historical snapshots are archived in [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive).
 
+See the [VisuReach 0.7 and QCSF-6 algorithm map and tests](docs/QCSF6.md) for selective nomination, relations, AMR, event proposals and sampling. Cross-repository tests require an explicit plugin path.
 
 ## Why EvidenWeft?
 
@@ -18,7 +19,7 @@ A frame selector alone cannot establish that an event occurred or that an appare
 
 - **Input:** decoded video frames and their source identifiers.
 - **Output:** evidence candidates, comparison rationale, searchable relations and intervals for further investigation.
-- **Consumer:** an observation system such as [VisuReach](https://github.com/AporiFell/dsh-visureach), which decides when to retrieve original evidence.
+- **Consumer:** an observation system such as [VisuReach](https://github.com/AporiFell/VisuReach), which decides when to retrieve original evidence.
 
 ## Core Capabilities
 
@@ -48,7 +49,7 @@ To serve metadata queries over an already-prepared packet (`prepared.json`) via 
 python -m p224_research.mcp_server --packet prepared.json --log calls.jsonl --wave
 ```
 
-A client can send single-line JSON-RPC requests for candidate metadata within the first five seconds, then fetch native frames explicitly via `delivery_request` using the returned frame IDs or integer PTS. For an end-to-end plugin workflow starting from raw local videos, see [VisuReach Quick Start](https://github.com/AporiFell/dsh-visureach#快速开始).
+A client can send single-line JSON-RPC requests for candidate metadata within the first five seconds, then fetch native frames explicitly via `delivery_request` using the returned frame IDs or integer PTS. For an end-to-end plugin workflow starting from raw local videos, see [VisuReach Quick Start](https://github.com/AporiFell/VisuReach#在-dsh-中安装).
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"catalog_search","arguments":{"start":0,"end":5,"page_size":6}}}
@@ -101,7 +102,7 @@ Nominations capture verifiable observation rationales; geometric fitting and loc
 
 - **`main` (default branch)**: Post-Stage-8 cleaned public algorithm surface and B0 verification tooling.
 - **`research/*` branches**: Frozen stage snapshots covering Stages 9–23, BWI-01, and CR-01 through CR-07.
-- **`integration/visureach-ic01`**: Unified `evidenweft_runtime` integration candidate aligned with [VisuReach](https://github.com/AporiFell/dsh-visureach) and [PrediLoom](https://github.com/AporiFell/PrediLoom) (kept separate from `main` pending independent audit).
+- **`integration/visureach-ic01`**: Unified `evidenweft_runtime` integration candidate aligned with [VisuReach](https://github.com/AporiFell/VisuReach) and [PrediLoom](https://github.com/AporiFell/PrediLoom) (kept separate from `main` pending independent audit).
 - **Historical snapshots & sanitized records**: Archived source bundles, `RESEARCH_SOURCE_MANIFEST.json` SHA-256 digests, reports, and sanitized evaluations live in [EvidenWeft-Archive](https://github.com/AporiFell/EvidenWeft-Archive).
 
 ## Testing, Citation & License
