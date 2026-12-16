@@ -7,7 +7,7 @@
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Archive](https://img.shields.io/badge/data-EvidenWeft%20Archive-2b7a4b)](https://github.com/AporiFell/EvidenWeft-Archive)
 
-[English](README_en.md) · [开发规则](AGENTS.md) · [工作流程](WORKFLOW.md) · [B0 基准配置](benchmark/B0.json) · [测试](tests/test_algorithm_surface.py)
+[English](README_en.md) · [工作流程](WORKFLOW.md) · [B0 基准配置](benchmark/B0.json) · [测试](tests/test_algorithm_surface.py)
 
 EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/VisuReach)，实验数据、协议锁与历史研究快照见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
 
