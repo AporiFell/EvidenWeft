@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 2 local synthetic research receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "case", "source", "media_id", "audit", "plugin_tree", "speech_control", "request", "attempts", "observations", "finding"],
+  "properties": {
+    "schema": {"const": "phase2.v1"},
+    "case": {"enum": ["zero", "shift", "indicator"]},
+    "source": {"$ref": "#/$defs/digest"},
+    "media_id": {"pattern": "^ew-[0-9a-f]{64}$", "type": "string"},
+    "audit": {"const": "88d7bfed8f00f789d9249eb2f57b89075ee62c41"},
+    "plugin_tree": {"const": "e96d93da65894ae874970df38c42c74f0abcd8a1"},
+    "speech_control": {"enum": ["simulated", "pocketsphinx"]},
+    "request": {"$ref": "#/$defs/span"},
+    "attempts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["tool", "state", "why"],
+        "properties": {
+          "tool": {"type": "string"},
+          "state": {"enum": ["hit", "checked_empty", "no_match", "failed", "not_run", "unavailable", "unsupported", "dependency_missing", "page_empty", "verified"]},
+          "why": {"type": "string", "minLength": 1},
+          "args": {"type": "object"},
+          "returned": {"type": "string"},
+          "ref": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cues", "links", "visual_roots", "status_indicator", "button_press", "persisted"],
+      "properties": {
+        "cues": {"type": "array", "items": {"$ref": "#/$defs/digest"}},
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["cue", "other", "alignment", "relation", "other_channel"],
+            "properties": {
+              "cue": {"$ref": "#/$defs/digest"},
+              "other": {"$ref": "#/$defs/digest"},
+              "alignment": {"enum": ["nominal", "possible"]},
+              "relation": {"enum": ["consistent", "conflict", "unresolved"]},
+              "other_channel": {"enum": ["visual", "subtitle", "asr"]}
+            },
+            "if": {"properties": {"alignment": {"const": "possible"}}},
+            "then": {"properties": {"relation": {"const": "unresolved"}}}
+          }
+        },
+        "visual_roots": {"type": "integer", "minimum": 0},
+        "status_indicator": {"enum": ["consistent", "conflict", "unresolved"]},
+        "button_press": {"const": "unknown"},
+        "persisted": {"const": "unknown"}
+      }
+    }
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "seconds": {"type": "string", "pattern": "^-?[0-9]+(/[1-9][0-9]*)?$"},
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start", "end", "guard"],
+      "properties": {
+        "start": {"$ref": "#/$defs/seconds"},
+        "end": {"$ref": "#/$defs/seconds"},
+        "guard": {"$ref": "#/$defs/seconds"}
+      }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "asset", "channel", "scope", "method", "anchor", "span", "raw", "payload", "quality", "history", "ref", "parent", "root"],
+      "properties": {
+        "id": {"$ref": "#/$defs/digest"},
+        "asset": {"$ref": "#/$defs/digest"},
+        "channel": {"enum": ["visual", "ocr", "subtitle", "asr"]},
+        "scope": {"type": "string"},
+        "method": {"type": "string", "minLength": 1},
+        "anchor": {
+          "type": "object", "additionalProperties": false,
+          "required": ["stream", "pts", "time_base", "duration"],
+          "properties": {
+            "stream": {"type": "integer", "minimum": 0},
+            "pts": {"type": "integer"},
+            "time_base": {"type": "string", "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"},
+            "duration": {"type": "integer", "minimum": 1}
+          }
+        },
+        "span": {"$ref": "#/$defs/span"},
+        "raw": {"type": "object"},
+        "payload": {"type": "object"},
+        "quality": {"type": "string", "minLength": 1},
+        "history": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "ref": {"type": ["string", "null"]},
+        "parent": {"type": ["string", "null"]},
+        "root": {"type": "string", "minLength": 1}
+      },
+      "oneOf": [
+        {"properties": {
+          "channel": {"const": "visual"}, "scope": {"const": "visual_region"},
+          "parent": {"type": "null"}, "ref": {"type": "string", "pattern": "^ev-"},
+          "raw": {"required": ["source_frame", "rgb_sha256"]},
+          "payload": {"required": ["indicator", "roi_xywh", "png_sha256", "attachment_sha256"]}
+        }},
+        {"properties": {
+          "channel": {"const": "ocr"}, "scope": {"const": "ocr_text"},
+          "parent": {"$ref": "#/$defs/digest"}, "ref": {"type": "string", "pattern": "^vo-"},
+          "raw": {"required": ["png_sha256", "frame"]}, "payload": {"required": ["items"]}
+        }},
+        {"properties": {
+          "channel": {"const": "subtitle"}, "scope": {"const": "subtitle_text"},
+          "parent": {"type": "null"}, "ref": {"type": "string", "pattern": "^vo-"},
+          "raw": {"required": ["stream", "format_origin", "mcp_start", "mcp_end"]},
+          "payload": {"required": ["text"]}
+        }},
+        {"properties": {
+          "channel": {"const": "asr"}, "scope": {"const": "transcribed_audio"},
+          "parent": {"type": "null"}, "ref": {"type": "null"},
+          "raw": {"required": ["pcm_sha256", "samples", "rate", "tick"]},
+          "payload": {"required": ["text"]}
+        }}
+      ]
+    }
+  }
+}

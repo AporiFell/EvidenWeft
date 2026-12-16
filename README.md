@@ -9,8 +9,9 @@
 
 [English](README_en.md) · [开发规则](AGENTS.md) · [工作流程](WORKFLOW.md) · [B0 基准配置](benchmark/B0.json) · [测试](tests/test_algorithm_surface.py)
 
-EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/dsh-visureach)，实验数据、协议锁与历史研究快照见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
+EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧或局部区域值得回看、哪些证据需要跨帧组合，以及怎样把计算依据追溯到原图。算法源码在本仓库，完整 DSH 插件见 [VisuReach](https://github.com/AporiFell/VisuReach)，实验数据、协议锁与历史研究快照见 [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
 
+[VisuReach 0.7 与 QCSF-6 算法对应和复测](docs/QCSF6.md)涵盖按需提名、关系、AMR、事件候选和采样。运行跨仓测试时请显式配置插件路径。
 
 ## 为什么需要 EvidenWeft？
 
@@ -18,7 +19,7 @@ EvidenWeft 是一套离线视频证据提名与组织算法。它研究哪些帧
 
 - **输入：** 视频源帧及其可追溯标识。
 - **输出：** 候选证据、比较依据、可检索关系及待查区间。
-- **使用方：** [VisuReach](https://github.com/AporiFell/dsh-visureach) 等观察系统，按需回源并继续核验。
+- **使用方：** [VisuReach](https://github.com/AporiFell/VisuReach) 等观察系统，按需回源并继续核验。
 
 ## 核心能力
 
@@ -48,7 +49,7 @@ python -m venv .venv
 python -m p224_research.mcp_server --packet prepared.json --log calls.jsonl --wave
 ```
 
-客户端可发送以下单行 JSON-RPC 请求前 5 秒内的候选元数据；需要查看原生帧时，再用返回的帧 ID 或整数 PTS 调用 `delivery_request`。从任意本地视频开始的完整插件流程见 [VisuReach 快速开始](https://github.com/AporiFell/dsh-visureach#快速开始)。
+客户端可发送以下单行 JSON-RPC 请求前 5 秒内的候选元数据；需要查看原生帧时，再用返回的帧 ID 或整数 PTS 调用 `delivery_request`。从任意本地视频开始的完整插件流程见 [VisuReach 快速开始](https://github.com/AporiFell/VisuReach#在-dsh-中安装)。
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"catalog_search","arguments":{"start":0,"end":5,"page_size":6}}}
@@ -101,7 +102,7 @@ flowchart LR
 
 - **`main`（当前默认分支）**：经阶段八归档清理后保留的可复用公共算法面与 B0 通用评测入口。
 - **`research/*` 分支**：Stage 9–23、BWI-01 与 CR-01..CR-07 等各阶段冻结研究提交。
-- **`integration/visureach-ic01`**：与 [VisuReach](https://github.com/AporiFell/dsh-visureach) / [PrediLoom](https://github.com/AporiFell/PrediLoom) 联调的 `evidenweft_runtime` 统一运行时集成候选分支（独立评审中，尚未合入 `main`）。
+- **`integration/visureach-ic01`**：与 [VisuReach](https://github.com/AporiFell/VisuReach) / [PrediLoom](https://github.com/AporiFell/PrediLoom) 联调的 `evidenweft_runtime` 统一运行时集成候选分支（独立评审中，尚未合入 `main`）。
 - **历史实验源码与脱敏产物**：完整阶段快照、实验报告、来源 SHA-256（`RESEARCH_SOURCE_MANIFEST.json`）及回归数据均归档于 [EvidenWeft-Archive](https://github.com/AporiFell/EvidenWeft-Archive)。
 
 ## 测试、引用与参考

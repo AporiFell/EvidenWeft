@@ -195,8 +195,12 @@ def kind_support(book,pair,channel,records,measure,d3_by):
     return ("conflicting_observations" if named_gap else "unexplained_structure"),None,None,records,{},None
 
 
-def make_candidates(book):
+def make_candidates(book, bounds=None):
     channels,missing=dim_rows(book)
+
+    def overlaps_bounds(a, c):
+        return bounds is None or (book.by[a]["t"] <= bounds[1] and book.by[c]["t"] >= bounds[0])
+
     d3=defaultdict(list)
     for row in book.rows:
         d3[row["frame_id"]]=[n for n in row["nominations"] if n["dimension_id"]=="D3"]
@@ -204,6 +208,8 @@ def make_candidates(book):
     for channel,pairs in channels.items():
         for pair,records in pairs.items():
             a,c=pair
+            if not overlaps_bounds(a, c):
+                continue
             m=book.compare(a,c)
             kind,ba,bc,basis,metrics,reason=kind_support(book,pair,channel,records,m,d3)
             roots=sorted({r for _,n in basis for r in n["evidence_root_ids"]})
@@ -220,9 +226,11 @@ def make_candidates(book):
                      "basis_root_ids":roots,"observed_difference":kind,"physical_instance":"unknown"},
                 "support_nominations":[{"frame":origin,"root_ids":n["evidence_root_ids"],"role":n["role"]} for origin,n in basis],
                 "base_abstention":reason,"strict_abstention":"local comparability insufficient" if strict else None})
-    # Record what was visible for an input with no usable frozen comparison. These are diagnoses only.
-    if not facts:
+    # The fallback applies only if the complete catalogue had no usable pairs.
+    if not any(channels.values()):
         for a,c in zip(book.rows,book.rows[1:]):
+            if not overlaps_bounds(a["frame_id"], c["frame_id"]):
+                continue
             m=book.compare(a["frame_id"],c["frame_id"])
             facts.append({"id":identifier(book.case,"absent",a["pts"],c["pts"]),"dimension":None,"trigger_kind":"no_frozen_visual_trigger",
                           "source_sha256":book.source["sha256"],"observation_a":book.stamp(a["frame_id"]),"observation_c":book.stamp(c["frame_id"]),
@@ -239,8 +247,9 @@ def feedback(book,t,rows,samples):
         return {"result":"remains_unknown","reason":"coverage/explicit request did not assert a change", "observations":[]}
     if not rows:
         return {"result":"no_new_evidence","reason":"no new sampled source PTS", "observations":[]}
-    a,_=book.image(t["a_id"])
-    c,cg=book.image(t["c_id"])
+    # Fallback diagnostics carry stamped endpoint IDs instead of pair aliases.
+    a,_=book.image(t["a_id"] if "a_id" in t else t["observation_a"]["id"])
+    c,cg=book.image(t["c_id"] if "c_id" in t else t["observation_c"]["id"])
     m=t["comparison"]
     if m["registration_valid"]:
         a=translated(a,m["dx"],m["dy"])
