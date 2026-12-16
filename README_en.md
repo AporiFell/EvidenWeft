@@ -7,7 +7,7 @@
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Archive](https://img.shields.io/badge/data-EvidenWeft%20Archive-2b7a4b)](https://github.com/AporiFell/EvidenWeft-Archive)
 
-[中文](README.md) · [Development Rules (AGENTS)](AGENTS.md) · [Workflow](WORKFLOW.md) · [B0 Config](benchmark/B0.json) · [Tests](tests/test_algorithm_surface.py)
+[中文](README.md) · [Workflow](WORKFLOW.md) · [B0 Config](benchmark/B0.json) · [Tests](tests/test_algorithm_surface.py)
 
 EvidenWeft is an offline video evidence nomination and organization algorithm suite. It investigates which frames or local regions merit re-inspection, how evidence links should be composed across frames, and how every computation traces back to exact original source images. This repository hosts the core algorithm source code; the full DeepSeek Harness plugin lives in [VisuReach](https://github.com/AporiFell/VisuReach), and sanitized experimental results, protocol locks, and historical snapshots are archived in [EvidenWeft Archive](https://github.com/AporiFell/EvidenWeft-Archive).
 
